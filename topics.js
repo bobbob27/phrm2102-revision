@@ -158,7 +158,6 @@ const revisionAreas = [
   {
     id: 'dermatology',
     title: 'Primary care dermatology',
-    supplementary: true,
     focus: 'Distinguish treatments for inflammatory skin conditions, acne and superficial fungal infections. Recall formulation and application counselling.',
     groups: [
       ['Emollients', 'Paraffin-based emollients'],

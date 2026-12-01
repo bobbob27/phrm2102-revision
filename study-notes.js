@@ -65,10 +65,12 @@ const classNotes = {
 const medicineNotes = {
   Bisoprolol: {
     1: 'Preferentially blocks beta₁ receptors, reducing sinus rate, AV nodal conduction, myocardial contractility and renin release. Selectivity decreases as exposure rises.',
+    3: 'Reduces sympathetic stress and myocardial oxygen demand. In stable HFrEF, bisoprolol is one of the beta blockers with evidence for improved survival.',
     8: 'Bisoprolol is relatively beta₁-selective. Carvedilol blocks beta₁, beta₂ and alpha₁ receptors.',
   },
   Carvedilol: {
     1: 'Blocks beta₁ and beta₂ receptors and also antagonises alpha₁ receptors, providing both cardiac beta blockade and vasodilation.',
+    3: 'Reduces sympathetic stress and vascular resistance. Carvedilol has evidence for improved survival in stable HFrEF.',
     8: 'The additional alpha₁ blockade helps explain postural hypotension. Beta₂ blockade gives it greater bronchospasm potential than a relatively beta₁-selective drug.',
   },
   Metoprolol: {
@@ -76,10 +78,13 @@ const medicineNotes = {
     8: 'Metoprolol succinate extended release is the formulation with established HFrEF outcome evidence. Immediate-release tartrate has a different release profile.',
   },
   Atenolol: {
+    2: 'Used for selected indications such as hypertension, angina and some arrhythmias. It lacks the survival evidence in HFrEF that supports bisoprolol, carvedilol and extended-release metoprolol succinate.',
     8: 'Relatively beta₁-selective and largely eliminated by the kidney. Its evidence and uses differ from the beta blockers used to improve HFrEF outcomes.',
   },
   Propranolol: {
     1: 'Non-selectively blocks beta₁ and beta₂ receptors. The beta₂ effect is important when explaining bronchospasm and its effects on tremor.',
+    2: 'Uses include selected cardiac conditions, essential tremor, migraine prevention and symptom control in thyrotoxicosis. It is not one of the beta blockers with established survival benefit in HFrEF.',
+    5: 'Bronchial asthma and a history of bronchospasm are important exclusions. Also consider severe bradycardia, conduction disease and decompensated heart failure.',
     8: 'Unlike relatively beta₁-selective agents, propranolol blocks beta₂ receptors prominently. It is lipophilic and also used in selected non-cardiac indications.',
   },
   Nebivolol: {
@@ -124,10 +129,12 @@ const medicineNotes = {
     5: 'Active bleeding and prior stroke or TIA are important exclusions. Older age and low body weight increase bleeding concern.',
   },
   Rivaroxaban: {
+    7: 'Monitor bleeding, haemoglobin and kidney function. Use creatinine clearance calculated by Cockcroft–Gault where the Product Information specifies CrCl. INR is not used to titrate rivaroxaban.',
     8: 'Rivaroxaban’s higher-strength tablets have a food requirement that does not apply to apixaban. Their schedules and renal criteria also differ.',
     9: 'The 15 mg and 20 mg tablet strengths are taken with food to improve absorption. Check the Product Information for strength- and indication-specific instructions.',
   },
   Apixaban: {
+    7: 'Monitor bleeding, haemoglobin, renal function and adherence. Apply the renal and other criteria for the specific indication. Routine INR does not measure apixaban’s effect.',
     8: 'Apixaban does not have the higher-strength food requirement of rivaroxaban. Apixaban dose-reduction criteria depend on the indication.',
   },
   Enoxaparin: {
@@ -145,6 +152,8 @@ const medicineNotes = {
   },
   Sotalol: {
     1: 'Combines non-selective beta blockade with potassium-channel blockade. It slows rate and prolongs cardiac repolarisation and QT.',
+    4: 'Bradycardia, dizziness, hypotension and bronchospasm can occur. QT prolongation can lead to torsades de pointes, especially with impaired clearance or low potassium or magnesium.',
+    5: 'Review baseline QT, potassium, magnesium and kidney function. Non-selective beta blockade also makes bronchospasm and some conduction disorders important exclusions.',
     7: 'Monitor QTc, heart rate, renal function and potassium or magnesium. Impaired renal clearance increases proarrhythmic risk.',
   },
   Pravastatin: {
@@ -156,6 +165,10 @@ const medicineNotes = {
   'Ferric carboxymaltose': {
     4: 'Infusion reactions and hypophosphataemia are important. Persistent or repeated hypophosphataemia can rarely lead to bone complications.',
     7: 'Monitor iron response and consider serum phosphate in patients with risk factors or repeated high-dose courses.',
+  },
+  'Ferrous sulfate': {
+    4: 'Nausea, constipation, abdominal discomfort and dark stools are common with oral iron. An iron overdose can be serious, especially in children.',
+    7: 'Follow the haemoglobin response and iron stores as appropriate. A poor response can reflect impaired absorption, ongoing loss or a different cause of anaemia.',
   },
   Carbamazepine: {
     1: 'Promotes the inactivated state of voltage-gated sodium channels, reducing sustained repetitive firing.',
@@ -185,6 +198,10 @@ const medicineNotes = {
     4: 'Cognitive slowing, paraesthesia, kidney stones and metabolic acidosis are important. Acute visual symptoms can signal rare angle-closure glaucoma.',
     5: 'Pregnancy restrictions are indication-specific. Review the current Product Information, renal function and history of kidney stones.',
     7: 'Monitor seizure or migraine response as relevant, cognitive effects, renal status and bicarbonate when indicated.',
+  },
+  Rotigotine: {
+    4: 'In addition to dopamine-agonist effects such as sleepiness and orthostatic symptoms, a patch can cause local skin reactions.',
+    9: 'Recall patch rotation and why external heat matters. The Neupro patch has an aluminium-containing backing and must be removed before MRI or cardioversion.',
   },
   Clotrimazole: {
     1: 'An azole that inhibits fungal lanosterol 14-alpha-demethylase, impairing ergosterol synthesis and fungal membrane function.',
@@ -220,6 +237,8 @@ const areaReferences = {
 };
 
 const medicineReferences = {
+  Eplerenone: ['Australian Product Information for eplerenone',
+    'https://apps.medicines.org.au/files/gopinspt.pdf'],
   Levetiracetam: ['Australian Commission on Safety and Quality in Health Care: Levetiracetam PI',
     'https://www.safetyandquality.gov.au/medicine-finder/levetiracetam-sz'],
 };

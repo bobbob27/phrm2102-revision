@@ -10,6 +10,7 @@ const categories = [
   'Monitoring', 'Class differences', 'Safety and counselling',
 ];
 const masteredMask = (1 << categories.length) - 1;
+const interactionCategory = categories.indexOf('Drug interactions');
 const classEntries = new Map();
 const medicines = new Map();
 const checkboxes = new Map();
@@ -298,6 +299,57 @@ function refreshProgress() {
   refreshStudyProgress();
 }
 
+function productReference(medicine) {
+  const page = australianProductPages[medicine.title];
+  const specific = medicineReferences[medicine.title];
+  if (specific) return specific;
+  if (page) {
+    return ['Australian Product Information', 'https://www.safetyandquality.gov.au/medicine-finder/' + page];
+  }
+  return generalReference;
+}
+
+function interactionList(rows) {
+  const list = node('ul', 'interaction-list');
+  for (const [trigger, outcome] of rows) {
+    const item = node('li');
+    item.append(node('strong', '', trigger), node('p', '', outcome));
+    list.append(item);
+  }
+  return list;
+}
+
+function renderInteractions(content, medicine, primaryClass, fallback) {
+  const { priority = [], more = [], replace = false } = medicineInteractions[medicine.title] || {};
+  const shared = replace ? [] : (classInteractions[primaryClass.title] || []);
+
+  if (priority.length) {
+    content.append(node('p', 'note-type', medicine.title), interactionList(priority));
+  }
+  if (shared.length) {
+    const label = primaryClass.medicineIds.size > 1 ? 'Shared class interactions' : 'Priority interactions';
+    content.append(node('p', 'note-type', label), interactionList(shared));
+  }
+  if (!priority.length && !shared.length) content.append(node('p', '', fallback));
+
+  if (more.length) {
+    const extra = node('details', 'answer-extra');
+    const heading = node('summary', '', 'More interaction notes');
+    heading.append(node('span', 'chevron'));
+    extra.append(heading, interactionList(more));
+    content.append(extra);
+  }
+  const [label, href] = productReference(medicine);
+  const source = node('p', 'answer-source');
+  const link = node('a', '', label);
+  link.href = href;
+  const help = href === generalReference[1]
+    ? ' · Look up the product and check section 4.5 where available.'
+    : ' · See section 4.5 for the product’s interaction details.';
+  source.append(link, help);
+  content.append(source);
+}
+
 function renderStudy(medicine) {
   selectedMedicine = medicine;
   byId('study-card').hidden = !medicine;
@@ -318,21 +370,28 @@ function renderStudy(medicine) {
       const current = knowledge(medicine);
       setKnowledge(medicine, input.checked ? current | bit : current & ~bit);
     });
+    const check = node('label', 'recall-check');
+    check.append(input);
     const detail = node('details', 'answer');
     const summary = node('summary', '', title);
     summary.append(node('span', 'chevron'));
     const content = node('div', 'answer-content');
-    if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
-      content.append(node('span', 'note-type', 'Class note'));
+    const answer = index ? specific[index] || shared[index - 1] : primaryClass.title + '.';
+    if (index === interactionCategory) {
+      renderInteractions(content, medicine, primaryClass, answer);
+    } else {
+      if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
+        content.append(node('span', 'note-type', 'Class note'));
+      }
+      content.append(node('p', '', answer));
     }
-    content.append(node('p', '', index ? specific[index] || shared[index - 1] : primaryClass.title + '.'));
     detail.append(summary, content);
     detail.addEventListener('toggle', refreshRevealLabel);
-    row.append(input, detail);
+    row.append(check, detail);
     return { row, input, detail };
   });
   byId('study-answers').replaceChildren(...answerDetails.map(({ row }) => row));
-  const references = new Map([generalReference, medicineReferences[medicine.title], ...[...medicine.areas].map((id) => areaReferences[id])]
+  const references = new Map([generalReference, productReference(medicine), ...[...medicine.areas].map((id) => areaReferences[id])]
     .filter(Boolean).map(([label, href]) => [href, label]));
   byId('medicine-sources').replaceChildren(...[...references].map(([href, label]) => {
     const item = node('li');
@@ -397,7 +456,13 @@ byId('medicine-class').addEventListener('change', () => filterMedicines(selected
 byId('master-medicine').addEventListener('click', () => setKnowledge(selectedMedicine, masteredMask));
 byId('toggle-answers').addEventListener('click', () => {
   const opening = !answerDetails.every(({ detail }) => detail.open);
-  for (const { detail } of answerDetails) detail.open = opening;
+  for (const { detail } of answerDetails) {
+    detail.open = opening;
+    if (!opening) {
+      const extra = detail.querySelector('.answer-extra');
+      if (extra) extra.open = false;
+    }
+  }
   refreshRevealLabel();
 });
 byId('previous-medicine').addEventListener('click', () => chooseMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) - 1]));
