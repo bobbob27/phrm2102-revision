@@ -1,0 +1,504 @@
+'use strict';
+
+const byId = (id) => document.getElementById(id);
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const alphabetically = (a, b) => a.title.localeCompare(b.title, 'en-AU');
+const storageKey = 'phrm2102-revision-v1';
+const categories = [
+  'Therapeutic class', 'Mechanism of action', 'Indications', 'Therapeutic benefits',
+  'Adverse effects', 'Contraindications and precautions', 'Drug interactions',
+  'Monitoring', 'Class differences', 'Safety and counselling',
+];
+const masteredMask = (1 << categories.length) - 1;
+const classEntries = new Map();
+const medicines = new Map();
+const checkboxes = new Map();
+const aliases = {
+  'Glyceryl trinitrate': 'GTN nitroglycerin',
+  Hydrochlorothiazide: 'HCTZ',
+  'Sodium valproate': 'valproic acid',
+  'Nicotine patch': 'NRT',
+  'Nicotine gum': 'NRT',
+  'Nicotine lozenge': 'NRT',
+};
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function searchText(text) {
+  return text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function matches(query, text) {
+  const prepared = searchText(text);
+  return searchText(query).split(' ').every((word) => prepared.includes(word));
+}
+
+const areas = revisionAreas.map((area) => {
+  const entries = new Set();
+  const groups = area.groups.map(([category, ...names]) => {
+    const id = 'class-' + slug(category);
+    const entry = classEntries.get(id) || { id, title: category, type: 'class', medicineIds: new Set() };
+    classEntries.set(id, entry);
+    entries.add(entry);
+    const drugs = names.map((title) => {
+      const medicineId = slug(title);
+      const medicine = medicines.get(medicineId) || {
+        id: medicineId, title, type: 'medicine', classes: new Set(), areas: new Set(),
+      };
+      medicine.classes.add(entry);
+      entry.medicineIds.add(medicineId);
+      medicine.areas.add(area.id);
+      medicines.set(medicineId, medicine);
+      entries.add(medicine);
+      return medicine;
+    });
+    return { entry, drugs };
+  });
+  return { ...area, groups, entries };
+});
+const sortedMedicines = [...medicines.values()].sort(alphabetically);
+const sortedClasses = [...classEntries.values()].sort(alphabetically);
+const freshState = () => ({ version: 1, classes: [], knowledge: {}, last: '' });
+let state = freshState();
+let storageAvailable = true;
+let selectedMedicine;
+let availableMedicines = sortedMedicines;
+let answerDetails = [];
+
+function parseProgress(text) {
+  const data = JSON.parse(text);
+  if (data?.version !== 1 || !Array.isArray(data.classes) ||
+      !data.knowledge || typeof data.knowledge !== 'object' || Array.isArray(data.knowledge) ||
+      typeof data.last !== 'string' || !data.classes.every((id) => typeof id === 'string') ||
+      !Object.values(data.knowledge).every((mask) => Number.isInteger(mask) && mask >= 0 && mask <= masteredMask)) {
+    throw new Error('Unexpected progress format');
+  }
+  return {
+    version: 1,
+    classes: [...new Set(data.classes.filter((id) => classEntries.has(id)))],
+    knowledge: Object.fromEntries(Object.entries(data.knowledge).filter(([id]) => medicines.has(id))),
+    last: medicines.has(data.last) ? data.last : '',
+  };
+}
+
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) state = parseProgress(saved);
+} catch (error) {
+  storageAvailable = error.name !== 'SecurityError';
+}
+
+function showStatus(message) {
+  byId('status').hidden = false;
+  byId('status').textContent = message;
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+    showStatus('This browser could not save progress. You can still export it below.');
+  }
+}
+
+function knowledge(medicine) {
+  return state.knowledge[medicine.id] || 0;
+}
+
+function isMastered(entry) {
+  return entry.type === 'class' ? state.classes.includes(entry.id) : knowledge(entry) === masteredMask;
+}
+
+function setKnowledge(medicine, mask) {
+  if (mask) state.knowledge[medicine.id] = mask;
+  else delete state.knowledge[medicine.id];
+  save();
+  refreshProgress();
+}
+
+function makeCheck(entry) {
+  const input = node('input', 'mastery');
+  input.type = 'checkbox';
+  input.setAttribute('aria-label', 'Master ' + entry.title);
+  if (!checkboxes.has(entry)) checkboxes.set(entry, []);
+  checkboxes.get(entry).push(input);
+  input.addEventListener('change', () => {
+    if (entry.type === 'medicine') {
+      setKnowledge(entry, input.checked ? masteredMask : 0);
+    } else {
+      state.classes = state.classes.filter((id) => id !== entry.id);
+      if (input.checked) state.classes.push(entry.id);
+      save();
+      refreshProgress();
+    }
+  });
+  return input;
+}
+
+function openGroup(group, opened) {
+  group.medicineList.hidden = !opened;
+  group.button.setAttribute('aria-expanded', String(opened));
+}
+
+for (const [index, area] of areas.entries()) {
+  area.element = node('details', 'area');
+  area.element.id = area.id;
+  area.element.open = index === 0;
+  const heading = node('summary', 'area-heading');
+  const areaTitle = node('span', 'area-title', area.title);
+  if (area.supplementary) areaTitle.append(node('span', 'scope-tag', 'Supplementary'));
+  area.count = node('span', 'area-count');
+  heading.append(areaTitle, area.count, node('span', 'chevron'));
+  area.element.append(heading, node('p', 'area-focus', area.focus));
+
+  const groupList = node('div', 'groups');
+  for (const [groupIndex, group] of area.groups.entries()) {
+    group.element = node('div', 'group');
+    const row = node('div', 'group-heading');
+    group.check = makeCheck(group.entry);
+    group.button = node('button', 'group-toggle');
+    group.button.type = 'button';
+    group.count = node('span', 'group-count');
+    group.button.append(node('span', 'group-name', group.entry.title), group.count, node('span', 'chevron'));
+    row.append(group.check, group.button);
+    group.medicineList = node('ul', 'medicine-list');
+    group.medicineList.id = area.id + '-' + group.entry.id;
+    group.button.setAttribute('aria-controls', group.medicineList.id);
+    group.rows = group.drugs.map((medicine) => {
+      const item = node('li', 'medicine-row');
+      const link = node('a', '', medicine.title);
+      link.href = '#medicine/' + medicine.id;
+      link.addEventListener('click', () => {
+        if (location.hash === link.hash) applyRoute(true);
+      });
+      item.append(makeCheck(medicine), link);
+      group.medicineList.append(item);
+      return { medicine, item };
+    });
+    group.button.addEventListener('click', () => openGroup(group, group.medicineList.hidden));
+    openGroup(group, index === 0 && groupIndex === 0);
+    group.element.append(row, group.medicineList);
+    groupList.append(group.element);
+  }
+  area.element.append(groupList);
+  byId('areas').append(area.element);
+  area.element.addEventListener('toggle', refreshExpandLabel);
+
+  for (const id of ['desktop-areas', 'mobile-areas']) {
+    const item = node('li');
+    const link = node('a', '', area.title);
+    link.href = '#' + area.id;
+    link.addEventListener('click', () => {
+      document.querySelector('.mobile-nav').open = false;
+      if (area.element.hidden) {
+        byId('search').value = '';
+        byId('filter').value = 'all';
+        applyFilters();
+      }
+      area.element.open = true;
+      if (location.hash === link.hash) area.element.scrollIntoView();
+    });
+    item.append(link);
+    byId(id).append(item);
+  }
+}
+
+function visibleAreas() {
+  return areas.filter((area) => !area.element.hidden);
+}
+
+function allExpanded(area) {
+  return area.element.open && area.groups.every((group) =>
+    group.element.hidden || group.button.disabled || !group.medicineList.hidden);
+}
+
+function refreshExpandLabel() {
+  const visible = visibleAreas();
+  byId('toggle-areas').disabled = !visible.length;
+  byId('toggle-areas').textContent = visible.length && visible.every(allExpanded) ? 'Collapse all' : 'Expand all';
+}
+
+function applyFilters(expand = false) {
+  const query = byId('search').value;
+  const filter = byId('filter').value;
+  const passes = (entry) => filter === 'all' || isMastered(entry) === (filter === 'done');
+  for (const area of areas) {
+    for (const group of area.groups) {
+      const context = area.title + ' ' + group.entry.title;
+      const classMatches = matches(query, context) && passes(group.entry);
+      for (const { medicine, item } of group.rows) {
+        item.hidden = !matches(query, context + ' ' + medicine.title + ' ' + (aliases[medicine.title] || '')) || !passes(medicine);
+      }
+      const visible = group.rows.filter(({ item }) => !item.hidden).length;
+      group.count.textContent = visible + (visible === 1 ? ' medicine' : ' medicines');
+      group.check.classList.toggle('filtered-out', !classMatches);
+      group.element.hidden = !classMatches && visible === 0;
+      group.button.disabled = visible === 0;
+      if (visible === 0) openGroup(group, false);
+      if (expand && visible > 0) openGroup(group, Boolean(query) || filter !== 'all');
+    }
+    area.element.hidden = area.groups.every((group) => group.element.hidden);
+    if (expand && !area.element.hidden) area.element.open = Boolean(query) || filter !== 'all' || area === areas[0];
+  }
+  byId('empty').hidden = visibleAreas().length !== 0;
+  refreshExpandLabel();
+}
+
+byId('toggle-areas').addEventListener('click', () => {
+  const visible = visibleAreas();
+  const opening = !visible.every(allExpanded);
+  for (const area of visible) {
+    area.element.open = opening;
+    for (const group of area.groups) openGroup(group, opening && !group.button.disabled);
+  }
+  refreshExpandLabel();
+});
+for (const group of areas.flatMap((area) => area.groups)) {
+  group.button.addEventListener('click', refreshExpandLabel);
+}
+byId('search').addEventListener('input', () => applyFilters(true));
+byId('filter').addEventListener('change', () => applyFilters(true));
+
+const tally = (entries) => [...entries].filter(isMastered).length;
+const percentage = (done, total) => Math.round(100 * done / total);
+
+function refreshProgress() {
+  for (const [entry, inputs] of checkboxes) {
+    const checked = isMastered(entry);
+    for (const input of inputs) {
+      input.checked = checked;
+      input.indeterminate = entry.type === 'medicine' && !checked && knowledge(entry) > 0;
+    }
+  }
+  const classCount = tally(classEntries.values());
+  const medicineCount = tally(medicines.values());
+  const partialCount = [...medicines.values()].filter((medicine) => knowledge(medicine) > 0 && !isMastered(medicine)).length;
+  const total = classEntries.size + medicines.size;
+  const done = classCount + medicineCount;
+  byId('percentage').textContent = percentage(done, total) + '%';
+  byId('overall-progress').max = total;
+  byId('overall-progress').value = done;
+  byId('progress-summary').textContent = [
+    classCount + '/' + classEntries.size + ' classes',
+    medicineCount + '/' + medicines.size + ' medicines',
+    partialCount ? partialCount + ' in progress' : '',
+  ].filter(Boolean).join(' · ');
+  for (const area of areas) {
+    const completed = tally(area.entries);
+    area.count.textContent = completed + '/' + area.entries.size + ' · ' + percentage(completed, area.entries.size) + '%';
+  }
+  applyFilters();
+  refreshStudyProgress();
+}
+
+function renderStudy(medicine) {
+  selectedMedicine = medicine;
+  byId('study-card').hidden = !medicine;
+  byId('no-medicine').hidden = Boolean(medicine);
+  if (!medicine) return;
+
+  byId('medicine-title').textContent = medicine.title;
+  const primaryClass = [...medicine.classes][0];
+  const shared = classNotes[primaryClass.title].split('|');
+  const specific = medicineNotes[medicine.title] || {};
+  answerDetails = categories.map((title, index) => {
+    const row = node('div', 'recall-row');
+    const input = node('input', 'mastery');
+    input.type = 'checkbox';
+    input.setAttribute('aria-label', 'Master ' + title);
+    input.addEventListener('change', () => {
+      const bit = 1 << index;
+      const current = knowledge(medicine);
+      setKnowledge(medicine, input.checked ? current | bit : current & ~bit);
+    });
+    const detail = node('details', 'answer');
+    const summary = node('summary', '', title);
+    summary.append(node('span', 'chevron'));
+    const content = node('div', 'answer-content');
+    if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
+      content.append(node('span', 'note-type', 'Class note'));
+    }
+    content.append(node('p', '', index ? specific[index] || shared[index - 1] : primaryClass.title + '.'));
+    detail.append(summary, content);
+    detail.addEventListener('toggle', refreshRevealLabel);
+    row.append(input, detail);
+    return { row, input, detail };
+  });
+  byId('study-answers').replaceChildren(...answerDetails.map(({ row }) => row));
+  const references = new Map([generalReference, medicineReferences[medicine.title], ...[...medicine.areas].map((id) => areaReferences[id])]
+    .filter(Boolean).map(([label, href]) => [href, label]));
+  byId('medicine-sources').replaceChildren(...[...references].map(([href, label]) => {
+    const item = node('li');
+    const link = node('a', '', label);
+    link.href = href;
+    item.append(link);
+    return item;
+  }));
+  document.querySelector('.study-sources').open = false;
+  refreshRevealLabel();
+  refreshStudyProgress();
+}
+
+function refreshRevealLabel() {
+  byId('toggle-answers').textContent = answerDetails.every(({ detail }) => detail.open) ? 'Hide all' : 'Reveal all';
+}
+
+function refreshStudyProgress() {
+  if (!selectedMedicine) return;
+  const mask = knowledge(selectedMedicine);
+  let checkedCount = 0;
+  for (const [index, { input }] of answerDetails.entries()) {
+    input.checked = Boolean(mask & (1 << index));
+    if (input.checked) checkedCount += 1;
+  }
+  byId('medicine-progress').textContent = checkedCount + '/' + categories.length + ' knowledge areas mastered';
+  byId('knowledge-progress').value = checkedCount;
+  byId('master-medicine').disabled = checkedCount === categories.length;
+  const index = availableMedicines.indexOf(selectedMedicine);
+  byId('previous-medicine').disabled = index <= 0;
+  byId('next-medicine').disabled = index < 0 || index >= availableMedicines.length - 1;
+  byId('next-unmastered').disabled = !availableMedicines.some((item) => item !== selectedMedicine && !isMastered(item));
+}
+
+for (const entry of sortedClasses) byId('medicine-class').add(new Option(entry.title, entry.id));
+
+function chooseMedicine(medicine, remember = true) {
+  if (medicine && remember && state.last !== medicine.id) {
+    state.last = medicine.id;
+    save();
+  }
+  if (medicine) byId('medicine-select').value = medicine.id;
+  if (selectedMedicine !== medicine) renderStudy(medicine);
+}
+
+function filterMedicines(preferred, remember = true) {
+  const query = byId('medicine-search').value;
+  const category = classEntries.get(byId('medicine-class').value);
+  availableMedicines = sortedMedicines.filter((medicine) =>
+    (!category || medicine.classes.has(category)) &&
+    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')));
+  const picker = byId('medicine-select');
+  picker.replaceChildren(...availableMedicines.map((item) => new Option(item.title, item.id)));
+  picker.disabled = !availableMedicines.length;
+  chooseMedicine(availableMedicines.includes(preferred) ? preferred : availableMedicines[0], remember);
+  refreshStudyProgress();
+}
+
+byId('medicine-select').addEventListener('change', () => chooseMedicine(medicines.get(byId('medicine-select').value)));
+byId('medicine-search').addEventListener('input', () => filterMedicines(selectedMedicine));
+byId('medicine-class').addEventListener('change', () => filterMedicines(selectedMedicine));
+byId('master-medicine').addEventListener('click', () => setKnowledge(selectedMedicine, masteredMask));
+byId('toggle-answers').addEventListener('click', () => {
+  const opening = !answerDetails.every(({ detail }) => detail.open);
+  for (const { detail } of answerDetails) detail.open = opening;
+  refreshRevealLabel();
+});
+byId('previous-medicine').addEventListener('click', () => chooseMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) - 1]));
+byId('next-medicine').addEventListener('click', () => chooseMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) + 1]));
+byId('next-unmastered').addEventListener('click', () => {
+  const index = availableMedicines.indexOf(selectedMedicine);
+  const remaining = [...availableMedicines.slice(index + 1), ...availableMedicines.slice(0, index)];
+  const next = remaining.find((medicine) => !isMastered(medicine));
+  if (next) chooseMedicine(next);
+});
+
+function applyRoute(focus = false) {
+  const path = location.hash.slice(1);
+  const medicationView = path === 'medications' || path.startsWith('medicine/');
+  byId('class-layout').hidden = medicationView;
+  byId('medications').hidden = !medicationView;
+  byId('class-view').setAttribute('aria-current', medicationView ? 'false' : 'page');
+  byId('medicine-view').setAttribute('aria-current', medicationView ? 'page' : 'false');
+  if (!medicationView) {
+    const area = areas.find((item) => item.id === path);
+    if (area && !area.element.hidden) {
+      area.element.open = true;
+      requestAnimationFrame(() => area.element.scrollIntoView());
+    }
+    return;
+  }
+  const linked = medicines.get(path.slice('medicine/'.length));
+  if (linked) {
+    byId('medicine-search').value = '';
+    byId('medicine-class').value = '';
+  }
+  const fallback = medicines.get(state.last) || medicines.get('bisoprolol');
+  filterMedicines(linked || selectedMedicine || fallback);
+  if (linked && focus) {
+    byId('medications').scrollIntoView();
+    byId('medicine-title').focus({ preventScroll: true });
+  }
+}
+
+window.addEventListener('hashchange', () => applyRoute(true));
+
+byId('share').hidden = location.protocol === 'file:';
+byId('share').addEventListener('click', async () => {
+  const button = byId('share');
+  const url = new URL(location.href);
+  url.hash = '';
+  url.search = '';
+  try {
+    await navigator.clipboard.writeText(url.href);
+    button.textContent = 'Link copied';
+  } catch {
+    button.textContent = 'Copy the browser address';
+  }
+  setTimeout(() => { button.textContent = 'Copy share link'; }, 3000);
+});
+
+byId('export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const link = node('a');
+  const address = URL.createObjectURL(blob);
+  link.href = address;
+  link.download = 'phrm2102-progress.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(address), 1000);
+});
+
+byId('import').addEventListener('click', () => byId('import-file').click());
+byId('import-file').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const imported = parseProgress(await file.text());
+    if (!confirm('Replace your current progress with this export?')) return;
+    state = imported;
+    save();
+    refreshProgress();
+    if (storageAvailable) showStatus('Progress imported.');
+  } catch {
+    showStatus('Could not import this file. Choose a JSON progress export from this checklist.');
+  }
+});
+
+byId('reset').addEventListener('click', () => {
+  if (!confirm('Clear all mastery checks on this browser?')) return;
+  state = freshState();
+  save();
+  refreshProgress();
+  if (storageAvailable) showStatus('Progress reset.');
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== storageKey && event.key !== null) return;
+  try {
+    state = event.newValue ? parseProgress(event.newValue) : freshState();
+    refreshProgress();
+  } catch {
+    // Keep the current state if another tab wrote an unreadable value.
+  }
+});
+
+applyRoute();
+refreshProgress();
+if (!storageAvailable) showStatus('This browser limits local saving. Export progress before leaving.');

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A shareable, browser-local revision checklist for PHRM2102 pharmacology.">
+  <title>PHRM2102 Pharmacology Revision</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="topics.js" defer></script>
+  <script src="study-notes.js" defer></script>
+  <script src="checklist.js" defer></script>
+</head>
+<body>
+  <a href="#checklist" class="skip">Skip to checklist</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><strong>PHRM2102</strong><span>Study checklist</span></div>
+      <button id="share" class="button subtle" type="button" hidden>Copy share link</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="overview" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Active recall</p>
+        <h1 id="page-title">Pharmacology revision</h1>
+        <p class="intro">Recall each class and medicine, then tick it when you can explain it from memory.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-heading"><span>Overall progress</span><strong id="percentage">0%</strong></div>
+        <progress id="overall-progress" value="0" max="1" aria-label="Overall progress"></progress>
+        <div class="progress-summary" id="progress-summary" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <nav class="view-nav" aria-label="Revision views">
+      <a id="class-view" href="#checklist" aria-current="page">By therapeutic class</a>
+      <a id="medicine-view" href="#medications">By medication</a>
+    </nav>
+
+    <div id="class-layout" class="layout">
+      <aside aria-label="Therapeutic area navigation">
+        <nav class="area-nav desktop-nav" aria-label="Therapeutic areas">
+          <h2>Therapeutic areas</h2>
+          <ul id="desktop-areas"></ul>
+        </nav>
+        <details class="area-nav mobile-nav">
+          <summary>Jump to a therapeutic area</summary>
+          <nav aria-label="Therapeutic areas"><ul id="mobile-areas"></ul></nav>
+        </details>
+      </aside>
+
+      <section id="checklist" class="checklist" aria-labelledby="checklist-title">
+        <div class="checklist-heading">
+          <h2 id="checklist-title">Revision checklist</h2>
+          <button id="toggle-areas" class="button subtle" type="button">Expand all</button>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <span class="visually-hidden">Search the checklist</span>
+            <input id="search" type="search" placeholder="Search medicines or classes">
+          </label>
+          <label>
+            <span class="visually-hidden">Filter by progress</span>
+            <select id="filter">
+              <option value="all">All items</option>
+              <option value="todo">To revise</option>
+              <option value="done">Mastered</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="study-guide">
+          <summary>What should I be able to recall?</summary>
+          <p>For each medicine, recall its class, mechanism, indications, benefits, adverse effects, precautions, interactions, monitoring, differences from similar medicines and key counselling points.</p>
+          <p>For each class, recall the shared mechanism and target, common uses and risks, monitoring, and how representative medicines differ.</p>
+        </details>
+
+        <p id="empty" class="empty" role="status" hidden>No matching items. Try a different search or filter.</p>
+        <div id="areas"></div>
+        <noscript><p>Enable JavaScript to use the checklist and save progress.</p></noscript>
+      </section>
+    </div>
+
+    <section id="medications" class="revision-layout" aria-labelledby="medications-title" hidden>
+      <div class="medicine-picker">
+        <h2 id="medications-title">Medication revision</h2>
+        <label for="medicine-search">Search medicines</label>
+        <input id="medicine-search" type="search" placeholder="e.g. carbamazepine">
+        <label for="medicine-class">Therapeutic class</label>
+        <select id="medicine-class"><option value="">All classes</option></select>
+        <label for="medicine-select">Select a medicine</label>
+        <select id="medicine-select"></select>
+      </div>
+      <div>
+        <p id="no-medicine" class="empty" hidden>No medicines match your search.</p>
+        <article id="study-card" class="study-card" aria-labelledby="medicine-title">
+          <div class="study-header">
+            <div>
+              <h3 id="medicine-title" tabindex="-1"></h3>
+              <p id="medicine-progress" aria-live="polite"></p>
+            </div>
+            <button id="master-medicine" class="button primary" type="button">Mark as mastered</button>
+          </div>
+          <progress id="knowledge-progress" value="0" max="10" aria-label="Medication progress"></progress>
+          <p class="study-instructions">Tap a heading to reveal the answer. Tick the box when you can recall it.</p>
+          <div id="study-answers"></div>
+          <div class="study-actions">
+            <button id="previous-medicine" class="button" type="button">Previous</button>
+            <button id="next-medicine" class="button" type="button">Next</button>
+            <button id="next-unmastered" class="button" type="button">Next unmastered</button>
+            <button id="toggle-answers" class="button subtle" type="button">Reveal all</button>
+          </div>
+          <details class="footer-details study-sources">
+            <summary>References and scope</summary>
+            <p>Class notes cover shared principles. Check your course materials and the Australian Product Information for medicine-specific details.</p>
+            <ul id="medicine-sources"></ul>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+          <p>Progress is saved in this browser. Each person using the share link starts with their own checklist.</p>
+          <details class="footer-details">
+            <summary>Progress options</summary>
+            <div class="footer-actions">
+              <button id="export" class="button" type="button">Export progress</button>
+              <button id="import" class="button" type="button">Import progress</button>
+              <button id="reset" class="button danger" type="button">Reset progress</button>
+            </div>
+            <input id="import-file" type="file" accept=".json,application/json" hidden>
+            <p>Use an export to move your progress to another browser or device.</p>
+          </details>
+          <details class="footer-details">
+            <summary>Scope and references</summary>
+            <p>An unofficial study aid based on the original checklist where available, the sample exam and the supplied topic list. Some entries are representative examples. Confirm the exam scope with your course materials.</p>
+            <p><a href="https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660">UQ course profile</a> · <a href="https://www.tga.gov.au/how-we-regulate/labelling-and-packaging/medicines-and-biologicals/picmi-search-facility">Australian TGA Product Information</a></p>
+          </details>
+          <p id="status" role="status" hidden></p>
+    </footer>
+  </main>
+</body>
+</html>
