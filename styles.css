@@ -136,6 +136,26 @@ select { padding-right: .7rem; }
 
 .medicine-picker h2 { margin-bottom: .75rem; }
 .medicine-picker label { display: block; margin: .6rem 0 .25rem; color: var(--muted); font-size: .87rem; font-weight: 600; }
+.revision-sidebar { display: grid; gap: .8rem; min-width: 0; }
+.compare-picker { padding: .85rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.compare-picker h3 { font-size: 1.1rem; }
+#compare-anchor { margin: .14rem 0 .72rem; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.compare-picker h4 { margin: 0 0 .35rem; color: var(--muted); font-size: .82rem; font-weight: 650; overflow-wrap: anywhere; }
+.compare-options { display: grid; gap: .24rem; }
+.compare-choice {
+  width: 100%; min-height: 2.4rem; padding: .31rem .55rem; border: 1px solid var(--line); border-radius: .4rem;
+  background: var(--canvas); color: var(--ink); font-size: .88rem; text-align: left; overflow-wrap: anywhere;
+}
+.compare-choice:hover, .compare-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.compare-choice[aria-pressed="true"] { font-weight: 650; }
+.compare-class-choice { color: var(--accent); font-weight: 650; background: var(--surface); margin-top: .45rem; }
+.compare-all { margin-top: .55rem; border-top: 1px solid var(--line); }
+.compare-all > summary { display: flex; justify-content: space-between; align-items: center; gap: .35rem; list-style: none; padding: .5rem 0 .15rem; color: var(--accent); font-size: .86rem; font-weight: 620; }
+.compare-all > summary::-webkit-details-marker, .comparison-topic > summary::-webkit-details-marker { display: none; }
+.compare-all label { display: block; margin: .55rem 0 .18rem; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.compare-all .button { width: 100%; margin-top: .4rem; }
+.compare-hint { margin-top: .27rem; color: var(--muted); font-size: .85rem; }
+.compare-hint:empty { display: none; }
 .study-card { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; padding: clamp(.85rem, 3vw, 1.3rem); }
 .study-header { display: flex; align-items: start; justify-content: space-between; gap: .7rem; margin-bottom: .75rem; }
 .study-header h3 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
@@ -157,6 +177,26 @@ select { padding-right: .7rem; }
 .answer-extra { border-top: 1px solid var(--line-strong); }
 .answer-extra > summary { color: var(--accent); min-height: 2.5rem; font-size: .9rem; }
 .answer-source { margin-top: .45rem; color: var(--muted); font-size: .85rem; }
+.comparison-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .55rem; margin-bottom: .9rem; }
+.comparison-heading h3 { font-size: clamp(1.35rem, 3vw, 1.92rem); letter-spacing: -.025em; scroll-margin-top: .75rem; }
+.comparison-subjects, .comparison-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.comparison-subjects { margin-bottom: .75rem; }
+.comparison-subject { min-width: 0; padding: .6rem .72rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--canvas); overflow-wrap: anywhere; }
+.comparison-subject-label { color: var(--accent); font-size: .82rem; font-weight: 650; }
+.comparison-subject h4 { margin: .12rem 0 0; font-size: 1.04rem; }
+.comparison-class-name { margin-top: .1rem; color: var(--muted); font-size: .85rem; }
+.comparison-topic { border-top: 1px solid var(--line); }
+.comparison-topic > summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; padding: .5rem .15rem; list-style: none; font-weight: 650; }
+.comparison-topic > summary:hover { color: var(--accent); }
+.compare-all[open] > summary .chevron, .comparison-topic[open] > summary .chevron { transform: rotate(225deg); margin-top: .2rem; }
+.comparison-columns { padding: 0 0 .6rem; }
+.comparison-note.answer-content { height: 100%; margin: 0; background: var(--canvas); border: 1px solid var(--line); }
+.comparison-shared { grid-column: 1 / -1; }
+.comparison-cell-label { margin: .18rem 0 .25rem; font-size: .83rem; font-weight: 700; }
+@media (min-width: 38.01rem) {
+  .comparison-subjects { position: sticky; top: 0; z-index: 1; background: var(--surface); padding-bottom: .45rem; margin-bottom: .3rem; }
+  .comparison-cell-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+}
 .study-actions, .footer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
 .study-actions { border-top: 1px solid var(--line); padding-top: .85rem; }
 .study-sources ul { margin: .4rem 0 0; padding-left: 1.15rem; }
@@ -199,4 +239,8 @@ select { padding-right: .7rem; }
   .medicine-picker [for="medicine-class"] { grid-row: 4; grid-column: 1; }
   .medicine-picker [for="medicine-select"] { grid-row: 4; grid-column: 2; }
   .study-header .button { flex: none; }
+  .compare-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compare-choice { min-height: 2.6rem; }
+  .comparison-columns { grid-template-columns: minmax(0, 1fr); }
+  .comparison-note.answer-content { height: auto; }
 }

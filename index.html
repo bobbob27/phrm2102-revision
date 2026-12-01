@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A shareable, browser-local revision checklist for PHRM2102 pharmacology.">
   <title>PHRM2102 Pharmacology Revision</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="topics.js?v=3" defer></script>
   <script src="study-notes.js?v=3" defer></script>
   <script src="interaction-notes.js?v=3" defer></script>
   <script src="safety-notes.js?v=3" defer></script>
   <script src="practice-notes.js?v=3" defer></script>
-  <script src="checklist.js?v=3" defer></script>
+  <script src="compare.js?v=4" defer></script>
+  <script src="checklist.js?v=4" defer></script>
 </head>
 <body>
   <a href="#checklist" class="skip">Skip to checklist</a>
@@ -86,14 +87,33 @@
     </div>
 
     <section id="medications" class="revision-layout" aria-labelledby="medications-title" hidden>
-      <div class="medicine-picker">
-        <h2 id="medications-title">Medication revision</h2>
-        <label for="medicine-search">Search medicines</label>
-        <input id="medicine-search" type="search" placeholder="e.g. carbamazepine">
-        <label for="medicine-class">Therapeutic class</label>
-        <select id="medicine-class"><option value="">All classes</option></select>
-        <label for="medicine-select">Select a medicine</label>
-        <select id="medicine-select"></select>
+      <div class="revision-sidebar">
+        <div class="medicine-picker">
+          <h2 id="medications-title">Medication revision</h2>
+          <label for="medicine-search">Search medicines</label>
+          <input id="medicine-search" type="search" placeholder="e.g. carbamazepine">
+          <label for="medicine-class">Therapeutic class</label>
+          <select id="medicine-class"><option value="">All classes</option></select>
+          <label for="medicine-select">Select a medicine</label>
+          <select id="medicine-select"></select>
+        </div>
+        <section id="compare-picker" class="compare-picker" aria-labelledby="compare-picker-title" hidden>
+          <h3 id="compare-picker-title">Compare</h3>
+          <p id="compare-anchor"></p>
+          <h4 id="compare-peer-title">Same class</h4>
+          <div id="compare-peers" class="compare-options" role="group" aria-labelledby="compare-peer-title"></div>
+          <p id="compare-no-peers" class="compare-hint" hidden>This is the only medicine listed for this class.</p>
+          <button id="compare-class" class="compare-choice compare-class-choice" type="button" aria-pressed="false">Class overview</button>
+          <details id="compare-all" class="compare-all">
+            <summary>Browse all medicines<span class="chevron" aria-hidden="true"></span></summary>
+            <label for="compare-search">Search all medicines</label>
+            <input id="compare-search" type="search" placeholder="e.g. digoxin">
+            <label for="compare-select">Compare with</label>
+            <select id="compare-select" aria-describedby="compare-search-status"></select>
+            <button id="compare-submit" class="button subtle" type="button" disabled>View comparison</button>
+            <p id="compare-search-status" class="compare-hint" role="status"></p>
+          </details>
+        </section>
       </div>
       <div>
         <p id="no-medicine" class="empty" hidden>No medicines match your search.</p>
@@ -118,6 +138,18 @@
             <summary>References and scope</summary>
             <p>Class notes cover shared principles. The lists highlight priorities for revision. Check the Australian Product Information and your course materials for each product’s full details.</p>
             <ul id="medicine-sources"></ul>
+          </details>
+        </article>
+        <article id="comparison-card" class="study-card comparison-card" aria-labelledby="comparison-title" hidden>
+          <div class="comparison-heading">
+            <h3 id="comparison-title" tabindex="-1">Compare medicines</h3>
+            <button id="compare-close" class="button subtle" type="button">Back to revision</button>
+          </div>
+          <div id="compare-subjects" class="comparison-subjects"></div>
+          <div id="compare-topics"></div>
+          <details id="compare-sources" class="footer-details study-sources">
+            <summary>References</summary>
+            <ul id="compare-reference-list"></ul>
           </details>
         </article>
       </div>

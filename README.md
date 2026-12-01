@@ -2,6 +2,8 @@
 
 A browser-local revision checklist with a therapeutic class view and a medication view. Open `index.html` to study offline with a local copy of the files, or visit the repository's GitHub Pages site. Checkboxes and the last medication are stored per browser. Use **Progress options** to export or restore a backup.
 
+In **By medication**, use **Compare** to review the selected medicine alongside a medicine from the same class, another medicine or its class overview. The comparison draws on the same revision notes as the individual cards.
+
 ## Edit and publish
 
 - Edit the therapeutic areas, class names and medicines in `topics.js`. Reuse the same names wherever an item appears to keep a single mastery record.

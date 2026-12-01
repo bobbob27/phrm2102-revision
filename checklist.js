@@ -413,11 +413,34 @@ function renderStructuredAnswer(content, medicine, primaryClass, index, fallback
   return true;
 }
 
+function appendMedicationAnswer(content, medicine, primaryClass, shared, specific, index) {
+  const answer = index ? specific[index] || shared[index - 1] : primaryClass.title + '.';
+  if (index === interactionCategory) {
+    renderInteractions(content, medicine, primaryClass, answer);
+  } else if (!renderStructuredAnswer(content, medicine, primaryClass, index, answer, Boolean(specific[index]))) {
+    if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
+      content.append(node('span', 'note-type', 'Class note'));
+    }
+    content.append(node('p', '', answer));
+  }
+}
+
+function medicineReferencesFor(medicine) {
+  return [
+    productReference(medicine), structuredSafety.references?.[medicine.title],
+    structuredPractice.references?.[medicine.title],
+    ...[...medicine.areas].map((id) => areaReferences[id]),
+  ].filter(Boolean);
+}
+
 function renderStudy(medicine) {
   selectedMedicine = medicine;
   byId('study-card').hidden = !medicine;
   byId('no-medicine').hidden = Boolean(medicine);
-  if (!medicine) return;
+  if (!medicine) {
+    updateCompareAnchor();
+    return;
+  }
 
   byId('medicine-title').textContent = medicine.title;
   const primaryClass = [...medicine.classes][0];
@@ -439,27 +462,14 @@ function renderStudy(medicine) {
     const summary = node('summary', '', title);
     summary.append(node('span', 'chevron'));
     const content = node('div', 'answer-content');
-    const answer = index ? specific[index] || shared[index - 1] : primaryClass.title + '.';
-    if (index === interactionCategory) {
-      renderInteractions(content, medicine, primaryClass, answer);
-    } else if (!renderStructuredAnswer(content, medicine, primaryClass, index, answer, Boolean(specific[index]))) {
-      if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
-        content.append(node('span', 'note-type', 'Class note'));
-      }
-      content.append(node('p', '', answer));
-    }
+    appendMedicationAnswer(content, medicine, primaryClass, shared, specific, index);
     detail.append(summary, content);
     detail.addEventListener('toggle', refreshRevealLabel);
     row.append(check, detail);
     return { row, input, detail };
   });
   byId('study-answers').replaceChildren(...answerDetails.map(({ row }) => row));
-  const references = new Map([
-    generalReference, productReference(medicine),
-    structuredSafety.references?.[medicine.title], structuredPractice.references?.[medicine.title],
-    ...[...medicine.areas].map((id) => areaReferences[id]),
-  ]
-    .filter(Boolean).map(([label, href]) => [href, label]));
+  const references = new Map([generalReference, ...medicineReferencesFor(medicine)].map(([label, href]) => [href, label]));
   byId('medicine-sources').replaceChildren(...[...references].map(([href, label]) => {
     const item = node('li');
     const link = node('a', '', label);
@@ -470,6 +480,7 @@ function renderStudy(medicine) {
   document.querySelector('.study-sources').open = false;
   refreshRevealLabel();
   refreshStudyProgress();
+  updateCompareAnchor();
 }
 
 function refreshRevealLabel() {
@@ -565,7 +576,8 @@ function applyRoute(focus = false) {
   filterMedicines(linked || selectedMedicine || fallback);
   if (linked && focus) {
     byId('medications').scrollIntoView();
-    byId('medicine-title').focus({ preventScroll: true });
+    const heading = byId('comparison-card').hidden ? 'medicine-title' : 'comparison-title';
+    byId(heading).focus({ preventScroll: true });
   }
 }
 
@@ -631,6 +643,7 @@ window.addEventListener('storage', (event) => {
   }
 });
 
+bindCompareControls();
 applyRoute();
 refreshProgress();
 if (!storageAvailable) showStatus('This browser limits local saving. Export progress before leaving.');
