@@ -11,6 +11,24 @@ const categories = [
 ];
 const masteredMask = (1 << categories.length) - 1;
 const interactionCategory = categories.indexOf('Drug interactions');
+const structuredAnswers = {
+  4: {
+    data: structuredSafety, classLabel: 'Shared class effects', priorityLabel: 'Priority adverse effects',
+    moreLabel: 'More adverse effect notes', section: 'section 4.8',
+  },
+  5: {
+    data: structuredSafety, classLabel: 'Shared class precautions', priorityLabel: 'Priority precautions',
+    moreLabel: 'More precaution notes', section: 'sections 4.3 and 4.4',
+  },
+  7: {
+    data: structuredPractice, classLabel: 'Shared class monitoring', priorityLabel: 'Priority monitoring',
+    moreLabel: 'More monitoring notes',
+  },
+  9: {
+    data: structuredPractice, classLabel: 'Shared class counselling', priorityLabel: 'Priority counselling',
+    moreLabel: 'More counselling notes',
+  },
+};
 const classEntries = new Map();
 const medicines = new Map();
 const checkboxes = new Map();
@@ -309,14 +327,31 @@ function productReference(medicine) {
   return generalReference;
 }
 
-function interactionList(rows) {
-  const list = node('ul', 'interaction-list');
-  for (const [trigger, outcome] of rows) {
+function noteList(rows, className) {
+  const list = node('ul', className);
+  for (const [topic, explanation] of rows) {
     const item = node('li');
-    item.append(node('strong', '', trigger), node('p', '', outcome));
+    item.append(node('strong', '', topic), node('p', '', explanation));
     list.append(item);
   }
   return list;
+}
+
+function appendMoreNotes(content, rows, title, listClass) {
+  if (!rows.length) return;
+  const extra = node('details', 'answer-extra');
+  const heading = node('summary', '', title);
+  heading.append(node('span', 'chevron'));
+  extra.append(heading, noteList(rows, listClass));
+  content.append(extra);
+}
+
+function appendAnswerSource(content, [label, href], help) {
+  const source = node('p', 'answer-source');
+  const link = node('a', '', label);
+  link.href = href;
+  source.append(link, help);
+  content.append(source);
 }
 
 function renderInteractions(content, medicine, primaryClass, fallback) {
@@ -324,30 +359,58 @@ function renderInteractions(content, medicine, primaryClass, fallback) {
   const shared = replace ? [] : (classInteractions[primaryClass.title] || []);
 
   if (priority.length) {
-    content.append(node('p', 'note-type', medicine.title), interactionList(priority));
+    content.append(node('p', 'note-type', medicine.title), noteList(priority, 'interaction-list'));
   }
   if (shared.length) {
     const label = primaryClass.medicineIds.size > 1 ? 'Shared class interactions' : 'Priority interactions';
-    content.append(node('p', 'note-type', label), interactionList(shared));
+    content.append(node('p', 'note-type', label), noteList(shared, 'interaction-list'));
   }
   if (!priority.length && !shared.length) content.append(node('p', '', fallback));
+  appendMoreNotes(content, more, 'More interaction notes', 'interaction-list');
 
-  if (more.length) {
-    const extra = node('details', 'answer-extra');
-    const heading = node('summary', '', 'More interaction notes');
-    heading.append(node('span', 'chevron'));
-    extra.append(heading, interactionList(more));
-    content.append(extra);
+  const reference = productReference(medicine);
+  let help = '';
+  if (reference[1] === generalReference[1]) {
+    help = ' · Look up the product and check section 4.5 where available.';
+  } else if (reference[0].includes('Product Information')) {
+    help = ' · See section 4.5 for the product’s interaction details.';
   }
-  const [label, href] = productReference(medicine);
-  const source = node('p', 'answer-source');
-  const link = node('a', '', label);
-  link.href = href;
-  const help = href === generalReference[1]
-    ? ' · Look up the product and check section 4.5 where available.'
-    : ' · See section 4.5 for the product’s interaction details.';
-  source.append(link, help);
-  content.append(source);
+  appendAnswerSource(content, reference, help);
+}
+
+function renderStructuredAnswer(content, medicine, primaryClass, index, fallback, hasSpecific) {
+  const format = structuredAnswers[index];
+  if (!format) return false;
+
+  const { data, classLabel, priorityLabel, moreLabel, section } = format;
+  const { priority = [], more = [], replace = false } = data.medicines?.[medicine.title]?.[index] || {};
+  const shared = replace ? {} : (data.classes?.[primaryClass.title]?.[index] || {});
+  const classPriority = shared.priority || [];
+  const extra = [...more, ...(shared.more || [])];
+  if (!priority.length && !classPriority.length && !extra.length) return false;
+
+  if (priority.length) {
+    content.append(node('p', 'note-type', medicine.title), noteList(priority, 'answer-list'));
+  } else if (hasSpecific || !classPriority.length) {
+    if (hasSpecific) content.append(node('p', 'note-type', medicine.title));
+    content.append(node('p', 'answer-intro', fallback));
+  }
+  if (classPriority.length) {
+    const label = primaryClass.medicineIds.size > 1 ? classLabel : priorityLabel;
+    content.append(node('p', 'note-type', label), noteList(classPriority, 'answer-list'));
+  }
+  appendMoreNotes(content, extra, moreLabel, 'answer-list');
+
+  const reference = data.references?.[medicine.title] || productReference(medicine);
+  const general = reference[1] === generalReference[1];
+  let help = general ? ' · Look up the specific product.' : '';
+  if (section && general) {
+    help = ' · Look up the product and check ' + section + ' where available.';
+  } else if (section && reference[0].includes('Product Information')) {
+    help = ' · See ' + section + '.';
+  }
+  appendAnswerSource(content, reference, help);
+  return true;
 }
 
 function renderStudy(medicine) {
@@ -379,7 +442,7 @@ function renderStudy(medicine) {
     const answer = index ? specific[index] || shared[index - 1] : primaryClass.title + '.';
     if (index === interactionCategory) {
       renderInteractions(content, medicine, primaryClass, answer);
-    } else {
+    } else if (!renderStructuredAnswer(content, medicine, primaryClass, index, answer, Boolean(specific[index]))) {
       if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
         content.append(node('span', 'note-type', 'Class note'));
       }
@@ -391,7 +454,11 @@ function renderStudy(medicine) {
     return { row, input, detail };
   });
   byId('study-answers').replaceChildren(...answerDetails.map(({ row }) => row));
-  const references = new Map([generalReference, productReference(medicine), ...[...medicine.areas].map((id) => areaReferences[id])]
+  const references = new Map([
+    generalReference, productReference(medicine),
+    structuredSafety.references?.[medicine.title], structuredPractice.references?.[medicine.title],
+    ...[...medicine.areas].map((id) => areaReferences[id]),
+  ]
     .filter(Boolean).map(([label, href]) => [href, label]));
   byId('medicine-sources').replaceChildren(...[...references].map(([href, label]) => {
     const item = node('li');

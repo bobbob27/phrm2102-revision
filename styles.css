@@ -148,11 +148,12 @@ select { padding-right: .7rem; }
 .answer > summary, .answer-extra > summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; list-style: none; padding: .58rem .2rem .58rem 0; font-weight: 630; }
 .answer > summary { min-height: 2.75rem; }
 .answer > summary:hover, .answer-extra > summary:hover { color: var(--accent); }
-.answer-content { padding: .55rem .7rem; margin: 0 .2rem .6rem 0; background: var(--accent-soft); border-radius: .35rem; }
+.answer-content { padding: .55rem .7rem; margin: 0 .2rem .6rem 0; background: var(--accent-soft); border-radius: .35rem; overflow-wrap: anywhere; }
 .note-type { display: block; color: var(--accent); margin-bottom: .18rem; font-size: .78rem; font-weight: 650; }
-.interaction-list { margin: .32rem 0 .7rem; padding-inline-start: 1.15rem; }
-.interaction-list li + li { margin-top: .45rem; }
-.interaction-list p { margin-top: .08rem; }
+.answer-intro { margin-bottom: .65rem; }
+.interaction-list, .answer-list { margin: .32rem 0 .7rem; padding-inline-start: 1.15rem; }
+.interaction-list li + li, .answer-list li + li { margin-top: .45rem; }
+.interaction-list p, .answer-list p { margin-top: .08rem; }
 .answer-extra { border-top: 1px solid var(--line-strong); }
 .answer-extra > summary { color: var(--accent); min-height: 2.5rem; font-size: .9rem; }
 .answer-source { margin-top: .45rem; color: var(--muted); font-size: .85rem; }

@@ -7,6 +7,7 @@ A browser-local revision checklist with a therapeutic class view and a medicatio
 - Edit the therapeutic areas, class names and medicines in `topics.js`. Reuse the same names wherever an item appears to keep a single mastery record.
 - Edit class reference notes, medicine-specific additions and source links in `study-notes.js`. The order of the nine class answer fields is documented at the top of the file. The class label supplies the tenth answer.
 - Edit the named interaction risks, optional notes and Product Information links in `interaction-notes.js`. Each row pairs an interacting medicine or product with its consequence. Keep priority risks visible as soon as the main answer opens.
+- Edit priority adverse effects and precautions in `safety-notes.js`. Edit monitoring and counselling in `practice-notes.js`. Use medicine-specific entries for route, formulation or substantial risk differences. Reserve the inner dropdown for supporting detail.
 - GitHub Pages serves the root of `main`. Push content changes to that branch to update the site. The app uses the same plain files online and offline.
 - Keep the site URL, storage key, medicine and class IDs, and order of the ten study headings stable across content updates. Existing saved progress uses these identifiers.
 

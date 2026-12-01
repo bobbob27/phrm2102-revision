@@ -61,7 +61,7 @@ const classNotes = {
   'Topical acne treatments': 'Benzoyl peroxide releases oxidising species that reduce Cutibacterium acnes. Adapalene is a topical retinoid that normalises follicular keratinisation and reduces inflammation.|Acne vulgaris, with single or combination treatment depending on lesion type and severity.|Reduces inflammatory lesions or comedones through complementary mechanisms.|Dryness, stinging, erythema and peeling. Benzoyl peroxide can bleach fabrics.|Review skin irritation, eye contact and pregnancy precautions for topical retinoids.|Other irritating topical products can add to dermatitis. Formulation-specific directions matter when combining agents.|Clinical response over weeks and skin tolerability.|Benzoyl peroxide targets bacteria without antibiotic resistance selection. Adapalene targets comedone formation and inflammation.|Recall strategies for managing irritation and counselling on skin sensitivity and fabric bleaching.',
 };
 
-// Keys inside a medicine match the numbered knowledge categories in the interface.
+// Keys use the checkbox category order, starting with therapeutic class at 0.
 const medicineNotes = {
   Bisoprolol: {
     1: 'Preferentially blocks beta₁ receptors, reducing sinus rate, AV nodal conduction, myocardial contractility and renin release. Selectivity decreases as exposure rises.',
@@ -75,27 +75,75 @@ const medicineNotes = {
   },
   Metoprolol: {
     1: 'A relatively beta₁-selective antagonist that slows cardiac rate and conduction and reduces adrenergic drive.',
+    3: 'Slowing the heart can reduce angina or help control ventricular rate. The extended-release succinate formulation has outcome evidence in stable HFrEF.',
     8: 'Metoprolol succinate extended release is the formulation with established HFrEF outcome evidence. Immediate-release tartrate has a different release profile.',
   },
   Atenolol: {
-    2: 'Used for selected indications such as hypertension, angina and some arrhythmias. It lacks the survival evidence in HFrEF that supports bisoprolol, carvedilol and extended-release metoprolol succinate.',
+    1: 'Preferentially blocks beta₁ receptors, reducing heart rate, AV nodal conduction and renin release. Beta₂ blockade increases at higher exposure.',
+    2: 'Used for hypertension, angina and some arrhythmias. For HFrEF, look for beta blockers with specific clinical outcome evidence.',
+    3: 'Reduces myocardial oxygen demand in angina and lowers blood pressure. Kidney clearance helps explain why impaired renal function can increase exposure.',
     8: 'Relatively beta₁-selective and largely eliminated by the kidney. Its evidence and uses differ from the beta blockers used to improve HFrEF outcomes.',
   },
   Propranolol: {
     1: 'Non-selectively blocks beta₁ and beta₂ receptors. The beta₂ effect is important when explaining bronchospasm and its effects on tremor.',
     2: 'Uses include selected cardiac conditions, essential tremor, migraine prevention and symptom control in thyrotoxicosis. It is not one of the beta blockers with established survival benefit in HFrEF.',
+    3: 'Reduces adrenergic symptoms such as tachycardia and tremor. In angina it lowers myocardial oxygen demand.',
     5: 'Bronchial asthma and a history of bronchospasm are important exclusions. Also consider severe bradycardia, conduction disease and decompensated heart failure.',
     8: 'Unlike relatively beta₁-selective agents, propranolol blocks beta₂ receptors prominently. It is lipophilic and also used in selected non-cardiac indications.',
   },
   Nebivolol: {
     1: 'Provides preferential beta₁ blockade and promotes nitric oxide–mediated vasodilation.',
+    8: 'Nebivolol adds nitric oxide–mediated vasodilation. Carvedilol adds vasodilation through alpha₁ blockade. Australian heart failure guidance includes nebivolol among the evidence-based beta blockers in selected settings.',
   },
   Ramipril: { 8: 'An ester prodrug converted to ramiprilat. Like other ACE inhibitors, it affects bradykinin, unlike an ARB.' },
   Perindopril: { 8: 'A prodrug converted to perindoprilat. Different salts can have different labelled strengths.' },
   Lisinopril: { 8: 'Lisinopril is active as administered and is eliminated mainly unchanged by the kidney.' },
   Enalapril: { 8: 'Enalapril is converted to enalaprilat. The active metabolite accounts for most ACE inhibition.' },
   Captopril: { 8: 'Captopril is short-acting, already active as administered and has a sulfhydryl group. Taste disturbance is a distinctive adverse effect.' },
-  Losartan: { 8: 'Losartan has an active metabolite and a uricosuric effect. The latter is not a consistent ARB class effect.' },
+  Candesartan: {
+    2: 'Used for hypertension and selected patients with heart failure and reduced left ventricular systolic function.',
+    8: 'Candesartan cilexetil is a prodrug. It is converted to the active candesartan during absorption and has specific outcome evidence in HFrEF.',
+  },
+  Irbesartan: {
+    2: 'Used for hypertension and to delay kidney disease progression in selected people with hypertension, type 2 diabetes and albuminuria or proteinuria.',
+    3: 'AT₁ blockade lowers blood pressure and reduces pressure in the glomerulus. Clinical trials in diabetic kidney disease showed slower progression in the studied populations.',
+    8: 'Irbesartan is active as administered. Its diabetic kidney disease evidence is distinct from candesartan’s heart failure evidence.',
+  },
+  Valsartan: {
+    8: 'Valsartan is the AT₁ blocker in sacubitril/valsartan. In that combination, sacubitril adds inhibition of neprilysin.',
+  },
+  Telmisartan: {
+    2: 'Used for hypertension and to reduce cardiovascular morbidity and mortality in selected high-risk adults who meet the Australian product criteria.',
+    8: 'Telmisartan has a long half-life and is eliminated predominantly via faeces. Losartan has a shorter parent-drug half-life and an active metabolite.',
+  },
+  Losartan: {
+    2: 'Used for hypertension. The Australian Cozaar information also describes selected uses in hypertensive left ventricular hypertrophy and type 2 diabetic kidney disease with proteinuria.',
+    8: 'Losartan has an active metabolite and a uricosuric effect. Lowering urate is a distinguishing feature within the class.',
+  },
+  Amlodipine: {
+    8: 'Amlodipine has a naturally long half-life and gradual onset. Nifedipine and felodipine use modified-release products to achieve a longer effect.',
+  },
+  Nifedipine: {
+    8: 'Extended-release nifedipine has a different onset and delivery pattern from immediate-release formulations. Its main effect is arterial vasodilation, while verapamil has greater effects on AV conduction.',
+  },
+  Felodipine: {
+    8: 'Felodipine is strongly selective for vascular smooth muscle. The extended-release formulation smooths exposure, while amlodipine has a naturally long half-life.',
+  },
+  Hydrochlorothiazide: {
+    8: 'A conventional thiazide that blocks NCC. Chlortalidone is a longer-acting thiazide-like medicine that targets the same transporter.',
+  },
+  Indapamide: {
+    8: 'A thiazide-like medicine mainly used for blood pressure lowering. Standard and sustained-release products have different release profiles.',
+  },
+  Chlortalidone: {
+    8: 'Longer acting than hydrochlorothiazide. Its prolonged diuretic and blood pressure effects make electrolyte and volume changes worth comparing.',
+  },
+  Furosemide: {
+    8: 'Oral absorption is more variable than for bumetanide. Furosemide is available in oral and injectable forms, which have different onsets.',
+  },
+  Bumetanide: {
+    8: 'More potent per milligram than furosemide, with generally more predictable oral absorption. Potency differs from maximum achievable diuretic effect.',
+  },
   Spironolactone: {
     4: 'Hyperkalaemia and impaired kidney function are important. Off-target sex hormone effects can include gynaecomastia, breast tenderness and menstrual changes.',
     8: 'Less receptor-selective than eplerenone, which explains its greater tendency to cause endocrine adverse effects.',
@@ -107,6 +155,16 @@ const medicineNotes = {
   Verapamil: {
     4: 'Constipation, bradycardia, AV block and hypotension are notable. Negative inotropy can worsen systolic heart failure.',
     6: 'Can raise digoxin exposure via P-glycoprotein inhibition. Combining with beta blockers adds AV nodal and myocardial depression.',
+    8: 'Verapamil strongly slows AV nodal conduction and decreases contractility. Constipation is particularly characteristic when comparing it with diltiazem.',
+  },
+  Diltiazem: {
+    8: 'Diltiazem slows the AV node as well as dilating arteries. This distinguishes it from dihydropyridines such as amlodipine. Compare oral and IV indications, which depend on the formulation.',
+  },
+  Empagliflozin: {
+    8: 'Empagliflozin and dapagliflozin share the SGLT2 target. Their Australian kidney indications, entry criteria in key trials and renal labelling differ.',
+  },
+  Dapagliflozin: {
+    8: 'The DAPA-CKD trial showed benefit in its study population with chronic kidney disease, including people with and without diabetes. Compare the Australian kidney indication and renal criteria with empagliflozin.',
   },
   'Glyceryl trinitrate': {
     2: 'Sublingual formulations provide rapid relief of an acute angina episode. Other glyceryl trinitrate formulations can serve different purposes.',
@@ -119,14 +177,26 @@ const medicineNotes = {
   Clopidogrel: {
     1: 'A prodrug activated in part by CYP2C19. Its active metabolite irreversibly inhibits platelet ADP P2Y12 receptors.',
     6: 'Some CYP2C19 inhibitors, including omeprazole and esomeprazole, can reduce formation of the active metabolite. Concurrent antithrombotics increase bleeding.',
+    8: 'Depends on metabolic activation, so CYP2C19 genetics and inhibitors can affect response. Ticagrelor acts directly and reversibly at the same receptor.',
   },
   Ticagrelor: {
     1: 'Directly and reversibly inhibits platelet ADP P2Y12 receptors. It does not require metabolic activation to act.',
     4: 'Bleeding and dyspnoea are important. Compare the frequency of dyspnoea with clopidogrel.',
     6: 'CYP3A inhibitors or inducers can alter exposure substantially. Other antithrombotics increase bleeding.',
+    8: 'Acts directly and reversibly at P2Y12. Clopidogrel is an irreversible prodrug. Breathlessness is a distinguishing adverse effect of ticagrelor.',
   },
   Prasugrel: {
+    1: 'A thienopyridine prodrug whose active metabolite irreversibly inhibits platelet ADP P2Y12 receptors.',
+    2: 'Used with aspirin to reduce atherothrombotic events in selected people with acute coronary syndrome undergoing PCI.',
     5: 'Active bleeding and prior stroke or TIA are important exclusions. Older age and low body weight increase bleeding concern.',
+    8: 'Both prasugrel and clopidogrel require activation and bind irreversibly. Prior stroke or TIA is a particularly important exclusion for prasugrel.',
+  },
+  Dipyridamole: {
+    8: 'Dipyridamole inhibits adenosine uptake. The fixed combination with aspirin adds irreversible platelet COX-1 inhibition.',
+  },
+  'Aspirin/dipyridamole': {
+    1: 'Aspirin suppresses platelet thromboxane by irreversibly inhibiting COX-1. Dipyridamole increases platelet cyclic nucleotide signalling through effects on adenosine uptake and phosphodiesterase.',
+    8: 'Combines two antiplatelet mechanisms in one product for selected secondary stroke prevention. Formulation matters when comparing it with dipyridamole alone.',
   },
   Rivaroxaban: {
     7: 'Monitor bleeding, haemoglobin and kidney function. Use creatinine clearance calculated by Cockcroft–Gault where the Product Information specifies CrCl. INR is not used to titrate rivaroxaban.',
@@ -137,13 +207,24 @@ const medicineNotes = {
     7: 'Monitor bleeding, haemoglobin, renal function and adherence. Apply the renal and other criteria for the specific indication. Routine INR does not measure apixaban’s effect.',
     8: 'Apixaban does not have the higher-strength food requirement of rivaroxaban. Apixaban dose-reduction criteria depend on the indication.',
   },
+  Dabigatran: {
+    8: 'Dabigatran inhibits thrombin directly, while apixaban and rivaroxaban inhibit factor Xa. It is more dependent on kidney clearance and has a specific reversal agent, idarucizumab.',
+  },
   Enoxaparin: {
     1: 'A low-molecular-weight heparin that potentiates antithrombin. It has greater activity against factor Xa than against thrombin.',
     7: 'Review kidney function, bleeding, haemoglobin and platelets as indicated. Routine anti-Xa monitoring is generally unnecessary but may be considered in particular settings.',
+    8: 'Compared with unfractionated heparin, enoxaparin has more predictable subcutaneous effects and greater dependence on kidney clearance. Protamine provides only partial reversal of its anti-Xa activity.',
   },
   'Unfractionated heparin': {
     1: 'Its longer polysaccharide chains support antithrombin-mediated inhibition of both factor Xa and thrombin.',
     7: 'Therapeutic IV infusions are usually adjusted using a local aPTT or anti-Xa protocol. Platelet follow-up depends on HIT risk.',
+    8: 'Unfractionated heparin is shorter acting, is easier to titrate as an IV infusion and is more completely reversed by protamine than enoxaparin.',
+  },
+  Digoxin: {
+    3: 'Vagal effects slow the ventricular response in selected patients with AF. In HFrEF, digoxin can help symptoms and reduce some hospitalisations. Its role differs from treatments with a proven survival benefit.',
+  },
+  Flecainide: {
+    3: 'Fast sodium-channel blockade slows conduction and can restore or maintain sinus rhythm in selected people with AF. This is a rhythm-control benefit.',
   },
   Amiodarone: {
     1: 'Predominantly prolongs repolarisation through potassium-channel blockade. It also blocks sodium and calcium channels and has antiadrenergic activity.',
@@ -155,6 +236,7 @@ const medicineNotes = {
     4: 'Bradycardia, dizziness, hypotension and bronchospasm can occur. QT prolongation can lead to torsades de pointes, especially with impaired clearance or low potassium or magnesium.',
     5: 'Review baseline QT, potassium, magnesium and kidney function. Non-selective beta blockade also makes bronchospasm and some conduction disorders important exclusions.',
     7: 'Monitor QTc, heart rate, renal function and potassium or magnesium. Impaired renal clearance increases proarrhythmic risk.',
+    8: 'Sotalol adds non-selective beta blockade and depends heavily on renal clearance. Amiodarone acts on several channel types, persists much longer and has distinct organ toxicities.',
   },
   Pravastatin: {
     8: 'Pravastatin undergoes little CYP metabolism and is less potent for LDL lowering at standard doses than high-intensity atorvastatin or rosuvastatin.',
@@ -162,16 +244,50 @@ const medicineNotes = {
   Atorvastatin: {
     8: 'A potent LDL-lowering statin metabolised mainly through CYP3A4. Pravastatin has fewer CYP3A4 interactions.',
   },
+  Rosuvastatin: {
+    8: 'Can produce substantial LDL reduction. Transporter interactions and renal function are more relevant to exposure than CYP3A4 metabolism.',
+  },
+  Simvastatin: {
+    8: 'An ester prodrug with substantial CYP3A4 interaction potential. Compare it with pravastatin, which has little CYP metabolism.',
+  },
+  Ezetimibe: {
+    3: 'Reduces LDL by limiting intestinal cholesterol uptake. This complements a statin’s effect on hepatic cholesterol synthesis.',
+  },
+  Fenofibrate: {
+    8: 'Converted to fenofibric acid. Compared with gemfibrozil, it generally has fewer pharmacokinetic interactions with statins, although muscle toxicity and renal considerations still matter.',
+  },
+  Gemfibrozil: {
+    8: 'Gemfibrozil has more substantial interactions with several statins than fenofibrate and can greatly increase repaglinide exposure.',
+  },
+  'Omega-3 fish oil': {
+    3: 'The main lipid effect is lowering triglycerides. LDL lowering is the principal effect to compare with statins, ezetimibe and PCSK9-targeting treatment.',
+  },
   'Ferric carboxymaltose': {
+    2: 'Intravenous replacement for confirmed iron deficiency when oral iron is ineffective, unsuitable or a rapid replenishment of iron is clinically needed.',
     4: 'Infusion reactions and hypophosphataemia are important. Persistent or repeated hypophosphataemia can rarely lead to bone complications.',
     7: 'Monitor iron response and consider serum phosphate in patients with risk factors or repeated high-dose courses.',
+    8: 'Bypasses the need for intestinal absorption. Compare intravenous infusion reactions and risk of hypophosphataemia with the mainly gastrointestinal effects of oral ferrous sulfate.',
   },
   'Ferrous sulfate': {
     4: 'Nausea, constipation, abdominal discomfort and dark stools are common with oral iron. An iron overdose can be serious, especially in children.',
     7: 'Follow the haemoglobin response and iron stores as appropriate. A poor response can reflect impaired absorption, ongoing loss or a different cause of anaemia.',
+    8: 'Oral iron salts have different elemental iron content. Absorption and gastrointestinal tolerance are key differences from intravenous iron.',
+  },
+  Hydroxocobalamin: {
+    8: 'After intramuscular administration, hydroxocobalamin is retained for longer than cyanocobalamin. The cause of deficiency helps determine the appropriate replacement route.',
+  },
+  Cyanocobalamin: {
+    8: 'Available in oral preparations and some injectable formulations. Intramuscular hydroxocobalamin generally gives more prolonged B12 levels.',
+  },
+  'Epoetin alfa': {
+    8: 'A recombinant form of erythropoietin. Darbepoetin alfa has extra carbohydrate chains that extend its duration of action.',
+  },
+  'Darbepoetin alfa': {
+    8: 'Additional glycosylation extends its half-life compared with epoetin alfa, allowing longer intervals between administrations in appropriate settings.',
   },
   Carbamazepine: {
     1: 'Promotes the inactivated state of voltage-gated sodium channels, reducing sustained repetitive firing.',
+    2: 'Used for focal seizures and other product-specific indications such as trigeminal neuralgia. Absence and myoclonic seizures can respond differently and may worsen.',
     4: 'Dizziness, diplopia, ataxia and hyponatraemia. Serious rash and rare blood dyscrasias are important.',
     6: 'Induces multiple enzymes and autoinduces its own metabolism. This can lower exposure to hormonal contraceptives and some anticoagulants.',
     7: 'Follow seizure control, sodium, blood count and liver function as indicated. Check drug concentrations when clinically relevant.',
@@ -179,8 +295,10 @@ const medicineNotes = {
   },
   Lamotrigine: {
     1: 'Inhibits voltage-sensitive sodium channels and can reduce release of excitatory neurotransmitters such as glutamate.',
+    2: 'Used for selected focal and generalised seizure disorders. Some products also cover prevention of mood episodes in bipolar disorder.',
     4: 'Rash can rarely progress to Stevens–Johnson syndrome or toxic epidermal necrolysis. Risk rises with rapid escalation or coadministration of valproate.',
     6: 'Valproate reduces lamotrigine clearance. Some oestrogen-containing contraceptives increase clearance.',
+    8: 'Lamotrigine has less enzyme-inducing activity than carbamazepine or phenytoin. Valproate markedly slows its clearance, which makes rash risk a key comparison.',
   },
   Phenytoin: {
     4: 'Nystagmus, ataxia, gingival overgrowth, rash and long-term bone effects are important examples.',
@@ -188,32 +306,83 @@ const medicineNotes = {
   },
   'Sodium valproate': {
     1: 'Increases GABA-mediated inhibition and modulates voltage-gated sodium channels. Multiple actions contribute to its broad antiseizure activity.',
+    2: 'Used for multiple seizure types. Reproductive risks and the Australian product restrictions are central to its use.',
     4: 'Tremor, weight gain, thrombocytopenia and GI effects can occur. Serious hepatotoxicity and pancreatitis are key risks.',
     5: 'Has major fetal malformation and neurodevelopmental risks. Pregnancy-related use is subject to strict product-specific restrictions and specialist review.',
     6: 'Can markedly reduce lamotrigine clearance. Carbapenem antibiotics can sharply reduce valproate concentrations.',
     7: 'Follow seizure control, liver function and blood counts as indicated. Reproductive safety review is essential where relevant.',
+    8: 'A broad-spectrum antiseizure medicine with substantial reproductive risk and several enzyme-inhibiting interactions. Carbamazepine and phenytoin instead induce important drug-metabolising enzymes.',
   },
   Topiramate: {
     1: 'Modulates voltage-gated sodium channels, enhances some GABA-A responses, inhibits AMPA/kainate signalling and weakly inhibits carbonic anhydrase.',
     4: 'Cognitive slowing, paraesthesia, kidney stones and metabolic acidosis are important. Acute visual symptoms can signal rare angle-closure glaucoma.',
     5: 'Pregnancy restrictions are indication-specific. Review the current Product Information, renal function and history of kidney stones.',
     7: 'Monitor seizure or migraine response as relevant, cognitive effects, renal status and bicarbonate when indicated.',
+    8: 'Topiramate inhibits carbonic anhydrase, helping explain paraesthesia, acidosis and renal stones. Valproate’s safety profile instead has greater emphasis on liver injury, weight gain and thrombocytopenia.',
+  },
+  'Levodopa/carbidopa': {
+    8: 'Carbidopa and benserazide both inhibit peripheral levodopa conversion. Differences between available oral formulations matter because release profile affects onset and wearing off.',
+  },
+  'Levodopa/benserazide': {
+    8: 'Uses the same peripheral inhibition strategy as levodopa/carbidopa. Dispersible and controlled-release preparations have different onset and duration.',
+  },
+  Pramipexole: {
+    8: 'An oral dopamine agonist eliminated largely by the kidney. Rotigotine provides dopamine agonist activity through a transdermal patch.',
   },
   Rotigotine: {
     4: 'In addition to dopamine-agonist effects such as sleepiness and orthostatic symptoms, a patch can cause local skin reactions.',
+    8: 'The transdermal patch provides continuous delivery. Oral pramipexole has different absorption and greater dependence on renal clearance.',
     9: 'Recall patch rotation and why external heat matters. The Neupro patch has an aluminium-containing backing and must be removed before MRI or cardioversion.',
+  },
+  Rasagiline: {
+    8: 'Rasagiline is largely metabolised via CYP1A2 and has an aminoindan metabolite. Selegiline instead produces amphetamine-related metabolites.',
+  },
+  Selegiline: {
+    8: 'An MAO-B inhibitor with amphetamine-related metabolites. Rasagiline shares the target but has a different metabolite and interaction profile.',
+  },
+  Donepezil: {
+    8: 'Donepezil is primarily an acetylcholinesterase inhibitor. Rivastigmine also inhibits butyrylcholinesterase and has a transdermal option.',
+  },
+  Rivastigmine: {
+    1: 'Inhibits both acetylcholinesterase and butyrylcholinesterase, increasing acetylcholine signalling.',
+    8: 'Available in oral and transdermal forms. Patch use makes single-patch application and skin checks especially important.',
+  },
+  'Nicotine patch': {
+    8: 'Delivers nicotine steadily through the skin for background withdrawal. Gum and lozenges act through the mouth and can address breakthrough cravings.',
+  },
+  'Nicotine gum': {
+    8: 'Uses a chew-and-park technique so nicotine is absorbed through the lining of the mouth. A patch provides steadier background delivery.',
+  },
+  'Nicotine lozenge': {
+    8: 'Dissolves gradually in the mouth and uses buccal absorption. Gum also uses buccal absorption but has a different technique.',
+  },
+  Liraglutide: {
+    8: 'A shorter-acting injectable GLP-1 receptor agonist than injectable semaglutide. Weight management and diabetes indications belong to specific products.',
+  },
+  Semaglutide: {
+    8: 'Long-acting GLP-1 receptor agonist available in oral and injectable products. The administration requirements and approved indications depend on the formulation.',
+  },
+  Hydrocortisone: {
+    8: 'The plain topical hydrocortisone products represented here are mild corticosteroids. Mometasone furoate is more potent. Drug, vehicle and application site all affect exposure.',
+  },
+  'Mometasone furoate': {
+    8: 'A more potent topical corticosteroid than plain hydrocortisone. The vehicle and skin site help determine suitability and local exposure.',
   },
   Clotrimazole: {
     1: 'An azole that inhibits fungal lanosterol 14-alpha-demethylase, impairing ergosterol synthesis and fungal membrane function.',
+    8: 'An azole with activity against a range of fungi, including some yeasts. Terbinafine targets a different step in ergosterol synthesis and has strong dermatophyte activity.',
   },
   Terbinafine: {
     1: 'An allylamine that inhibits fungal squalene epoxidase. This depletes ergosterol and promotes intracellular squalene accumulation.',
+    8: 'Topical terbinafine has strong activity against dermatophytes. Clotrimazole is an azole with wider use for some yeast infections. Oral terbinafine has a different safety and interaction profile.',
   },
   Adapalene: {
     1: 'A topical retinoid that acts at nuclear retinoic acid receptors, normalising follicular keratinisation and reducing inflammation.',
+    8: 'Targets comedone formation and inflammation. Benzoyl peroxide acts through oxidation and can complement adapalene in a combination product.',
   },
   'Benzoyl peroxide': {
     1: 'Generates reactive oxygen species in the skin, reducing Cutibacterium acnes and exerting a mild comedolytic effect.',
+    8: 'Acts as an oxidising antibacterial, which helps distinguish it from adapalene’s effect on follicular keratinisation. Fabric bleaching is characteristic.',
     9: 'Can dry the skin and bleach clothing or towels. Review application instructions and avoid sensitive skin sites such as the eyes.',
   },
 };
@@ -237,8 +406,28 @@ const areaReferences = {
 };
 
 const medicineReferences = {
-  Eplerenone: ['Australian Product Information for eplerenone',
-    'https://apps.medicines.org.au/files/gopinspt.pdf'],
+  Atenolol: ['Australian Product Information for atenolol',
+    'https://www.safetyandquality.gov.au/medicine-finder/apx-atenolol'],
+  Candesartan: ['Australian Product Information for candesartan',
+    'https://www.safetyandquality.gov.au/medicine-finder/atacand'],
+  Telmisartan: ['Australian Product Information for telmisartan',
+    'https://www.safetyandquality.gov.au/medicine-finder/micardis'],
+  Losartan: ['Australian Product Information for losartan',
+    'https://www.safetyandquality.gov.au/medicine-finder/cozaar'],
+  Felodipine: ['Australian Product Information for felodipine',
+    'https://www.safetyandquality.gov.au/medicine-finder/felodur-er'],
+  Eplerenone: ['TGA product record for eplerenone',
+    'https://www.tga.gov.au/resources/artg/100162'],
+  Enoxaparin: ['Australian Product Information for enoxaparin',
+    'https://www.safetyandquality.gov.au/medicine-finder/clexane-and-clexane-forte'],
+  Flecainide: ['Australian Product Information for flecainide',
+    'https://www.safetyandquality.gov.au/medicine-finder/flecainide-sandoz-tablets'],
+  Fenofibrate: ['Australian Product Information for fenofibrate',
+    'https://www.safetyandquality.gov.au/medicine-finder/lipidil'],
+  Hydroxocobalamin: ['Australian Product Information for hydroxocobalamin',
+    'https://www.safetyandquality.gov.au/medicine-finder/hydroxo-b12-injection'],
   Levetiracetam: ['Australian Commission on Safety and Quality in Health Care: Levetiracetam PI',
     'https://www.safetyandquality.gov.au/medicine-finder/levetiracetam-sz'],
+  Hydrocortisone: ['Australian Product Information for topical hydrocortisone',
+    'https://www.safetyandquality.gov.au/medicine-finder/dermaid-cream'],
 };
