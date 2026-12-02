@@ -7,8 +7,9 @@ const phrm3101Data = {
       groups: [
         ['Penicillin antibiotics', 'Amoxicillin', 'Amoxicillin/clavulanate'],
         ['First-generation cephalosporins', 'Cefalexin'],
+        ['Third-generation cephalosporins', 'Ceftriaxone'],
         ['Tetracyclines', 'Doxycycline'],
-        ['Macrolides', 'Azithromycin'],
+        ['Macrolides', 'Azithromycin', 'Clarithromycin'],
         ['Antibacterial folate antagonists', 'Trimethoprim/sulfamethoxazole'],
         ['Nitroimidazoles', 'Metronidazole'],
       ],
@@ -60,6 +61,7 @@ const phrm3101Data = {
     },
   ],
   classNotes: {
+    'Third-generation cephalosporins': 'Bind bacterial penicillin-binding proteins and inhibit peptidoglycan cross-linking, disrupting bacterial cell-wall synthesis.|Selected serious infections caused by susceptible bacteria. Ceftriaxone is a representative parenteral medicine for bacterial meningitis.|Ceftriaxone reaches cerebrospinal fluid when meninges are inflamed. Its spectrum and site of use differ from oral cefalexin.|Diarrhoea, rash, severe allergic reactions and biliary sludge or precipitates. Consider antibiotic-associated colitis with significant diarrhoea.|Check severe beta-lactam hypersensitivity and neonatal restrictions. Hyperbilirubinaemic neonates and neonates needing IV calcium are key exclusions for ceftriaxone.|Ceftriaxone can form a precipitate with IV calcium-containing fluids. INR can rise in people taking warfarin.|Monitor clinical response, microbiology and hypersensitivity. Review blood count and organ function in prolonged treatment as appropriate.|Ceftriaxone is a parenteral third-generation cephalosporin. Compare the infection site and target organisms with oral first-generation cefalexin.|Recall why severe allergic symptoms or significant persistent diarrhoea need prompt review and why a medicine history matters in hospital.',
     'Penicillin antibiotics': 'Bind bacterial penicillin-binding proteins and inhibit peptidoglycan cross-linking, weakening the cell wall of growing susceptible bacteria.|Selected susceptible bacterial infections. Context and current guidelines determine when a narrower agent is appropriate.|Bactericidal activity against susceptible organisms. Clavulanate restores activity against some beta-lactamase producers.|Diarrhoea, nausea, rash and potentially severe hypersensitivity. Amoxicillin/clavulanate can cause liver injury.|Clarify the allergy history, review renal function and check prior amoxicillin/clavulanate-associated jaundice before using the combination.|Check methotrexate clearance, probenecid effects and INR changes with warfarin. Allopurinol may increase rash with amoxicillin.|Review clinical response and hypersensitivity. Check renal function when relevant and investigate jaundice with the combination.|Amoxicillin has no beta-lactamase inhibitor. Clavulanate broadens coverage only where the enzyme is inhibited.|Recall why the drug should be taken exactly as prescribed and why leftovers should not be shared.',
     'First-generation cephalosporins': 'Inhibit penicillin-binding proteins and reduce bacterial peptidoglycan cross-linking.|Selected skin, soft-tissue and other infections caused by susceptible bacteria, depending on guidance.|Provide an oral beta-lactam option for susceptible organisms.|Diarrhoea, nausea, rash and potentially severe hypersensitivity.|Evaluate the specific beta-lactam allergy and its severity. Renal impairment can increase exposure.|Probenecid reduces renal elimination. Review anticoagulation if taking warfarin.|Check clinical response, hypersensitivity and renal function when relevant.|Cefalexin is an oral first-generation agent. Spectrum differs from later generations, so the terms are not interchangeable.|Recall the distinction between minor gastrointestinal effects and signs of severe allergy.',
     'Tetracyclines': 'Bind the bacterial 30S ribosomal subunit and prevent aminoacyl-tRNA binding, slowing protein synthesis.|Selected bacterial infections, including some atypical respiratory pathogens. Individual agents have other approved uses.|Oral activity against susceptible organisms that may not be covered by beta-lactams.|Nausea, oesophageal irritation, photosensitivity and sometimes candidiasis.|Check product restrictions for pregnancy and children, and risk from swallowing difficulties or oesophageal disease.|Iron, calcium, magnesium and aluminium products can reduce absorption. Check retinoids because of intracranial hypertension risk.|Review response, swallowing pain and photosensitivity. Consider INR review if used with warfarin.|Doxycycline has high oral bioavailability and differs from older tetracyclines in handling during renal impairment.|Recall why taking the tablet with sufficient water and remaining upright matters, and how to check mineral separation.',
@@ -82,6 +84,22 @@ const phrm3101Data = {
     'Mycophenolate formulations': 'Mycophenolic acid inhibits IMP dehydrogenase, reducing de novo guanine nucleotide synthesis needed for lymphocyte proliferation.|Specialist prevention of graft rejection as part of combination transplant regimens.|Suppresses proliferation of activated T and B lymphocytes.|Diarrhoea, low white cell counts and increased infection risk.|Major reproductive safety risks. Specialist advice is required before changes or pregnancy planning.|Antacids, bile acid binders and some antimicrobials may affect exposure. Ciclosporin can reduce mycophenolic acid exposure.|Monitor blood count, infection and gastrointestinal tolerance according to transplant service guidance.|Mofetil is a prodrug. Sodium is an enteric-coated salt. Do not assume milligram-for-milligram substitution.|Recall why formulation, pregnancy precautions and prompt reporting of infection signs matter.',
   },
   medicineNotes: {
+    Ceftriaxone: {
+      2: 'A representative hospital antibiotic for suspected or confirmed bacterial meningitis. Local protocols determine any additional cover based on age, risk factors and likely organisms.',
+      4: 'Prioritise severe beta-lactam hypersensitivity, significant antibiotic-associated diarrhoea and biliary sludge or pseudolithiasis. Blood-count changes can occur.',
+      5: 'Review severe beta-lactam allergy. The Product Information excludes hyperbilirubinaemic neonates, premature neonates up to the specified postmenstrual age and neonates requiring or expected to require IV calcium.',
+      7: 'Monitor clinical response and cultures. Monitor blood counts in prolonged courses and review liver and kidney function when clinically indicated. Check INR if taking a vitamin K antagonist.',
+    },
+    Clarithromycin: {
+      1: 'Clarithromycin binds to the bacterial 50S ribosomal subunit and inhibits protein synthesis.',
+      2: 'Selected susceptible respiratory and other infections. It may be part of a combination for Helicobacter pylori when local guidance and likely susceptibility support its use.',
+      3: 'Provides activity against susceptible respiratory organisms, including some atypical pathogens.',
+      4: 'Gastrointestinal upset and altered taste are common. Clinically important risks include liver injury and QT prolongation, which can lead to torsades de pointes.',
+      5: 'The Australian Klacid Product Information lists known QT prolongation, a history of ventricular arrhythmia, hypokalaemia and hypomagnesaemia as contraindications. Review renal and hepatic function and check for contraindicated medicines.',
+      7: 'Review clinical response and signs of liver injury. Monitor INR with warfarin and relevant drug levels or ECG and electrolytes when the interaction or cardiac risk warrants it.',
+      8: 'Clarithromycin inhibits CYP3A4 and P-glycoprotein, so it has more interaction potential than azithromycin. Both can prolong QT.',
+      9: 'Explain why the full medicine list, including medicines for cholesterol, gout and transplant, must be checked. Fainting, palpitations, jaundice or unusual bleeding need prompt review.',
+    },
     Amoxicillin: { 8: 'An aminopenicillin without a beta-lactamase inhibitor. Compare its narrower coverage with the clavulanate combination.' },
     'Amoxicillin/clavulanate': {
       1: 'Amoxicillin inhibits bacterial cell-wall synthesis. Clavulanate inhibits some beta-lactamases, protecting amoxicillin from breakdown.',
@@ -121,8 +139,10 @@ const phrm3101Data = {
     Amoxicillin: 'amoxil-capsules',
     'Amoxicillin/clavulanate': 'augmentin-duo-augmentin-duo-forte-tablets',
     Cefalexin: 'keflex-capsulessuspension',
+    Ceftriaxone: 'ceftriaxone-viatris',
     Doxycycline: 'doryx',
     Azithromycin: 'zithromax',
+    Clarithromycin: 'https://www.tga.gov.au/resources/artg/52473',
     'Trimethoprim/sulfamethoxazole': 'bactrim-ds-tablets',
     Metronidazole: 'flagyl',
     Fluconazole: 'fluconazole-sandoz',
@@ -150,6 +170,20 @@ const phrm3101Data = {
     source.startsWith('https:') ? source : 'https://www.safetyandquality.gov.au/medicine-finder/' + source,
   ]])),
   interactions: {
+    Ceftriaxone: { priority: [
+      ['IV calcium-containing solutions', 'Mixing ceftriaxone with IV calcium solutions such as Hartmann’s can form precipitates. Ceftriaxone is contraindicated in neonates who need or are expected to need IV calcium.'],
+      ['Warfarin', 'INR can rise during ceftriaxone treatment in people taking warfarin. Monitor INR and assess for bleeding.'],
+    ], replace: true },
+    Clarithromycin: { priority: [
+      ['Warfarin', 'Clarithromycin can raise INR and increase serious bleeding risk. Closer INR monitoring is needed.'],
+      ['Other medicines that prolong QT, such as sotalol', 'The effects can add and increase the risk of torsades de pointes. Some combinations are contraindicated.'],
+      ['Simvastatin, lovastatin and atorvastatin', 'CYP3A4 inhibition can raise statin exposure and increase myopathy or rhabdomyolysis risk. Simvastatin and lovastatin are contraindicated. Atorvastatin requires review.'],
+      ['Colchicine', 'CYP3A4 and P-glycoprotein inhibition can cause serious or fatal colchicine toxicity. The Australian Klacid Product Information contraindicates co-administration.'],
+      ['Tacrolimus or ciclosporin', 'CYP3A inhibition can raise concentrations and toxicity risk. The transplant team needs to assess any proposed combination.'],
+    ], more: [
+      ['Digoxin', 'P-glycoprotein inhibition can increase digoxin exposure and toxicity risk.'],
+      ['Ticagrelor or ivabradine', 'CYP3A inhibition can increase exposure. Both combinations are contraindicated in the Australian Klacid Product Information.'],
+    ], replace: true },
     'Trimethoprim/sulfamethoxazole': { priority: [
       ['Warfarin', 'Co-trimoxazole may increase warfarin’s anticoagulant effect and INR, increasing bleeding risk.'],
       ['Methotrexate', 'Overlapping antifolate effects and altered drug handling can increase bone-marrow toxicity.'],

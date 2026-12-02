@@ -49,6 +49,7 @@ const revisionAreas = [
       ['Direct thrombin inhibitors', 'Dabigatran'],
       ['Heparins', 'Unfractionated heparin', 'Enoxaparin'],
       ['Synthetic indirect factor Xa inhibitors', 'Fondaparinux'],
+      ['Fibrinolytics (thrombolytics)', 'Alteplase', 'Tenecteplase'],
     ],
   },
   {

@@ -1,6 +1,10 @@
 // Priority pairs name the interacting medicines or products and explain the result.
 // A medicine can add distinguishing pairs, replace a broad class list, or add context.
 const classInteractions = {
+  'Fibrinolytics (thrombolytics)': [
+    ['Anticoagulants such as warfarin, a DOAC or heparin', 'Add to bleeding risk. Recent anticoagulant use is part of stroke thrombolysis eligibility assessment. Some cardiac protocols include anticoagulant therapy.'],
+    ['Antiplatelets such as aspirin or clopidogrel, and NSAIDs', 'Reduced platelet function can increase bleeding. Timing and any intended combination are determined by the indication and protocol.'],
+  ],
   'Synthetic indirect factor Xa inhibitors': [
     ['Other anticoagulants or thrombolytics', 'Overlapping anticoagulant or fibrinolytic effects add to bleeding risk. Any planned overlap or transition requires clinical oversight.'],
     ['Antiplatelets such as aspirin or clopidogrel', 'Reduced platelet function adds to anticoagulant bleeding risk even without a direct effect on fondaparinux concentrations.'],

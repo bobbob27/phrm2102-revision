@@ -2,6 +2,18 @@
 // Priority rows are visible on opening the answer and optional rows provide context.
 const structuredSafety = {
   classes: {
+    'Fibrinolytics (thrombolytics)': {
+      4: { priority: [
+        ['Major bleeding', 'Intracranial haemorrhage is the most serious concern. Internal bleeding and bleeding at puncture sites can also occur.'],
+        ['Angioedema and hypersensitivity', 'Swelling of the tongue or airway requires immediate attention. The risk of angioedema is higher with ACE inhibitor use.'],
+      ], more: [
+        ['Reperfusion arrhythmias', 'Restoring coronary blood flow during treatment of myocardial infarction can be accompanied by arrhythmias.'],
+      ] },
+      5: { priority: [
+        ['Bleeding or intracranial haemorrhage', 'Major active bleeding and known intracranial haemorrhage are key exclusions. Stroke thrombolysis requires brain imaging to exclude bleeding.'],
+        ['High-risk history or current medicines', 'Recent major surgery or trauma, severe uncontrolled hypertension and anticoagulant exposure require indication-specific eligibility checks.'],
+      ] },
+    },
     'ACE inhibitors': {
       4: { priority: [
         ['Dry cough and dizziness', 'Reduced bradykinin breakdown contributes to cough. Blood pressure lowering can cause light-headedness.'],

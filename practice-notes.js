@@ -5,6 +5,16 @@ function practicePair(monitoring, counselling) {
 
 const structuredPractice = {
   classes: {
+    'Fibrinolytics (thrombolytics)': practicePair(
+      [
+        ['Bleeding and blood pressure', 'Hospital staff monitor blood pressure, puncture sites and signs of internal bleeding.'],
+        ['Response to reperfusion', 'After stroke, follow neurological status and repeat imaging according to the protocol. After coronary thrombolysis, assess ECG changes, rhythm and symptoms.'],
+      ],
+      [
+        ['What to report immediately', 'A sudden severe headache, new neurological symptoms, unexplained bleeding or swelling of the tongue should be reported immediately to the treating team.'],
+        ['Why the medicine history matters', 'Tell the treating team about recent anticoagulants, antiplatelets and procedures. The emergency team decides when medicines can be restarted.'],
+      ],
+    ),
     'ACE inhibitors': practicePair(
       [
         ['Creatinine and potassium', 'Check at baseline and again after starting or changing therapy. A change can reflect reduced filtration, hyperkalaemia or volume depletion.'],
@@ -742,6 +752,7 @@ const structuredPractice = {
     },
   },
   references: {
+    Tenecteplase: ['Australian Product Information for Metalyse (myocardial infarction presentation)', 'https://www.tga.gov.au/resources/artg/75013'],
     'Sacubitril/valsartan': ['Australian Product Information for Entresto', 'https://www.safetyandquality.gov.au/medicine-finder/entresto'],
     Empagliflozin: ['TGA safety update on SGLT2 inhibitors and ketoacidosis', 'https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/sodium-glucose-co-transporter-2-inhibitors'],
     Dapagliflozin: ['TGA safety update on SGLT2 inhibitors and ketoacidosis', 'https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/sodium-glucose-co-transporter-2-inhibitors'],

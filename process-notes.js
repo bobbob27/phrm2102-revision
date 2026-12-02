@@ -208,7 +208,7 @@ const processNotes = [
       'Class Ic antiarrhythmics': 'Flecainide slows depolarisation and can widen the QRS, a different change from prolonging the recovery phase.',
       'Loop diuretics': 'Low potassium or magnesium can increase vulnerability to drug-related arrhythmias.',
       'Thiazide and thiazide-like diuretics': 'Electrolyte loss helps explain why potassium matters when a QT-prolonging medicine is present.',
-      Macrolides: { answer: 'Adverse effects', note: 'Azithromycin can prolong the QT interval. Low potassium, a prolonged baseline QT interval or other QT-prolonging medicines can increase the risk of torsades de pointes.' },
+      Macrolides: { answer: 'Adverse effects', note: 'Azithromycin and clarithromycin can prolong the QT interval. Low potassium, a prolonged baseline QT interval or other QT-prolonging medicines can increase the risk of torsades de pointes.' },
       'Systemic triazole antifungals': { answer: 'Adverse effects', note: 'Fluconazole can prolong the QT interval. Other QT-prolonging medicines and electrolyte abnormalities can add to this risk.' },
     },
     related: ['atrioventricular-conduction', 'renal-sodium-transport'],
@@ -311,8 +311,25 @@ const processNotes = [
       Heparins: 'Heparins enhance the action of antithrombin. Unfractionated heparin inhibits both Xa and thrombin, while enoxaparin has a greater relative effect on Xa.',
       'Synthetic indirect factor Xa inhibitors': 'Fondaparinux helps antithrombin inactivate factor Xa. This reduces thrombin generation without directly inhibiting thrombin.',
     },
-    related: ['platelet-activation', 'atrioventricular-conduction'],
+    related: ['platelet-activation', 'atrioventricular-conduction', 'fibrinolysis'],
     source: ['Australian Product Information for rivaroxaban, mechanism of action', 'https://www.safetyandquality.gov.au/medicine-finder/xarelto'],
+  },
+  {
+    id: 'fibrinolysis',
+    name: 'Fibrinolysis, plasminogen and plasmin',
+    area: 'Blood and lipids',
+    aliases: ['fibrinolysis', 'plasminogen', 'plasmin', 'tissue plasminogen activator', 'tPA', 'fibrin mesh'],
+    definition: 'Fibrinolysis is the breakdown of the fibrin mesh that stabilises a blood clot. Plasmin is the enzyme that cuts fibrin strands.',
+    steps: [
+      'Tissue plasminogen activator converts inactive plasminogen into plasmin, particularly when both are bound to fibrin in a clot.',
+      'Plasmin cuts fibrin strands into smaller fragments. The mesh loses its structure as fibrin breaks down.',
+      'Medicines that promote fibrinolysis can help restore flow through a blocked vessel. They can also disrupt clots that are controlling bleeding elsewhere.',
+    ],
+    contexts: {
+      'Fibrinolytics (thrombolytics)': 'Alteplase and tenecteplase activate plasminogen to break down fibrin in an existing clot. This explains both their role in reperfusion and their major bleeding risk.',
+    },
+    related: ['coagulation', 'platelet-activation'],
+    source: ['Australian Product Information for Actilyse, pharmacodynamics', 'https://www.tga.gov.au/resources/artg/64240'],
   },
   {
     id: 'ldl-receptor-clearance',
@@ -471,6 +488,7 @@ const processNotes = [
     contexts: {
       'Penicillin antibiotics': 'Amoxicillin acts on PBPs. Clavulanate can prevent some beta-lactamases from inactivating amoxicillin.',
       'First-generation cephalosporins': 'Cefalexin acts on PBPs too. Shared mechanism does not make its spectrum or allergy implications identical to those of penicillins.',
+      'Third-generation cephalosporins': 'Ceftriaxone also inhibits PBPs. Its site of use and spectrum differ from oral cefalexin, which matters when comparing treatment for serious infections such as meningitis.',
     },
     related: ['antimicrobial-susceptibility', 'bacterial-ribosomes'],
     source: ['Australian Product Information for amoxicillin/clavulanate', 'https://www.safetyandquality.gov.au/medicine-finder/augmentin-duo-augmentin-duo-forte-tablets'],
@@ -486,7 +504,7 @@ const processNotes = [
     ],
     contexts: {
       Tetracyclines: 'Doxycycline acts at 30S and obstructs the binding of aminoacyl-tRNA.',
-      Macrolides: 'Azithromycin binds to 50S and interferes with protein synthesis.',
+      Macrolides: 'Azithromycin and clarithromycin bind to 50S and interfere with protein synthesis.',
       'Ocular antibiotics': 'Chloramphenicol acts at 50S. The eye-drop formulation is intended for local use.',
     },
     related: ['bacterial-cell-wall', 'antimicrobial-susceptibility'],
