@@ -568,9 +568,12 @@ function applyRoute(focus = false) {
   byId('medicine-view').setAttribute('aria-current', medicationView ? 'page' : 'false');
   byId('process-view').setAttribute('aria-current', processView ? 'page' : 'false');
   if (processView) {
-    byId('skip-to-content').hash = renderProcessRoute(path, focus);
+    const heading = renderProcessRoute(path, focus);
+    byId('skip-to-content').hash = heading;
+    updateShareLink(heading === 'process-title');
     return;
   }
+  updateShareLink(false);
   byId('skip-to-content').hash = medicationView ? 'medications-title' : 'checklist-title';
   if (sourceLink) {
     focusProcessDestination(sourceLink, 'nearest');
@@ -604,19 +607,38 @@ byId('skip-to-content').addEventListener('click', (event) => {
   focusProcessDestination(byId(event.currentTarget.hash.slice(1)));
 });
 
-byId('share').hidden = location.protocol === 'file:';
-byId('share').addEventListener('click', async () => {
-  const button = byId('share');
+const shareButton = byId('share');
+let shareAddress;
+let shareLabel;
+let shareFeedback;
+let shareRequest = 0;
+
+function updateShareLink(processCard) {
   const url = new URL(location.href);
-  url.hash = '';
   url.search = '';
+  if (!processCard) url.hash = '';
+  if (url.href === shareAddress) return;
+
+  shareAddress = url.href;
+  shareLabel = processCard ? 'Copy process link' : 'Copy share link';
+  shareRequest++;
+  clearTimeout(shareFeedback);
+  shareButton.textContent = shareLabel;
+}
+
+shareButton.hidden = location.protocol === 'file:';
+shareButton.addEventListener('click', async () => {
+  const request = ++shareRequest;
+  clearTimeout(shareFeedback);
+  let message = 'Link copied';
   try {
-    await navigator.clipboard.writeText(url.href);
-    button.textContent = 'Link copied';
+    await navigator.clipboard.writeText(shareAddress);
   } catch {
-    button.textContent = 'Copy the browser address';
+    message = 'Copy the browser address';
   }
-  setTimeout(() => { button.textContent = 'Copy share link'; }, 3000);
+  if (request !== shareRequest) return;
+  shareButton.textContent = message;
+  shareFeedback = setTimeout(() => { shareButton.textContent = shareLabel; }, 3000);
 });
 
 byId('export').addEventListener('click', () => {

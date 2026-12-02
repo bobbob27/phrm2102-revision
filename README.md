@@ -4,7 +4,7 @@ A browser-local revision checklist with therapeutic class, medication and physic
 
 In **By medication**, use **Compare** to review the selected medicine alongside a medicine from the same class, another medicine or its class overview. The comparison draws on the same revision notes as the individual cards.
 
-Use **Physical processes** to look up a term, follow its steps and see where a medicine class acts. Links in mechanism answers and class lists open the relevant context and let you return to your place.
+Use **Physical processes** to look up a term, follow its steps and see where a medicine class acts. Links in mechanism answers and class lists open the relevant context and let you return to your place. **Copy process link** shares the open process card and its medicine-class context.
 
 ## Edit and publish
 
