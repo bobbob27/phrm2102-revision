@@ -8,7 +8,7 @@
   <meta name="description" content="Pharm After Class is an independent pharmacy revision checklist for UQ PHRM2102 and PHRM3101. Compare medicines and review mechanisms, interactions and physical processes.">
   <meta property="og:site_name" content="Pharm After Class">
   <title>Pharm After Class | PHRM2102 &amp; PHRM3101 Pharmacy Revision</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="topics.js?v=5" defer></script>
   <script src="study-notes.js?v=7" defer></script>
   <script src="interaction-notes.js?v=6" defer></script>
@@ -17,9 +17,9 @@
   <script src="process-notes.js?v=4" defer></script>
   <script src="phrm3101-data.js?v=3" defer></script>
   <script src="courses.js?v=2" defer></script>
-  <script src="processes.js?v=3" defer></script>
+  <script src="processes.js?v=4" defer></script>
   <script src="compare.js?v=7" defer></script>
-  <script src="checklist.js?v=10" defer></script>
+  <script src="checklist.js?v=11" defer></script>
 </head>
 <body>
   <a href="#courses-title" class="skip" id="skip-to-content">Skip to revision content</a>
@@ -75,6 +75,8 @@
         <div class="progress-heading"><span>Course progress</span><strong id="percentage">0%</strong></div>
         <progress id="overall-progress" value="0" max="1" aria-label="Course progress"></progress>
         <div class="progress-summary" id="progress-summary" aria-live="polite"></div>
+        <p id="storage-warning" role="status" hidden></p>
+        <button id="show-progress-options" class="button subtle" type="button">Manage progress</button>
       </div>
     </section>
 
@@ -136,11 +138,17 @@
           <input id="medicine-search" type="search" placeholder="e.g. carbamazepine">
           <label for="medicine-class">Therapeutic class</label>
           <select id="medicine-class"><option value="">All classes</option></select>
+          <label for="medicine-progress-filter">Filter by progress</label>
+          <select id="medicine-progress-filter">
+            <option value="all">All medicines</option>
+            <option value="todo">To revise</option>
+            <option value="done">Mastered</option>
+          </select>
           <label for="medicine-select">Select a medicine</label>
           <select id="medicine-select"></select>
         </div>
-        <section id="compare-picker" class="compare-picker" aria-labelledby="compare-picker-title" hidden>
-          <h3 id="compare-picker-title">Compare</h3>
+        <details id="compare-picker" class="compare-picker" hidden open>
+          <summary id="compare-picker-title">Compare<span class="chevron" aria-hidden="true"></span></summary>
           <p id="compare-anchor"></p>
           <h4 id="compare-peer-title">Same class</h4>
           <div id="compare-peers" class="compare-options" role="group" aria-labelledby="compare-peer-title"></div>
@@ -155,17 +163,24 @@
             <button id="compare-submit" class="button subtle" type="button" disabled>View comparison</button>
             <p id="compare-search-status" class="compare-hint" role="status"></p>
           </details>
-        </section>
+        </details>
       </div>
       <div>
-        <p id="no-medicine" class="empty" hidden>No medicines match your search.</p>
+        <div id="no-medicine" class="empty" hidden>
+          <p role="status">No medicines match these filters.</p>
+          <button id="clear-medicine-filters" class="button subtle" type="button">Clear medicine filters</button>
+        </div>
+        <p id="missing-medicine" class="empty" role="status" hidden>This medicine link could not be found in this course. Use the picker to choose a medicine.</p>
         <article id="study-card" class="study-card" aria-labelledby="medicine-title">
           <div class="study-header">
             <div>
               <h3 id="medicine-title" tabindex="-1"></h3>
               <p id="medicine-progress" aria-live="polite"></p>
             </div>
-            <button id="master-medicine" class="button primary" type="button">Mark as mastered</button>
+            <div class="study-header-actions">
+              <button id="master-medicine" class="button primary" type="button">Mark as mastered</button>
+              <button id="next-unmastered" class="button" type="button">Next unmastered</button>
+            </div>
           </div>
           <progress id="knowledge-progress" value="0" max="10" aria-label="Medication progress"></progress>
           <p class="study-instructions">Tap a heading to reveal the answer. Tick the box when you can recall it.</p>
@@ -173,7 +188,6 @@
           <div class="study-actions">
             <button id="previous-medicine" class="button" type="button">Previous</button>
             <button id="next-medicine" class="button" type="button">Next</button>
-            <button id="next-unmastered" class="button" type="button">Next unmastered</button>
             <button id="toggle-answers" class="button subtle" type="button">Reveal all</button>
           </div>
           <details class="footer-details study-sources">

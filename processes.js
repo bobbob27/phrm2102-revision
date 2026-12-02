@@ -143,6 +143,12 @@ function renderProcessCard(process, classSlug, canReturn) {
   const browse = node('a', 'button process-browse', 'Browse processes');
   browse.href = '#processes';
   actions.append(browse);
+  if (location.protocol !== 'file:') {
+    const copy = node('button', 'button subtle', 'Copy process link');
+    copy.type = 'button';
+    copy.addEventListener('click', () => copyShareLink(copy));
+    actions.append(copy);
+  }
 
   const title = node('h2', '', process.name);
   title.id = 'process-title';
@@ -243,6 +249,7 @@ function bindProcessControls() {
     if (label) {
       const id = ++nextProcessOrigin;
       processOrigins.set(id, { hash: location.hash, link, label });
+      if (processOrigins.size > 100) processOrigins.delete(processOrigins.keys().next().value);
       route = { id, depth: 0 };
     }
     const phrmProcess = route && processOrigins.has(route.id) ? { id: route.id, depth: route.depth + 1 } : null;

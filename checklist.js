@@ -35,6 +35,11 @@ const classEntries = new Map();
 const medicines = new Map();
 const checkboxes = new Map();
 const aliases = {
+  Alteplase: 'Actilyse',
+  Azithromycin: 'Zithromax',
+  Clarithromycin: 'Klacid',
+  Fondaparinux: 'Arixtra',
+  Tenecteplase: 'Metalyse',
   'Glyceryl trinitrate': 'GTN nitroglycerin',
   Hydrochlorothiazide: 'HCTZ',
   'Sodium valproate': 'valproic acid',
@@ -88,6 +93,7 @@ const courseState = activeCourseId === 'phrm2102' ? {} : { course: activeCourseI
 const freshState = () => ({ version: 1, ...courseState, classes: [], knowledge: {}, last: '' });
 let state = freshState();
 let storageAvailable = true;
+let storageWarning = '';
 let selectedMedicine;
 let availableMedicines = sortedMedicines;
 let answerDetails = [];
@@ -114,9 +120,12 @@ function parseProgress(text) {
 
 try {
   const saved = localStorage.getItem(storageKey);
-  if (saved) state = parseProgress(saved);
+  if (saved !== null) state = parseProgress(saved);
 } catch (error) {
-  storageAvailable = error.name !== 'SecurityError';
+  storageAvailable = false;
+  storageWarning = error.name === 'SecurityError'
+    ? 'This browser limits local saving. Export progress before leaving.'
+    : 'Could not read your saved progress. New changes stay in this tab until you import a backup or reset progress.';
 }
 
 function showStatus(message) {
@@ -124,14 +133,48 @@ function showStatus(message) {
   byId('status').textContent = message;
 }
 
-function save() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(state));
-    storageAvailable = true;
-  } catch {
-    storageAvailable = false;
-    showStatus('This browser could not save progress. You can still export it below.');
-  }
+function withProgressLock(task) {
+  if (!navigator.locks) return Promise.resolve(task());
+  let started = false;
+  return navigator.locks.request(storageKey, () => {
+    started = true;
+    return task();
+  }).catch((error) => {
+    if (started) throw error;
+    return task();
+  });
+}
+
+function saveChange(change, replace = false) {
+  return withProgressLock(() => {
+    let next = state;
+    let canSave = true;
+    if (!replace && storageAvailable) {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        next = saved === null ? freshState() : parseProgress(saved);
+      } catch {
+        canSave = false;
+        storageWarning = 'Could not read your saved progress. New changes stay in this tab until you import a backup or reset progress.';
+      }
+    } else if (!replace) {
+      canSave = false;
+    }
+    state = change(next);
+    if (canSave) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        storageWarning = '';
+      } catch {
+        canSave = false;
+        storageWarning = 'This browser could not save progress. Export progress before leaving.';
+      }
+    }
+    storageAvailable = canSave;
+    updateStorageWarning();
+    refreshProgress();
+    return canSave;
+  });
 }
 
 function knowledge(medicine) {
@@ -142,11 +185,13 @@ function isMastered(entry) {
   return entry.type === 'class' ? state.classes.includes(entry.id) : knowledge(entry) === masteredMask;
 }
 
-function setKnowledge(medicine, mask) {
-  if (mask) state.knowledge[medicine.id] = mask;
-  else delete state.knowledge[medicine.id];
-  save();
-  refreshProgress();
+function setKnowledge(medicine, revise) {
+  return saveChange((progress) => {
+    const mask = revise(progress.knowledge[medicine.id] || 0);
+    if (mask) progress.knowledge[medicine.id] = mask;
+    else delete progress.knowledge[medicine.id];
+    return progress;
+  });
 }
 
 function makeCheck(entry) {
@@ -156,13 +201,15 @@ function makeCheck(entry) {
   if (!checkboxes.has(entry)) checkboxes.set(entry, []);
   checkboxes.get(entry).push(input);
   input.addEventListener('change', () => {
+    const checked = input.checked;
     if (entry.type === 'medicine') {
-      setKnowledge(entry, input.checked ? masteredMask : 0);
+      setKnowledge(entry, () => checked ? masteredMask : 0);
     } else {
-      state.classes = state.classes.filter((id) => id !== entry.id);
-      if (input.checked) state.classes.push(entry.id);
-      save();
-      refreshProgress();
+      saveChange((progress) => {
+        progress.classes = progress.classes.filter((id) => id !== entry.id);
+        if (checked) progress.classes.push(entry.id);
+        return progress;
+      });
     }
   });
   return input;
@@ -322,7 +369,7 @@ function refreshProgress() {
     area.count.textContent = completed + '/' + area.entries.size + ' · ' + percentage(completed, area.entries.size) + '%';
   }
   applyFilters();
-  refreshStudyProgress();
+  updateMedicinePicker();
 }
 
 function productReference(medicine) {
@@ -473,8 +520,8 @@ function renderStudy(medicine) {
     input.setAttribute('aria-label', 'Master ' + title);
     input.addEventListener('change', () => {
       const bit = 1 << index;
-      const current = knowledge(medicine);
-      setKnowledge(medicine, input.checked ? current | bit : current & ~bit);
+      const checked = input.checked;
+      setKnowledge(medicine, (current) => checked ? current | bit : current & ~bit);
     });
     const check = node('label', 'recall-check');
     check.append(input);
@@ -528,30 +575,54 @@ for (const entry of sortedClasses) byId('medicine-class').add(new Option(entry.t
 
 function chooseMedicine(medicine, remember = true) {
   if (medicine && remember && state.last !== medicine.id) {
-    state.last = medicine.id;
-    save();
+    saveChange((progress) => ({ ...progress, last: medicine.id }));
   }
   if (medicine) byId('medicine-select').value = medicine.id;
   if (selectedMedicine !== medicine) renderStudy(medicine);
+  if (!byId('medications').hidden) updateShareLink(medicine ? '#medicine/' + medicine.id : '#medications');
+}
+
+function updateMedicinePicker(keepCurrent = true) {
+  const query = byId('medicine-search').value;
+  const category = classEntries.get(byId('medicine-class').value);
+  const progress = byId('medicine-progress-filter').value;
+  availableMedicines = sortedMedicines.filter((medicine) =>
+    (!category || medicine.classes.has(category)) &&
+    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')) &&
+    (progress === 'all' || (keepCurrent && medicine === selectedMedicine) ||
+     isMastered(medicine) === (progress === 'done')));
+  const picker = byId('medicine-select');
+  const previous = picker.value;
+  picker.replaceChildren(...availableMedicines.map((item) => new Option(item.title, item.id)));
+  picker.disabled = !availableMedicines.length;
+  picker.value = previous;
+  refreshStudyProgress();
 }
 
 function filterMedicines(preferred, remember = true) {
-  const query = byId('medicine-search').value;
-  const category = classEntries.get(byId('medicine-class').value);
-  availableMedicines = sortedMedicines.filter((medicine) =>
-    (!category || medicine.classes.has(category)) &&
-    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')));
-  const picker = byId('medicine-select');
-  picker.replaceChildren(...availableMedicines.map((item) => new Option(item.title, item.id)));
-  picker.disabled = !availableMedicines.length;
+  updateMedicinePicker(false);
   chooseMedicine(availableMedicines.includes(preferred) ? preferred : availableMedicines[0], remember);
   refreshStudyProgress();
 }
 
-byId('medicine-select').addEventListener('change', () => chooseMedicine(medicines.get(byId('medicine-select').value)));
+byId('medicine-select').addEventListener('change', () => {
+  chooseMedicine(medicines.get(byId('medicine-select').value));
+  updateMedicinePicker();
+});
 byId('medicine-search').addEventListener('input', () => filterMedicines(selectedMedicine));
 byId('medicine-class').addEventListener('change', () => filterMedicines(selectedMedicine));
-byId('master-medicine').addEventListener('click', () => setKnowledge(selectedMedicine, masteredMask));
+byId('medicine-progress-filter').addEventListener('change', () => filterMedicines(selectedMedicine));
+function clearMedicineFilters() {
+  byId('medicine-search').value = '';
+  byId('medicine-class').value = '';
+  byId('medicine-progress-filter').value = 'all';
+}
+byId('clear-medicine-filters').addEventListener('click', () => {
+  clearMedicineFilters();
+  filterMedicines(medicines.get(state.last));
+  byId('medicine-search').focus();
+});
+byId('master-medicine').addEventListener('click', () => setKnowledge(selectedMedicine, () => masteredMask));
 byId('toggle-answers').addEventListener('click', () => {
   const opening = !answerDetails.every(({ detail }) => detail.open);
   for (const { detail } of answerDetails) {
@@ -563,13 +634,19 @@ byId('toggle-answers').addEventListener('click', () => {
   }
   refreshRevealLabel();
 });
-byId('previous-medicine').addEventListener('click', () => chooseMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) - 1]));
-byId('next-medicine').addEventListener('click', () => chooseMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) + 1]));
+function moveToMedicine(medicine) {
+  if (!medicine) return;
+  chooseMedicine(medicine);
+  updateMedicinePicker();
+  focusRevisionHeading('medicine-title');
+}
+byId('previous-medicine').addEventListener('click', () => moveToMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) - 1]));
+byId('next-medicine').addEventListener('click', () => moveToMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) + 1]));
 byId('next-unmastered').addEventListener('click', () => {
   const index = availableMedicines.indexOf(selectedMedicine);
   const remaining = [...availableMedicines.slice(index + 1), ...availableMedicines.slice(0, index)];
   const next = remaining.find((medicine) => !isMastered(medicine));
-  if (next) chooseMedicine(next);
+  moveToMedicine(next);
 });
 
 function applyRoute(focus = false) {
@@ -583,7 +660,7 @@ function applyRoute(focus = false) {
   byId('course-profile-separator').hidden = home;
   document.title = home ? homePageTitle : activeCourse.code + ' | Pharm After Class';
   if (home) {
-    updateShareLink(false, true);
+    updateShareLink('', true);
     byId('skip-to-content').hash = 'courses-title';
     if (focus) focusProcessDestination(byId('courses-title'));
     return;
@@ -600,10 +677,10 @@ function applyRoute(focus = false) {
   if (processView) {
     const heading = renderProcessRoute(path, focus);
     byId('skip-to-content').hash = heading;
-    updateShareLink(heading === 'process-title');
+    updateShareLink(heading === 'process-title' ? location.hash : '#processes');
     return;
   }
-  updateShareLink(false);
+  updateShareLink(medicationView && selectedMedicine ? '#medicine/' + selectedMedicine.id : location.hash);
   byId('skip-to-content').hash = medicationView ? 'medications-title' : 'checklist-title';
   if (sourceLink) {
     focusProcessDestination(sourceLink, 'nearest');
@@ -613,14 +690,20 @@ function applyRoute(focus = false) {
     const area = areas.find((item) => item.id === path);
     if (area && !area.element.hidden) {
       area.element.open = true;
-      requestAnimationFrame(() => area.element.scrollIntoView());
-    }
+      focusProcessDestination(area.element.querySelector('summary'));
+    } else if (focus) focusProcessDestination(byId('checklist-title'));
     return;
   }
   const linked = medicines.get(path.slice('medicine/'.length));
-  if (linked) {
-    byId('medicine-search').value = '';
-    byId('medicine-class').value = '';
+  const medicineLink = path.startsWith('medicine/');
+  byId('missing-medicine').hidden = !medicineLink || Boolean(linked);
+  if (medicineLink) {
+    clearMedicineFilters();
+    if (compareTarget) {
+      compareTarget = '';
+      renderCompareChoices();
+      renderComparison();
+    }
   }
   const fallback = medicines.get(state.last) || medicines.get('bisoprolol');
   filterMedicines(linked || selectedMedicine || fallback);
@@ -628,7 +711,7 @@ function applyRoute(focus = false) {
     byId('medications').scrollIntoView();
     const heading = byId('comparison-card').hidden ? 'medicine-title' : 'comparison-title';
     byId(heading).focus({ preventScroll: true });
-  }
+  } else if (focus) focusProcessDestination(byId('medications-title'));
 }
 
 window.addEventListener('hashchange', () => applyRoute(true));
@@ -643,23 +726,26 @@ let shareLabel;
 let shareFeedback;
 let shareRequest = 0;
 
-function updateShareLink(processCard, home = false) {
+function updateShareLink(hash, home = false) {
   const url = new URL(location.href);
   url.search = '';
   if (!home) url.searchParams.set('course', activeCourseId);
-  if (!processCard) url.hash = '';
+  url.hash = hash;
+  shareButton.hidden = location.protocol === 'file:' || hash.startsWith('#processes/');
   if (url.href === shareAddress) return;
 
   shareAddress = url.href;
-  shareLabel = processCard ? 'Copy process link' : 'Copy link';
+  shareLabel = hash.startsWith('#processes/') ? 'Copy process link'
+    : hash.startsWith('#medicine/') ? 'Copy medicine link' : 'Copy link';
   shareRequest++;
   clearTimeout(shareFeedback);
   shareButton.textContent = shareLabel;
 }
 
 shareButton.hidden = location.protocol === 'file:';
-shareButton.addEventListener('click', async () => {
+async function copyShareLink(button) {
   const request = ++shareRequest;
+  const label = button === shareButton ? shareLabel : 'Copy process link';
   clearTimeout(shareFeedback);
   let message = 'Link copied';
   try {
@@ -668,11 +754,12 @@ shareButton.addEventListener('click', async () => {
     message = 'Copy the browser address';
   }
   if (request !== shareRequest) return;
-  shareButton.textContent = message;
-  shareFeedback = setTimeout(() => { shareButton.textContent = shareLabel; }, 3000);
-});
+  button.textContent = message;
+  shareFeedback = setTimeout(() => { button.textContent = label; }, 3000);
+}
+shareButton.addEventListener('click', () => copyShareLink(shareButton));
 
-byId('export').addEventListener('click', () => {
+byId('export').addEventListener('click', () => withProgressLock(() => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const link = node('a');
   const address = URL.createObjectURL(blob);
@@ -680,9 +767,14 @@ byId('export').addEventListener('click', () => {
   link.download = activeCourseId + '-progress.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(address), 1000);
-});
+}));
 
 byId('import').addEventListener('click', () => byId('import-file').click());
+byId('show-progress-options').addEventListener('click', () => {
+  const options = byId('course-progress-options');
+  options.open = true;
+  focusProcessDestination(options.querySelector('summary'));
+});
 byId('import-file').addEventListener('change', async (event) => {
   const file = event.target.files[0];
   event.target.value = '';
@@ -694,10 +786,7 @@ byId('import-file').addEventListener('change', async (event) => {
   try {
     const imported = parseProgress(await file.text());
     if (!confirm('Replace your current progress with this export?')) return;
-    state = imported;
-    save();
-    refreshProgress();
-    if (storageAvailable) showStatus('Progress imported.');
+    if (await saveChange(() => imported, true)) showStatus('Progress imported.');
   } catch (error) {
     showStatus(error.message === 'wrong-course'
       ? 'This backup is for a different course. Choose a ' + activeCourse.code + ' progress file.'
@@ -705,18 +794,16 @@ byId('import-file').addEventListener('change', async (event) => {
   }
 });
 
-byId('reset').addEventListener('click', () => {
+byId('reset').addEventListener('click', async () => {
   if (!confirm('Clear all mastery checks on this browser?')) return;
-  state = freshState();
-  save();
-  refreshProgress();
-  if (storageAvailable) showStatus('Progress reset.');
+  if (await saveChange(freshState, true)) showStatus('Progress reset.');
 });
 
 window.addEventListener('storage', (event) => {
-  if (event.key !== storageKey && event.key !== null) return;
+  if (!storageAvailable || event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
   try {
-    state = event.newValue ? parseProgress(event.newValue) : freshState();
+    const saved = localStorage.getItem(storageKey);
+    state = saved === null ? freshState() : parseProgress(saved);
     refreshProgress();
   } catch {
     // Keep the current state if another tab wrote an unreadable value.
@@ -724,6 +811,7 @@ window.addEventListener('storage', (event) => {
 });
 
 bindCompareControls();
+byId('compare-picker').open = !matchMedia('(max-width: 38rem)').matches;
 bindProcessControls();
 byId('course-code').textContent = activeCourse.code;
 byId('page-title').textContent = activeCourse.name;
@@ -736,4 +824,10 @@ if (activeCourseId === 'phrm3101') {
 }
 applyRoute();
 refreshProgress();
-if (!storageAvailable) showStatus('This browser limits local saving. Export progress before leaving.');
+updateStorageWarning();
+
+function updateStorageWarning() {
+  const warning = byId('storage-warning');
+  warning.textContent = storageWarning;
+  warning.hidden = !storageWarning;
+}
