@@ -1,6 +1,7 @@
 'use strict';
 
 const byId = (id) => document.getElementById(id);
+const homePageTitle = document.title;
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const alphabetically = (a, b) => a.title.localeCompare(b.title, 'en-AU');
 const storageKey = activeCourseId + '-revision-v1';
@@ -580,7 +581,7 @@ function applyRoute(focus = false) {
   byId('course-progress-options').hidden = home;
   byId('course-profile').hidden = home;
   byId('course-profile-separator').hidden = home;
-  document.title = home ? 'Pharm After Class' : activeCourse.code + ' | Pharm After Class';
+  document.title = home ? homePageTitle : activeCourse.code + ' | Pharm After Class';
   if (home) {
     updateShareLink(false, true);
     byId('skip-to-content').hash = 'courses-title';
