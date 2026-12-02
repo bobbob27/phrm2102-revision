@@ -1,6 +1,6 @@
 'use strict';
 
-const processNotes = window.PHRM_PROCESS_NOTES || [];
+const processNotes = courseProcessNotes();
 const processEntries = new Map(processNotes.map((process) => [process.id, process]));
 const processesByClass = new Map();
 const processOrigins = new Map();

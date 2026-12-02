@@ -51,6 +51,23 @@ a { color: var(--accent); text-underline-offset: .19em; }
 .brand { display: flex; align-items: center; gap: .75rem; font-size: .9rem; }
 .brand strong { font-size: .94rem; letter-spacing: .015em; background: var(--accent-soft); color: var(--accent); padding: .3rem .55rem; border-radius: .35rem; }
 .brand span { color: var(--muted); }
+.brand a { font-weight: 650; padding-block: .55rem; }
+.overview.course-home-overview { grid-template-columns: 1fr; }
+.course-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: .9rem; margin: 1rem 0 0; padding: 0; list-style: none;
+}
+.course-list > li { min-width: 0; }
+.course-choice {
+  display: flex; flex-direction: column; align-items: flex-start; height: 100%; gap: .45rem;
+  color: var(--ink); text-decoration: none;
+}
+.course-choice:hover { border-color: var(--accent); }
+.course-label { color: var(--muted); font-size: .875rem; font-weight: 650; }
+.course-choice h2 { color: var(--accent); }
+.course-name { font-weight: 650; }
+.course-action { color: var(--accent); margin-top: auto; padding-top: .3rem; text-decoration: underline; font-weight: 650; }
+#page-title { font-size: clamp(1.6rem, 4vw, 2.8rem); }
 .skip { position: absolute; top: .5rem; left: .5rem; z-index: 2; padding: .5rem .75rem; border-radius: .3rem; background: var(--surface); transform: translateY(-150%); }
 .skip:focus { transform: translateY(0); }
 
@@ -253,6 +270,11 @@ select { padding-right: .7rem; }
   .wrap { width: calc(100% - 1.5rem); }
   .header-inner { min-height: 3.4rem; }
   .brand span { display: none; }
+  .brand { gap: .35rem; }
+  .brand strong { padding-inline: .45rem; }
+  .brand a { white-space: nowrap; }
+  .header-inner { gap: .4rem; }
+  #share { font-size: .8rem; padding-inline: .4rem; }
   .overview { grid-template-columns: 1fr; margin-top: .75rem; }
   .view-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: .85rem; gap: .35rem; }
   .view-nav a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: .91rem; text-align: center; }

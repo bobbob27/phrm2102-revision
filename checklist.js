@@ -3,7 +3,7 @@
 const byId = (id) => document.getElementById(id);
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const alphabetically = (a, b) => a.title.localeCompare(b.title, 'en-AU');
-const storageKey = 'phrm2102-revision-v1';
+const storageKey = activeCourseId + '-revision-v1';
 const maxProgressFileSize = 64 * 1024;
 const categories = [
   'Therapeutic class', 'Mechanism of action', 'Indications', 'Therapeutic benefits',
@@ -59,7 +59,7 @@ function matches(query, text) {
   return searchText(query).split(' ').every((word) => prepared.includes(word));
 }
 
-const areas = revisionAreas.map((area) => {
+const areas = activeCourse.areas.map((area) => {
   const entries = new Set();
   const groups = area.groups.map(([category, ...names]) => {
     const id = 'class-' + slug(category);
@@ -84,7 +84,8 @@ const areas = revisionAreas.map((area) => {
 });
 const sortedMedicines = [...medicines.values()].sort(alphabetically);
 const sortedClasses = [...classEntries.values()].sort(alphabetically);
-const freshState = () => ({ version: 1, classes: [], knowledge: {}, last: '' });
+const courseState = activeCourseId === 'phrm2102' ? {} : { course: activeCourseId };
+const freshState = () => ({ version: 1, ...courseState, classes: [], knowledge: {}, last: '' });
 let state = freshState();
 let storageAvailable = true;
 let selectedMedicine;
@@ -93,6 +94,9 @@ let answerDetails = [];
 
 function parseProgress(text) {
   const data = JSON.parse(text);
+  if ((data?.course ?? 'phrm2102') !== activeCourseId) {
+    throw new Error('wrong-course');
+  }
   if (data?.version !== 1 || !Array.isArray(data.classes) ||
       !data.knowledge || typeof data.knowledge !== 'object' || Array.isArray(data.knowledge) ||
       typeof data.last !== 'string' || !data.classes.every((id) => typeof id === 'string') ||
@@ -101,6 +105,7 @@ function parseProgress(text) {
   }
   return {
     version: 1,
+    ...courseState,
     classes: [...new Set(data.classes.filter((id) => classEntries.has(id)))],
     knowledge: Object.fromEntries(Object.entries(data.knowledge).filter(([id]) => medicines.has(id))),
     last: medicines.has(data.last) ? data.last : '',
@@ -322,7 +327,7 @@ function refreshProgress() {
 
 function productReference(medicine) {
   const page = australianProductPages[medicine.title];
-  const specific = medicineReferences[medicine.title];
+  const specific = activeMedicineReferences[medicine.title];
   if (specific) return specific;
   if (page) {
     return ['Australian Product Information', 'https://www.safetyandquality.gov.au/medicine-finder/' + page];
@@ -357,9 +362,20 @@ function appendAnswerSource(content, [label, href], help) {
   content.append(source);
 }
 
+function interactionNotesFor(medicine, primaryClass) {
+  const name = medicine.title;
+  return activeCourse.interactions?.[name] ??
+    (activeCourse.medicineNotes?.[name]?.[interactionCategory] || activeCourse.classNotes?.[primaryClass.title]
+      ? { priority: [], replace: true } : medicineInteractions[name] || {});
+}
+
+function classInteractionNotes(className) {
+  return activeCourse.classNotes?.[className] ? [] : classInteractions[className] || [];
+}
+
 function renderInteractions(content, medicine, primaryClass, fallback) {
-  const { priority = [], more = [], replace = false } = medicineInteractions[medicine.title] || {};
-  const shared = replace ? [] : (classInteractions[primaryClass.title] || []);
+  const { priority = [], more = [], replace = false } = interactionNotesFor(medicine, primaryClass);
+  const shared = replace ? [] : classInteractionNotes(primaryClass.title);
 
   if (priority.length) {
     content.append(node('p', 'note-type', medicine.title), noteList(priority, 'interaction-list'));
@@ -384,6 +400,7 @@ function renderInteractions(content, medicine, primaryClass, fallback) {
 function renderStructuredAnswer(content, medicine, primaryClass, index, fallback, hasSpecific) {
   const format = structuredAnswers[index];
   if (!format) return false;
+  if (activeCourse.medicineNotes?.[medicine.title]?.[index] || activeCourse.classNotes?.[primaryClass.title]) return false;
 
   const { data, classLabel, priorityLabel, moreLabel, section } = format;
   const { priority = [], more = [], replace = false } = data.medicines?.[medicine.title]?.[index] || {};
@@ -434,7 +451,7 @@ function medicineReferencesFor(medicine) {
   return [
     productReference(medicine), structuredSafety.references?.[medicine.title],
     structuredPractice.references?.[medicine.title],
-    ...[...medicine.areas].map((id) => areaReferences[id]),
+    ...[...medicine.areas].map((id) => activeAreaReferences[id]),
   ].filter(Boolean);
 }
 
@@ -449,8 +466,8 @@ function renderStudy(medicine) {
 
   byId('medicine-title').textContent = medicine.title;
   const primaryClass = [...medicine.classes][0];
-  const shared = classNotes[primaryClass.title].split('|');
-  const specific = medicineNotes[medicine.title] || {};
+  const shared = activeClassNotes[primaryClass.title].split('|');
+  const specific = activeMedicineNotes[medicine.title] || {};
   answerDetails = categories.map((title, index) => {
     const row = node('div', 'recall-row');
     const input = node('input', 'mastery');
@@ -559,6 +576,20 @@ byId('next-unmastered').addEventListener('click', () => {
 
 function applyRoute(focus = false) {
   const path = location.hash.slice(1);
+  const home = !path ? !hasRequestedCourse : path === 'courses';
+  byId('course-home').hidden = !home;
+  byId('course-workspace').hidden = home;
+  byId('all-courses').hidden = home;
+  byId('course-progress-options').hidden = home;
+  byId('course-profile').hidden = home;
+  byId('course-profile-separator').hidden = home;
+  document.title = home ? 'Pharm After Class' : activeCourse.code + ' | Pharm After Class';
+  if (home) {
+    updateShareLink(false, true);
+    byId('skip-to-content').hash = 'courses-title';
+    if (focus) focusProcessDestination(byId('courses-title'));
+    return;
+  }
   const medicationView = path === 'medications' || path.startsWith('medicine/');
   const processView = isProcessRoute(path);
   const sourceLink = processView ? null : leaveProcessView();
@@ -614,14 +645,15 @@ let shareLabel;
 let shareFeedback;
 let shareRequest = 0;
 
-function updateShareLink(processCard) {
+function updateShareLink(processCard, home = false) {
   const url = new URL(location.href);
   url.search = '';
+  if (!home) url.searchParams.set('course', activeCourseId);
   if (!processCard) url.hash = '';
   if (url.href === shareAddress) return;
 
   shareAddress = url.href;
-  shareLabel = processCard ? 'Copy process link' : 'Copy share link';
+  shareLabel = processCard ? 'Copy process link' : 'Copy link';
   shareRequest++;
   clearTimeout(shareFeedback);
   shareButton.textContent = shareLabel;
@@ -647,7 +679,7 @@ byId('export').addEventListener('click', () => {
   const link = node('a');
   const address = URL.createObjectURL(blob);
   link.href = address;
-  link.download = 'phrm2102-progress.json';
+  link.download = activeCourseId + '-progress.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(address), 1000);
 });
@@ -668,8 +700,10 @@ byId('import-file').addEventListener('change', async (event) => {
     save();
     refreshProgress();
     if (storageAvailable) showStatus('Progress imported.');
-  } catch {
-    showStatus('Could not import this file. Choose a JSON progress export from this checklist.');
+  } catch (error) {
+    showStatus(error.message === 'wrong-course'
+      ? 'This backup is for a different course. Choose a ' + activeCourse.code + ' progress file.'
+      : 'Could not import this file. Choose a JSON progress export from this checklist.');
   }
 });
 
@@ -693,6 +727,15 @@ window.addEventListener('storage', (event) => {
 
 bindCompareControls();
 bindProcessControls();
+byId('course-code').textContent = activeCourse.code;
+byId('page-title').textContent = activeCourse.name;
+byId('course-profile').href = activeCourse.profile;
+if (activeCourseId === 'phrm3101') {
+  byId('course-description').textContent = 'Revise selected medicines and physical processes from the public 2026 course topics.';
+  byId('medicine-search').placeholder = 'e.g. amoxicillin';
+  byId('compare-search').placeholder = 'e.g. salbutamol';
+  byId('process-search').placeholder = 'Search terms or classes, e.g. bronchoconstriction';
+}
 applyRoute();
 refreshProgress();
 if (!storageAvailable) showStatus('This browser limits local saving. Export progress before leaving.');

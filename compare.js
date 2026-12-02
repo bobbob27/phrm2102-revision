@@ -10,8 +10,8 @@ function comparisonProfile(medicine, therapeuticClass = [...medicine.classes][0]
     medicine,
     therapeuticClass,
     title: medicine?.title || therapeuticClass.title,
-    classAnswers: classNotes[therapeuticClass.title].split('|'),
-    specific: medicineNotes[medicine?.title] || {},
+    classAnswers: activeClassNotes[therapeuticClass.title].split('|'),
+    specific: activeMedicineNotes[medicine?.title] || {},
   };
 }
 
@@ -59,8 +59,8 @@ function usesClassAnswer(profile, index) {
   if (!profile.medicine) return true;
   const name = profile.medicine.title;
   const individual = index === interactionCategory
-    ? medicineInteractions[name]
-    : structuredAnswers[index]?.data.medicines?.[name]?.[index];
+    ? interactionNotesFor(profile.medicine, profile.therapeuticClass)
+    : !activeCourse.classNotes?.[profile.therapeuticClass.title] && structuredAnswers[index]?.data.medicines?.[name]?.[index];
   return !profile.specific[index] && !individual?.replace && !individual?.priority?.length && !individual?.more?.length;
 }
 
@@ -68,8 +68,8 @@ function appendClassAnswer(content, profile, index) {
   const className = profile.therapeuticClass.title;
   const format = structuredAnswers[index];
   const data = index === interactionCategory
-    ? { priority: classInteractions[className] }
-    : format?.data.classes?.[className]?.[index];
+    ? { priority: classInteractionNotes(className) }
+    : !activeCourse.classNotes?.[className] && format?.data.classes?.[className]?.[index];
   if (data?.priority?.length) {
     content.append(noteList(data.priority, 'answer-list'));
   } else if (index === mechanismCategory) {

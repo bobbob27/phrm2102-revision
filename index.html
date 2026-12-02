@@ -5,38 +5,70 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An independent pharmacology study checklist for PHRM2102.">
-  <title>PHRM2102 Pharmacology Revision</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <meta name="description" content="Independent study checklists for UQ pharmacy courses.">
+  <title>Pharm After Class</title>
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="topics.js?v=4" defer></script>
   <script src="study-notes.js?v=6" defer></script>
   <script src="interaction-notes.js?v=5" defer></script>
   <script src="safety-notes.js?v=4" defer></script>
   <script src="practice-notes.js?v=4" defer></script>
   <script src="process-notes.js?v=2" defer></script>
-  <script src="processes.js?v=1" defer></script>
-  <script src="compare.js?v=5" defer></script>
-  <script src="checklist.js?v=7" defer></script>
+  <script src="phrm3101-data.js?v=1" defer></script>
+  <script src="courses.js?v=1" defer></script>
+  <script src="processes.js?v=2" defer></script>
+  <script src="compare.js?v=6" defer></script>
+  <script src="checklist.js?v=8" defer></script>
 </head>
 <body>
-  <a href="#checklist-title" class="skip" id="skip-to-content">Skip to revision content</a>
+  <a href="#courses-title" class="skip" id="skip-to-content">Skip to revision content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <div class="brand"><strong>PHRM2102</strong><span>Study checklist</span></div>
-      <button id="share" class="button subtle" type="button" hidden>Copy share link</button>
+      <div class="brand"><strong>Pharm After Class</strong><a id="all-courses" href="./" hidden>All courses</a></div>
+      <button id="share" class="button subtle" type="button" hidden>Copy link</button>
     </div>
   </header>
 
   <main class="wrap">
+    <section id="course-home" aria-labelledby="courses-title">
+      <div class="overview course-home-overview">
+        <div>
+          <p class="eyebrow">Independent study aid</p>
+          <h1 id="courses-title" tabindex="-1">Choose a course</h1>
+          <p class="intro">Revise medicines by class, compare them side by side, or look up a physical process.</p>
+        </div>
+      </div>
+      <ul class="course-list">
+        <li>
+          <a class="study-card course-choice" href="?course=phrm2102">
+            <span class="course-label">Year 2 · Semester 2</span>
+            <h2>PHRM2102</h2>
+            <p class="course-name">Pharmacy Practice and Medicines Management 2B</p>
+            <p>Cardiovascular medicines, kidney function, neurology and more.</p>
+            <span class="course-action">Open PHRM2102 checklist</span>
+          </a>
+        </li>
+        <li>
+          <a class="study-card course-choice" href="?course=phrm3101">
+            <span class="course-label">Year 3 · Semester 1</span>
+            <h2>PHRM3101</h2>
+            <p class="course-name">Pharmacy Practice and Medicines Management 3A</p>
+            <p>Infections, respiratory medicines and transplant immunosuppression.</p>
+            <span class="course-action">Open PHRM3101 checklist</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <div id="course-workspace" hidden>
     <section class="overview" aria-labelledby="page-title">
       <div>
-        <p class="eyebrow">Independent study aid</p>
-        <h1 id="page-title">Pharmacology revision</h1>
-        <p class="intro">Recall each class and medicine, then tick it when you can explain it from memory.</p>
+        <p id="course-code" class="eyebrow"></p>
+        <h1 id="page-title" tabindex="-1"></h1>
+        <p id="course-description" class="intro">Recall each class and medicine, then tick it when you can explain it from memory.</p>
       </div>
       <div class="progress-card">
-        <div class="progress-heading"><span>Overall progress</span><strong id="percentage">0%</strong></div>
-        <progress id="overall-progress" value="0" max="1" aria-label="Overall progress"></progress>
+        <div class="progress-heading"><span>Course progress</span><strong id="percentage">0%</strong></div>
+        <progress id="overall-progress" value="0" max="1" aria-label="Course progress"></progress>
         <div class="progress-summary" id="progress-summary" aria-live="polite"></div>
       </div>
     </section>
@@ -175,9 +207,10 @@
       <article id="process-card" class="study-card process-card" aria-labelledby="process-title" hidden></article>
     </section>
 
+    </div>
     <footer class="site-footer">
           <p>Progress is saved in this browser. Each person using the share link starts with their own checklist.</p>
-          <details class="footer-details">
+          <details class="footer-details" id="course-progress-options" hidden>
             <summary>Progress options</summary>
             <div class="footer-actions">
               <button id="export" class="button" type="button">Export progress</button>
@@ -196,7 +229,7 @@
             <summary>Scope and references</summary>
             <p>This independent study aid has no affiliation with or endorsement from The University of Queensland. Use your official course materials to confirm what you need to study.</p>
             <p>These notes are for education only. For treatment decisions or personal medication advice, speak to a pharmacist or other qualified health professional.</p>
-            <p><a href="https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660">UQ course profile</a> · <a href="https://www.tga.gov.au/how-we-regulate/labelling-and-packaging/medicines-and-biologicals/picmi-search-facility">Australian TGA Product Information</a></p>
+            <p><a id="course-profile" hidden>UQ course profile</a><span id="course-profile-separator" hidden> · </span><a href="https://www.tga.gov.au/how-we-regulate/labelling-and-packaging/medicines-and-biologicals/picmi-search-facility">Australian TGA Product Information</a></p>
           </details>
           <details class="footer-details">
             <summary>Report a concern</summary>

@@ -1,6 +1,6 @@
 # PHRM2102 Pharmacology Revision
 
-A browser-local revision checklist with therapeutic class, medication and physical process views. Visit the repository's GitHub Pages site or serve a local copy on localhost for offline study. Checkboxes and the last medication are stored per browser and website address. Use **Progress options** to export or restore a backup.
+A browser-local revision checklist for PHRM2102 and PHRM3101 with therapeutic class, medication and physical process views. Visit the site or serve a local copy on localhost for offline study. Checkboxes and the last medication are stored per course, browser and website address. Use **Progress options** within a course to export or restore its backup.
 
 In **By medication**, use **Compare** to review the selected medicine alongside a medicine from the same class, another medicine or its class overview. The comparison draws on the same revision notes as the individual cards.
 
@@ -9,6 +9,7 @@ Use **Physical processes** to look up a term, follow its steps and see where a m
 ## Edit and publish
 
 - Edit the therapeutic areas, class names and medicines in `topics.js`. Reuse the same names wherever an item appears to keep a single mastery record.
+- Edit the PHRM3101 topic list and course notes in `phrm3101-data.js`. Courses can reuse the shared notes by using the same medicine and class names. Course notes take precedence over shared notes, and the course catalog limits search, Compare and progress to the selected course.
 - Edit class reference notes, medicine-specific additions and source links in `study-notes.js`. The order of the nine class answer fields is documented at the top of the file. The class label supplies the tenth answer.
 - Edit the named interaction risks, optional notes and Product Information links in `interaction-notes.js`. Each row pairs an interacting medicine or product with its consequence. Keep priority risks visible as soon as the main answer opens.
 - Edit priority adverse effects and precautions in `safety-notes.js`. Edit monitoring and counselling in `practice-notes.js`. Use medicine-specific entries for route, formulation or substantial risk differences. Reserve the inner dropdown for supporting detail.
