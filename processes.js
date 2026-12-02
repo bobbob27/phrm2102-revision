@@ -1,8 +1,8 @@
 'use strict';
 
-const processNotes = courseProcessNotes();
 const processEntries = new Map(processNotes.map((process) => [process.id, process]));
 const processesByClass = new Map();
+const activeProcessClasses = new Set(activeCourse.areas.flatMap((area) => area.groups.map(([name]) => name)));
 const processOrigins = new Map();
 let nextProcessOrigin = 0;
 let activeProcessOrigin;
@@ -45,9 +45,10 @@ function appendClassProcesses(list, className) {
   list.append(row);
 }
 
-function mechanismWithProcessLinks(text, className, returnLabel) {
+function answerWithProcessLinks(text, className, returnLabel, heading = 'Mechanism of action') {
   const paragraph = node('p');
-  const processes = processesByClass.get(className);
+  const processes = processesByClass.get(className)?.filter((process) =>
+    (process.contexts[className].answer || 'Mechanism of action') === heading);
   if (!processes?.length) {
     paragraph.textContent = text;
     return paragraph;
@@ -75,7 +76,7 @@ function mechanismWithProcessLinks(text, className, returnLabel) {
     end = match.index + word.length;
   }
   paragraph.append(text.slice(end));
-  if (linked.size) return paragraph;
+  if (linked.size || heading !== 'Mechanism of action') return paragraph;
 
   const answer = node('div', 'mechanism-processes');
   answer.append(paragraph, node('p', 'note-type', 'Related processes'),
@@ -95,8 +96,10 @@ function renderProcessLibrary() {
   const groups = new Map();
   let count = 0;
   for (const process of processNotes) {
+    const contextNames = Object.keys(process.contexts);
+    if (!search && !contextNames.some((name) => activeProcessClasses.has(name))) continue;
     const searchable = [
-      process.name, process.area, ...process.aliases, ...Object.keys(process.contexts),
+      process.name, process.area, ...process.aliases, ...contextNames,
     ].join(' ');
     const matched = classContext ? Object.hasOwn(process.contexts, classContext)
       : matches(search, processSearchText(searchable));
@@ -150,7 +153,8 @@ function renderProcessCard(process, classSlug, canReturn) {
 
   const className = Object.keys(process.contexts).find((name) => slug(name) === classSlug);
   if (className) {
-    card.append(processSection('With ' + className, node('p', '', process.contexts[className]), 'process-context'));
+    const context = process.contexts[className];
+    card.append(processSection('With ' + className, node('p', '', context.note ?? context), 'process-context'));
   }
 
   const steps = node('ol', 'process-steps');
@@ -164,7 +168,7 @@ function renderProcessCard(process, classSlug, canReturn) {
     const chevron = node('span', 'chevron');
     chevron.setAttribute('aria-hidden', 'true');
     summary.append(chevron);
-    details.append(summary, noteList(others, 'answer-list'));
+    details.append(summary, noteList(others.map(([name, context]) => [name, context.note ?? context]), 'answer-list'));
     card.append(details);
   }
 

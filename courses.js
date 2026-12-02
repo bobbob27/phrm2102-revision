@@ -26,16 +26,3 @@ const activeMedicineNotes = {
 };
 const activeMedicineReferences = { ...medicineReferences, ...activeCourse.medicineReferences };
 const activeAreaReferences = { ...areaReferences, ...activeCourse.areaReferences };
-
-function courseProcessNotes() {
-  const shared = window.PHRM_PROCESS_NOTES || [];
-  if (activeCourseId === 'phrm2102') return shared;
-
-  const classes = new Set(activeCourse.areas.flatMap((area) => area.groups.map(([name]) => name)));
-  const processes = new Map([...shared, ...activeCourse.processes].map((process) => [process.id, process]));
-  return [...processes.values()].flatMap((process) => {
-    const contexts = Object.fromEntries(Object.entries(process.contexts).filter(([name]) => classes.has(name)));
-    return Object.keys(contexts).length || activeCourse.processes.some((entry) => entry.id === process.id)
-      ? [{ ...process, contexts }] : [];
-  });
-}

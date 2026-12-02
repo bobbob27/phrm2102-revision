@@ -72,10 +72,8 @@ function appendClassAnswer(content, profile, index) {
     : !activeCourse.classNotes?.[className] && format?.data.classes?.[className]?.[index];
   if (data?.priority?.length) {
     content.append(noteList(data.priority, 'answer-list'));
-  } else if (index === mechanismCategory) {
-    content.append(mechanismWithProcessLinks(profile.classAnswers[index - 1], className, 'comparison'));
   } else {
-    content.append(node('p', '', profile.classAnswers[index - 1]));
+    content.append(answerWithProcessLinks(profile.classAnswers[index - 1], className, 'comparison', categories[index]));
   }
   appendMoreNotes(content, data?.more || [], format?.moreLabel || 'More class notes', 'answer-list');
 }

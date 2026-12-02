@@ -4,7 +4,7 @@ A browser-local revision checklist for PHRM2102 and PHRM3101 with therapeutic cl
 
 In **By medication**, use **Compare** to review the selected medicine alongside a medicine from the same class, another medicine or its class overview. The comparison draws on the same revision notes as the individual cards.
 
-Use **Physical processes** to look up a term, follow its steps and see where a medicine class acts. Links in mechanism answers and class lists open the relevant context and let you return to your place. **Copy process link** shares the open process card and its medicine-class context.
+Use **Physical processes** to look up a term, follow its steps and see where a medicine class acts. The library starts with processes relevant to the current course, and search covers both courses. Links in answers and class lists open the process in the current course and let you return to your place. **Copy process link** shares the course, process and medicine-class context.
 
 ## Edit and publish
 
@@ -13,7 +13,7 @@ Use **Physical processes** to look up a term, follow its steps and see where a m
 - Edit class reference notes, medicine-specific additions and source links in `study-notes.js`. The order of the nine class answer fields is documented at the top of the file. The class label supplies the tenth answer.
 - Edit the named interaction risks, optional notes and Product Information links in `interaction-notes.js`. Each row pairs an interacting medicine or product with its consequence. Keep priority risks visible as soon as the main answer opens.
 - Edit priority adverse effects and precautions in `safety-notes.js`. Edit monitoring and counselling in `practice-notes.js`. Use medicine-specific entries for route, formulation or substantial risk differences. Reserve the inner dropdown for supporting detail.
-- Edit process definitions, steps, linked terms and sources in `process-notes.js`. Use class names from `topics.js` for medicine contexts and keep process IDs stable for shared links.
+- Edit the shared process definitions, steps, linked terms and sources in `process-notes.js`. Use class names from either course for medicine contexts. Give a context an `answer` heading and a `note` to link from a specific study answer. Keep process IDs stable for shared links.
 - GitHub Pages serves the root of `main`. Push content changes to that branch to update the site. The app uses the same plain files online and offline.
 - Keep the storage key, medicine and class IDs, and the order of the ten study headings stable. Existing saved progress uses these identifiers.
 

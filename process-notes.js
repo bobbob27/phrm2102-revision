@@ -1,5 +1,6 @@
-// Context keys match the medicine group labels in topics.js.
-window.PHRM_PROCESS_NOTES = [
+// Shared across courses. Context keys match medicine class titles in the course data.
+// String contexts link from Mechanism of action. Use { answer, note } for another study heading.
+const processNotes = [
   {
     id: 'renin-angiotensin-aldosterone-system',
     name: 'Renin–angiotensin–aldosterone system (RAAS)',
@@ -207,6 +208,8 @@ window.PHRM_PROCESS_NOTES = [
       'Class Ic antiarrhythmics': 'Flecainide slows depolarisation and can widen the QRS, a different change from prolonging the recovery phase.',
       'Loop diuretics': 'Low potassium or magnesium can increase vulnerability to drug-related arrhythmias.',
       'Thiazide and thiazide-like diuretics': 'Electrolyte loss helps explain why potassium matters when a QT-prolonging medicine is present.',
+      Macrolides: { answer: 'Adverse effects', note: 'Azithromycin can prolong the QT interval. Low potassium, a prolonged baseline QT interval or other QT-prolonging medicines can increase the risk of torsades de pointes.' },
+      'Systemic triazole antifungals': { answer: 'Adverse effects', note: 'Fluconazole can prolong the QT interval. Other QT-prolonging medicines and electrolyte abnormalities can add to this risk.' },
     },
     related: ['atrioventricular-conduction', 'renal-sodium-transport'],
     source: ['Australian Product Information for sotalol', 'https://www.safetyandquality.gov.au/medicine-finder/apx-sotalol'],
@@ -215,7 +218,7 @@ window.PHRM_PROCESS_NOTES = [
     id: 'glomerular-filtration',
     name: 'Glomerular filtration and the triple whammy',
     area: 'Renal and fluid',
-    aliases: ['glomerular filtration', 'filtration pressure', 'efferent arteriole', 'afferent arteriole', 'triple whammy', 'glomerular pressure'],
+    aliases: ['glomerular filtration', 'filtration pressure', 'efferent arteriole', 'afferent arteriole', 'triple whammy', 'glomerular pressure', 'nephrotoxicity'],
     definition: 'The glomerulus filters fluid from blood into the kidney tubule. Filtration depends partly on the pressure between its incoming and outgoing arterioles.',
     steps: [
       'When kidney perfusion drops, local prostaglandins help keep the incoming (afferent) arteriole open. Angiotensin II can constrict the outgoing (efferent) arteriole to support filtration pressure.',
@@ -228,6 +231,7 @@ window.PHRM_PROCESS_NOTES = [
       'Angiotensin receptor blockers': 'AT₁ blockade can reduce efferent constriction, similar to the renal pressure effect of ACE inhibition.',
       'Loop diuretics': 'Excessive fluid loss can reduce perfusion, amplifying risk alongside an ACE inhibitor or ARB and an NSAID.',
       'Thiazide and thiazide-like diuretics': 'Diuresis can contribute to low circulating volume in the three-medicine interaction.',
+      'Calcineurin inhibitors': { answer: 'Adverse effects', note: 'Tacrolimus and ciclosporin can impair kidney function and reduce glomerular filtration. This is one reason kidney function is monitored alongside drug concentrations.' },
     },
     related: ['angiotensin-ii', 'renal-sodium-transport', 'water-balance'],
     source: ['Queensland Health Chronic Conditions Manual, chronic kidney disease', 'https://www.health.qld.gov.au/__data/assets/pdf_file/0025/1317661/Chronic_Conditions_Manual.pdf#page=251'],
@@ -454,5 +458,153 @@ window.PHRM_PROCESS_NOTES = [
       'Topical corticosteroids': 'These medicines reduce inflammatory signalling. Potency and skin site affect absorption and safety.',
     },
     source: ['Royal Children’s Hospital clinical practice guideline for eczema', 'https://www.rch.org.au/clinicalguide/guideline_index/eczema/'],
+  },
+  {
+    id: 'bacterial-cell-wall', name: 'Bacterial cell-wall synthesis', area: 'Infection and stewardship',
+    aliases: ['peptidoglycan', 'penicillin-binding proteins', 'beta-lactamases', 'beta-lactamase', 'PBPs'],
+    definition: 'Peptidoglycan is a mesh that reinforces the bacterial cell wall. Penicillin-binding proteins (PBPs) include enzymes that help build it.',
+    steps: [
+      'The cell assembles strands of peptidoglycan and links adjacent strands together.',
+      'Beta-lactams bind penicillin-binding proteins and interrupt this cross-linking.',
+      'As a susceptible bacterium grows, the weakened wall can no longer maintain its normal integrity.',
+    ],
+    contexts: {
+      'Penicillin antibiotics': 'Amoxicillin acts on PBPs. Clavulanate can prevent some beta-lactamases from inactivating amoxicillin.',
+      'First-generation cephalosporins': 'Cefalexin acts on PBPs too. Shared mechanism does not make its spectrum or allergy implications identical to those of penicillins.',
+    },
+    related: ['antimicrobial-susceptibility', 'bacterial-ribosomes'],
+    source: ['Australian Product Information for amoxicillin/clavulanate', 'https://www.safetyandquality.gov.au/medicine-finder/augmentin-duo-augmentin-duo-forte-tablets'],
+  },
+  {
+    id: 'bacterial-ribosomes', name: 'Bacterial protein synthesis', area: 'Infection and stewardship',
+    aliases: ['protein synthesis', '50S ribosomal subunit', '30S ribosomal subunit', '30S', '50S'],
+    definition: 'A bacterial ribosome reads messenger RNA and builds a protein. Its two subunits are called 30S and 50S.',
+    steps: [
+      'The small subunit helps read the instructions in messenger RNA.',
+      'Transfer RNAs supply amino acids. The large subunit helps link them into a chain.',
+      'Antibiotics that interrupt different stages can suppress normal bacterial growth.',
+    ],
+    contexts: {
+      Tetracyclines: 'Doxycycline acts at 30S and obstructs the binding of aminoacyl-tRNA.',
+      Macrolides: 'Azithromycin binds to 50S and interferes with protein synthesis.',
+      'Ocular antibiotics': 'Chloramphenicol acts at 50S. The eye-drop formulation is intended for local use.',
+    },
+    related: ['bacterial-cell-wall', 'antimicrobial-susceptibility'],
+    source: ['Australian Product Information for azithromycin', 'https://www.safetyandquality.gov.au/medicine-finder/zithromax'],
+  },
+  {
+    id: 'antimicrobial-susceptibility', name: 'Antimicrobial susceptibility and stewardship', area: 'Infection and stewardship',
+    aliases: ['susceptibility', 'stewardship', 'antimicrobial resistance', 'culture'],
+    definition: 'Susceptibility describes whether an organism is likely to respond to a particular antimicrobial. Stewardship is the careful use of antimicrobials to reduce avoidable harm and resistance.',
+    steps: [
+      'The choice of medicine depends on the likely organism, infection site and patient factors.',
+      'Where indicated, culture and susceptibility results help confirm or revise the initial choice.',
+      'Clinical response and results guide review. A narrower suitable agent may avoid unnecessary broad coverage.',
+    ],
+    contexts: {
+      'Penicillin antibiotics': 'Compare when the narrower spectrum of amoxicillin is enough and what adding clavulanate changes.',
+      Macrolides: 'Remember why atypical respiratory pathogens, local susceptibility and interaction risks affect medicine selection.',
+      'First-generation cephalosporins': 'Class and generation give clues about spectrum. Choice still depends on the infection and relevant guidance.',
+    },
+    related: ['bacterial-cell-wall', 'bacterial-ribosomes'],
+    source: ['Australian Antimicrobial Stewardship Clinical Care Standard', 'https://www.safetyandquality.gov.au/clinical-care-standards/antimicrobial-stewardship'],
+  },
+  {
+    id: 'fungal-membranes', name: 'Ergosterol and the fungal membrane', area: 'Infection and stewardship',
+    aliases: ['ergosterol', 'lanosterol', 'squalene epoxidase'],
+    definition: 'Ergosterol is a sterol that helps maintain fungal cell membranes. Many antifungals disrupt the membrane or reduce ergosterol production.',
+    steps: [
+      'Fungal cells make ergosterol through a series of enzyme reactions.',
+      'Azoles and allylamines inhibit different enzymes in that pathway.',
+      'Polyene medicines act on existing ergosterol and compromise membrane integrity.',
+    ],
+    contexts: {
+      'Systemic triazole antifungals': 'Fluconazole inhibits fungal lanosterol 14-alpha-demethylase.',
+      'Topical antifungals': 'Clotrimazole inhibits sterol 14-alpha-demethylase. Terbinafine targets squalene epoxidase earlier in the pathway.',
+      'Oral polyene antifungals': 'Nystatin binds existing ergosterol and acts locally in the mouth.',
+    },
+    source: ['Australian Product Information for fluconazole', 'https://www.safetyandquality.gov.au/medicine-finder/fluconazole-sandoz'],
+  },
+  {
+    id: 'viral-polymerases', name: 'Viral nucleic acid synthesis', area: 'Infection and stewardship',
+    aliases: ['viral DNA polymerase', 'herpesvirus DNA polymerase', 'hepatitis B polymerase', 'reverse transcriptase', 'integrase'],
+    definition: 'Viral polymerases are enzymes involved in making viral nucleic acids. Some antivirals resemble ordinary DNA building blocks and interfere with these enzymes.',
+    steps: [
+      'Viruses rely on genetic material to produce new viral particles in infected cells.',
+      'The relevant enzymes depend on the virus. Herpesvirus DNA polymerase copies viral DNA, while HIV reverse transcriptase makes DNA from viral RNA.',
+      'The active form of a nucleoside analogue can inhibit a viral enzyme or interfere with extension of the growing DNA strand.',
+    ],
+    contexts: {
+      'Herpesvirus polymerase inhibitors': 'Aciclovir and ganciclovir act on related polymerase functions, but their clinical uses and toxicity profiles differ.',
+      'Hepatitis B polymerase inhibitors': 'Entecavir inhibits HBV polymerase, including its reverse transcriptase activity.',
+      'HIV integrase inhibitor combinations': 'Lamivudine acts at reverse transcriptase. Dolutegravir acts at the later step when viral DNA would integrate into host DNA.',
+    },
+    source: ['Australian Product Information for valaciclovir', 'https://www.safetyandquality.gov.au/medicine-finder/valtrex'],
+  },
+  {
+    id: 'airway-tone', name: 'Airway smooth muscle and bronchodilation', area: 'Respiratory pharmacology',
+    aliases: ['bronchodilation', 'bronchoconstriction', 'beta₂ adrenoceptors', 'beta₂ receptor', 'muscarinic receptor', 'cAMP', 'airway smooth muscle'],
+    definition: 'Airway smooth muscle can change airway calibre. Its contraction narrows airways, while relaxation opens them.',
+    steps: [
+      'Acetylcholine can activate muscarinic receptors and increase airway smooth-muscle contraction.',
+      'Activating beta₂ adrenoceptors increases cAMP in airway smooth muscle, promoting relaxation.',
+      'Improving airflow by relaxing muscle is different from reducing airway inflammation.',
+    ],
+    contexts: {
+      'Short-acting beta₂ agonists': 'Salbutamol rapidly relaxes smooth muscle through beta₂ activation.',
+      'Inhaled muscarinic antagonists': 'Ipratropium and tiotropium reduce acetylcholine-driven contraction. Their duration and clinical roles differ.',
+      'Inhaled corticosteroid and LABA combinations': 'The LABA contributes longer-lasting bronchodilation. The corticosteroid addresses inflammation.',
+      'Beta blockers': 'Blocking airway beta₂ receptors with a non-selective medicine such as propranolol can oppose bronchodilation and cause bronchospasm.',
+    },
+    related: ['airway-inflammation'],
+    source: ['Australian Product Information for inhaled salbutamol', 'https://www.safetyandquality.gov.au/medicine-finder/asmol-cfc-free-inhaler-with-counter'],
+  },
+  {
+    id: 'airway-inflammation', name: 'Airway inflammation in asthma', area: 'Respiratory pharmacology',
+    aliases: ['airway inflammation', 'glucocorticoid receptors', 'exacerbation', 'preventer'],
+    definition: 'Airway inflammation contributes to symptoms, sensitivity and exacerbations in asthma.',
+    steps: [
+      'Inflammation can change mucus production and make airways more reactive.',
+      'Inhaled corticosteroids activate glucocorticoid receptors and dampen inflammatory gene signalling.',
+      'Reducing inflammation lowers exacerbation risk. A bronchodilator addresses a different mechanism.',
+    ],
+    contexts: {
+      'Inhaled corticosteroids': 'Budesonide and fluticasone reduce inflammation over time and are not rapid bronchodilators.',
+      'Inhaled corticosteroid and LABA combinations': 'Both components have roles. Which combinations can also be prescribed as a reliever depends on the product and regimen.',
+    },
+    related: ['airway-tone'],
+    source: ['National Asthma Council Australia: Australian Asthma Handbook', 'https://www.nationalasthma.org.au/about-us/our-initiatives/australian-asthma-handbook'],
+  },
+  {
+    id: 't-cell-activation', name: 'T-cell activation and transplant rejection', area: 'Immunity and transplantation',
+    aliases: ['calcineurin', 'NFAT', 'IL-2', 'T-cell activation', 'lymphocyte proliferation', 'IMP dehydrogenase'],
+    definition: 'T cells help coordinate immune responses. After transplant, they can recognise donor tissue as foreign and contribute to rejection.',
+    steps: [
+      'An immune signal increases calcium in an activated T cell and activates calcineurin.',
+      'Calcineurin helps the transcription factor NFAT switch on genes such as IL-2.',
+      'Signals including IL-2 support T-cell proliferation. Lymphocytes also need nucleotides to make new DNA.',
+    ],
+    contexts: {
+      'Calcineurin inhibitors': 'Tacrolimus and ciclosporin bind different intracellular proteins but converge on calcineurin inhibition.',
+      'Mycophenolate formulations': 'Mycophenolic acid restricts guanine nucleotide synthesis, limiting lymphocyte proliferation.',
+    },
+    related: ['immune-memory', 'glomerular-filtration'],
+    source: ['Australian Product Information for tacrolimus', 'https://www.tga.gov.au/resources/artg/209266'],
+  },
+  {
+    id: 'immune-memory', name: 'Vaccination and immune memory', area: 'Immunity and transplantation',
+    aliases: ['vaccination', 'immunisation', 'immune memory', 'live vaccines', 'non-live vaccines'],
+    definition: 'Vaccination exposes the immune system to an antigen or instructions for making it, helping build protection against future infection.',
+    steps: [
+      'Innate immune cells recognise vaccine components and help activate adaptive immune cells.',
+      'Activated B and T cells support the response. Some become memory cells that respond efficiently to later exposure.',
+      'Immunosuppression can change vaccine response and whether a live vaccine is suitable. Specialist guidance is important around transplant.',
+    ],
+    contexts: {
+      'Calcineurin inhibitors': 'Reduced T-cell activation affects vaccine response. The transplant team assesses timing and restrictions.',
+      'Mycophenolate formulations': 'Reduced lymphocyte proliferation can weaken the response to vaccines.',
+    },
+    related: ['t-cell-activation'],
+    source: ['Australian Immunisation Handbook: fundamentals of immunisation', 'https://immunisationhandbook.health.gov.au/fundamentals-of-immunisation'],
   },
 ];

@@ -11,7 +11,6 @@ const categories = [
   'Monitoring', 'Class differences', 'Safety and counselling',
 ];
 const masteredMask = (1 << categories.length) - 1;
-const mechanismCategory = categories.indexOf('Mechanism of action');
 const interactionCategory = categories.indexOf('Drug interactions');
 const structuredAnswers = {
   4: {
@@ -441,9 +440,7 @@ function appendMedicationAnswer(content, medicine, primaryClass, shared, specifi
     if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
       content.append(node('span', 'note-type', 'Class note'));
     }
-    content.append(index === mechanismCategory
-      ? mechanismWithProcessLinks(answer, primaryClass.title, processOrigin)
-      : node('p', '', answer));
+    content.append(answerWithProcessLinks(answer, primaryClass.title, processOrigin, categories[index]));
   }
 }
 
