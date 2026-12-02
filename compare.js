@@ -72,6 +72,8 @@ function appendClassAnswer(content, profile, index) {
     : format?.data.classes?.[className]?.[index];
   if (data?.priority?.length) {
     content.append(noteList(data.priority, 'answer-list'));
+  } else if (index === mechanismCategory) {
+    content.append(mechanismWithProcessLinks(profile.classAnswers[index - 1], className, 'comparison'));
   } else {
     content.append(node('p', '', profile.classAnswers[index - 1]));
   }
@@ -86,7 +88,7 @@ function comparisonCell(profile, index) {
     if (profile.medicine) content.append(node('p', 'note-type', 'Class note'));
     appendClassAnswer(content, profile, index);
   } else {
-    appendMedicationAnswer(content, profile.medicine, profile.therapeuticClass, profile.classAnswers, profile.specific, index);
+    appendMedicationAnswer(content, profile.medicine, profile.therapeuticClass, profile.classAnswers, profile.specific, index, 'comparison');
   }
   cell.append(content);
   return cell;

@@ -10,6 +10,7 @@ const categories = [
   'Monitoring', 'Class differences', 'Safety and counselling',
 ];
 const masteredMask = (1 << categories.length) - 1;
+const mechanismCategory = categories.indexOf('Mechanism of action');
 const interactionCategory = categories.indexOf('Drug interactions');
 const structuredAnswers = {
   4: {
@@ -201,6 +202,7 @@ for (const [index, area] of areas.entries()) {
       group.medicineList.append(item);
       return { medicine, item };
     });
+    appendClassProcesses(group.medicineList, group.entry.title);
     group.button.addEventListener('click', () => openGroup(group, group.medicineList.hidden));
     openGroup(group, index === 0 && groupIndex === 0);
     group.element.append(row, group.medicineList);
@@ -413,7 +415,7 @@ function renderStructuredAnswer(content, medicine, primaryClass, index, fallback
   return true;
 }
 
-function appendMedicationAnswer(content, medicine, primaryClass, shared, specific, index) {
+function appendMedicationAnswer(content, medicine, primaryClass, shared, specific, index, processOrigin = medicine.title) {
   const answer = index ? specific[index] || shared[index - 1] : primaryClass.title + '.';
   if (index === interactionCategory) {
     renderInteractions(content, medicine, primaryClass, answer);
@@ -421,7 +423,9 @@ function appendMedicationAnswer(content, medicine, primaryClass, shared, specifi
     if (index && !specific[index] && primaryClass.medicineIds.size > 1) {
       content.append(node('span', 'note-type', 'Class note'));
     }
-    content.append(node('p', '', answer));
+    content.append(index === mechanismCategory
+      ? mechanismWithProcessLinks(answer, primaryClass.title, processOrigin)
+      : node('p', '', answer));
   }
 }
 
@@ -555,10 +559,23 @@ byId('next-unmastered').addEventListener('click', () => {
 function applyRoute(focus = false) {
   const path = location.hash.slice(1);
   const medicationView = path === 'medications' || path.startsWith('medicine/');
-  byId('class-layout').hidden = medicationView;
+  const processView = isProcessRoute(path);
+  const sourceLink = processView ? null : leaveProcessView();
+  byId('class-layout').hidden = medicationView || processView;
   byId('medications').hidden = !medicationView;
-  byId('class-view').setAttribute('aria-current', medicationView ? 'false' : 'page');
+  byId('processes').hidden = !processView;
+  byId('class-view').setAttribute('aria-current', medicationView || processView ? 'false' : 'page');
   byId('medicine-view').setAttribute('aria-current', medicationView ? 'page' : 'false');
+  byId('process-view').setAttribute('aria-current', processView ? 'page' : 'false');
+  if (processView) {
+    byId('skip-to-content').hash = renderProcessRoute(path, focus);
+    return;
+  }
+  byId('skip-to-content').hash = medicationView ? 'medications-title' : 'checklist-title';
+  if (sourceLink) {
+    focusProcessDestination(sourceLink, 'nearest');
+    return;
+  }
   if (!medicationView) {
     const area = areas.find((item) => item.id === path);
     if (area && !area.element.hidden) {
@@ -582,6 +599,10 @@ function applyRoute(focus = false) {
 }
 
 window.addEventListener('hashchange', () => applyRoute(true));
+byId('skip-to-content').addEventListener('click', (event) => {
+  event.preventDefault();
+  focusProcessDestination(byId(event.currentTarget.hash.slice(1)));
+});
 
 byId('share').hidden = location.protocol === 'file:';
 byId('share').addEventListener('click', async () => {
@@ -644,6 +665,7 @@ window.addEventListener('storage', (event) => {
 });
 
 bindCompareControls();
+bindProcessControls();
 applyRoute();
 refreshProgress();
 if (!storageAvailable) showStatus('This browser limits local saving. Export progress before leaving.');
