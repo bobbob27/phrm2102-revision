@@ -4,6 +4,7 @@ const byId = (id) => document.getElementById(id);
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const alphabetically = (a, b) => a.title.localeCompare(b.title, 'en-AU');
 const storageKey = 'phrm2102-revision-v1';
+const maxProgressFileSize = 64 * 1024;
 const categories = [
   'Therapeutic class', 'Mechanism of action', 'Indications', 'Therapeutic benefits',
   'Adverse effects', 'Contraindications and precautions', 'Drug interactions',
@@ -656,6 +657,10 @@ byId('import-file').addEventListener('change', async (event) => {
   const file = event.target.files[0];
   event.target.value = '';
   if (!file) return;
+  if (file.size > maxProgressFileSize) {
+    showStatus('This file is too large to be a checklist export. Choose your checklist’s progress file.');
+    return;
+  }
   try {
     const imported = parseProgress(await file.text());
     if (!confirm('Replace your current progress with this export?')) return;

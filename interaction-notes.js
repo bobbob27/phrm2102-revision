@@ -11,7 +11,7 @@ const classInteractions = {
   'Angiotensin receptor blockers': [
     ['Potassium supplements, salt substitutes, spironolactone, eplerenone, amiloride or trimethoprim', 'Add to the risk of hyperkalaemia.'],
     ['NSAIDs such as ibuprofen or diclofenac, especially with a diuretic', 'Can impair kidney function and blunt blood pressure control. The combination of all three drug groups increases acute kidney injury risk.'],
-    ['Lithium', 'Lithium levels can rise, leading to toxicity. In the sample-exam context, irbesartan is the ARB in this pair.'],
+    ['Lithium', 'ARBs such as irbesartan can raise lithium levels, increasing the risk of toxicity.'],
     ['ACE inhibitors or aliskiren', 'Dual blockade increases hypotension, hyperkalaemia and kidney injury. Check restrictions in the relevant Australian Product Information.'],
   ],
   'Beta blockers': [

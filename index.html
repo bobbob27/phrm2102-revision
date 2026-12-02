@@ -2,19 +2,21 @@
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A shareable, browser-local revision checklist for PHRM2102 pharmacology.">
+  <meta name="description" content="An independent pharmacology study checklist for PHRM2102.">
   <title>PHRM2102 Pharmacology Revision</title>
   <link rel="stylesheet" href="styles.css?v=5">
   <script src="topics.js?v=3" defer></script>
   <script src="study-notes.js?v=5" defer></script>
-  <script src="interaction-notes.js?v=3" defer></script>
+  <script src="interaction-notes.js?v=4" defer></script>
   <script src="safety-notes.js?v=3" defer></script>
   <script src="practice-notes.js?v=3" defer></script>
   <script src="process-notes.js?v=1" defer></script>
   <script src="processes.js?v=1" defer></script>
   <script src="compare.js?v=5" defer></script>
-  <script src="checklist.js?v=6" defer></script>
+  <script src="checklist.js?v=7" defer></script>
 </head>
 <body>
   <a href="#checklist-title" class="skip" id="skip-to-content">Skip to revision content</a>
@@ -28,7 +30,7 @@
   <main class="wrap">
     <section class="overview" aria-labelledby="page-title">
       <div>
-        <p class="eyebrow">Active recall</p>
+        <p class="eyebrow">Independent study aid</p>
         <h1 id="page-title">Pharmacology revision</h1>
         <p class="intro">Recall each class and medicine, then tick it when you can explain it from memory.</p>
       </div>
@@ -183,12 +185,23 @@
               <button id="reset" class="button danger" type="button">Reset progress</button>
             </div>
             <input id="import-file" type="file" accept=".json,application/json" hidden>
-            <p>Use an export to move your progress to another browser or device.</p>
+            <p>Export before switching browsers, devices or website addresses. Import the file on the new one to restore your progress.</p>
+          </details>
+          <details class="footer-details">
+            <summary>Privacy</summary>
+            <p>Your checklist ticks and most recently selected medicine are stored in this browser. The site has no accounts, analytics or tracking cookies. Progress files are saved and opened on your device.</p>
+            <p>GitHub Pages logs visitors’ IP addresses for security. Linked references and reports open on other sites under their own privacy policies. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
           </details>
           <details class="footer-details">
             <summary>Scope and references</summary>
-            <p>An unofficial study aid based on the original checklist where available, the sample exam and the supplied topic list. Some entries are representative examples. Confirm the exam scope with your course materials.</p>
+            <p>This independent study aid has no affiliation with or endorsement from The University of Queensland. Use your official course materials to confirm what you need to study.</p>
+            <p>These notes are for education only. For treatment decisions or personal medication advice, speak to a pharmacist or other qualified health professional.</p>
             <p><a href="https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660">UQ course profile</a> · <a href="https://www.tga.gov.au/how-we-regulate/labelling-and-packaging/medicines-and-biologicals/picmi-search-facility">Australian TGA Product Information</a></p>
+          </details>
+          <details class="footer-details">
+            <summary>Report a concern</summary>
+            <p>For study-note corrections, <a href="https://github.com/bobbob27/phrm2102-revision/issues/new">open a public issue</a> with the page and source. Leave out personal and medical details.</p>
+            <p><a href="https://github.com/bobbob27/phrm2102-revision/security/advisories/new">Report a security issue privately</a> · <a href="https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-takedown-notice">GitHub copyright reporting</a></p>
           </details>
           <p id="status" role="status" hidden></p>
     </footer>

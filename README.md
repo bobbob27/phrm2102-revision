@@ -1,6 +1,6 @@
 # PHRM2102 Pharmacology Revision
 
-A browser-local revision checklist with therapeutic class, medication and physical process views. Open `index.html` to study offline with a local copy of the files, or visit the repository's GitHub Pages site. Checkboxes and the last medication are stored per browser. Use **Progress options** to export or restore a backup.
+A browser-local revision checklist with therapeutic class, medication and physical process views. Visit the repository's GitHub Pages site or serve a local copy on localhost for offline study. Checkboxes and the last medication are stored per browser and website address. Use **Progress options** to export or restore a backup.
 
 In **By medication**, use **Compare** to review the selected medicine alongside a medicine from the same class, another medicine or its class overview. The comparison draws on the same revision notes as the individual cards.
 
@@ -14,6 +14,15 @@ Use **Physical processes** to look up a term, follow its steps and see where a m
 - Edit priority adverse effects and precautions in `safety-notes.js`. Edit monitoring and counselling in `practice-notes.js`. Use medicine-specific entries for route, formulation or substantial risk differences. Reserve the inner dropdown for supporting detail.
 - Edit process definitions, steps, linked terms and sources in `process-notes.js`. Use class names from `topics.js` for medicine contexts and keep process IDs stable for shared links.
 - GitHub Pages serves the root of `main`. Push content changes to that branch to update the site. The app uses the same plain files online and offline.
-- Keep the site URL, storage key, medicine and class IDs, and order of the ten study headings stable across content updates. Existing saved progress uses these identifiers.
+- Keep the storage key, medicine and class IDs, and the order of the ten study headings stable. Existing saved progress uses these identifiers.
 
-The sample exam and the original shared checklist informed the topic list. Some examples are supplementary, and shared class notes are identified in the medication view. Confirm the exam scope with UQ course materials and check clinical details against the Australian Product Information. The site contains original revision notes.
+The checklist is an independent study aid. Include your own explanations and links to public sources. Get permission before publishing course materials, assessment questions, logos or other third-party material. Confirm the exam scope with official course materials and check medicine information against the Australian Product Information.
+
+## Custom domain
+
+1. Pick a name that makes the site's independence clear. Check similar names with [IP Australia](https://www.ipaustralia.gov.au/trade-marks/search-existing-trade-marks).
+2. Secure the GitHub and domain registrar accounts with two-factor authentication. Give existing users time to export their progress while the old address still serves the checklist. Browser storage is tied to the website address.
+3. [Verify the domain in the GitHub account](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages), then add it in the repository's Pages settings before pointing DNS at GitHub Pages. Keep the verification TXT record and use specific DNS records for the chosen hostnames. [GitHub Pages DNS setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+4. Enforce HTTPS once the certificate is ready. Check the old link, the new link and a process link. Test restoring an export at the new address before announcing it.
+
+The HTML content security policy blocks page-initiated network connections, embedded frames and plugins, and restricts scripts and styles to the site's origin. Protection against other sites framing this page requires a response header from the hosting service.
