@@ -48,6 +48,7 @@ const revisionAreas = [
       ['Direct factor Xa inhibitors', 'Apixaban', 'Rivaroxaban'],
       ['Direct thrombin inhibitors', 'Dabigatran'],
       ['Heparins', 'Unfractionated heparin', 'Enoxaparin'],
+      ['Synthetic indirect factor Xa inhibitors', 'Fondaparinux'],
     ],
   },
   {

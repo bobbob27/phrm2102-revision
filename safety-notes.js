@@ -591,6 +591,17 @@ const structuredSafety = {
     },
   },
   medicines: {
+    Fondaparinux: {
+      4: { priority: [
+        ['Major bleeding', 'The key adverse effect. A fall in haemoglobin or blood pressure without a clear cause can signal occult bleeding.'],
+        ['Local and blood effects', 'Bruising or injection-site reactions can occur. Anaemia and platelet-count changes are relevant safety findings.'],
+      ] },
+      5: { priority: [
+        ['Major exclusions', 'Active major bleeding, severe renal impairment, acute bacterial endocarditis and hypersensitivity are listed in the Australian Product Information.'],
+        ['Kidney clearance and bleeding risk', 'Reduced clearance prolongs exposure. Consider low body weight, concurrent antithrombotics and the clinical context.'],
+        ['Spinal or epidural procedures', 'Neuraxial bleeding can cause serious harm. The procedural team needs to know about fondaparinux use.'],
+      ] },
+    },
     Captopril: {
       4: { priority: [['Taste disturbance', 'An altered sense of taste is a distinctive captopril adverse effect. Rash can also occur.']] },
     },

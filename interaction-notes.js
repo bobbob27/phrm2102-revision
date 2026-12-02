@@ -1,6 +1,11 @@
 // Priority pairs name the interacting medicines or products and explain the result.
 // A medicine can add distinguishing pairs, replace a broad class list, or add context.
 const classInteractions = {
+  'Synthetic indirect factor Xa inhibitors': [
+    ['Other anticoagulants or thrombolytics', 'Overlapping anticoagulant or fibrinolytic effects add to bleeding risk. Any planned overlap or transition requires clinical oversight.'],
+    ['Antiplatelets such as aspirin or clopidogrel', 'Reduced platelet function adds to anticoagulant bleeding risk even without a direct effect on fondaparinux concentrations.'],
+    ['NSAIDs such as ibuprofen, naproxen or diclofenac', 'Add bleeding risk, particularly gastrointestinal bleeding. Recognise non-prescription NSAIDs when reviewing a medicine list.'],
+  ],
   'ACE inhibitors': [
     ['Potassium supplements, salt substitutes, spironolactone, eplerenone, amiloride or trimethoprim', 'Add to the risk of hyperkalaemia.'],
     ['NSAIDs such as ibuprofen or diclofenac, especially with a diuretic', 'Can blunt blood pressure control. Adding an NSAID to an ACE inhibitor and a diuretic increases acute kidney injury risk.'],

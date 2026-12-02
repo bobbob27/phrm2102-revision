@@ -305,6 +305,7 @@ window.PHRM_PROCESS_NOTES = [
       'Direct factor Xa inhibitors': 'Apixaban and rivaroxaban inhibit active factor Xa, reducing thrombin formation.',
       'Direct thrombin inhibitors': 'Dabigatran directly inhibits thrombin and reduces fibrin formation.',
       Heparins: 'Heparins enhance the action of antithrombin. Unfractionated heparin inhibits both Xa and thrombin, while enoxaparin has a greater relative effect on Xa.',
+      'Synthetic indirect factor Xa inhibitors': 'Fondaparinux helps antithrombin inactivate factor Xa. This reduces thrombin generation without directly inhibiting thrombin.',
     },
     related: ['platelet-activation', 'atrioventricular-conduction'],
     source: ['Australian Product Information for rivaroxaban, mechanism of action', 'https://www.safetyandquality.gov.au/medicine-finder/xarelto'],

@@ -589,6 +589,16 @@ const structuredPractice = {
     ),
   },
   medicines: {
+    Fondaparinux: {
+      7: { priority: [
+        ['Renal function and blood counts', 'Review renal function because clearance is mainly renal. Consider haemoglobin, platelet counts and signs of overt or occult bleeding.'],
+        ['Choosing the right test', 'INR and aPTT do not reliably quantify the effect. If specialist testing is needed, use an anti-Xa assay calibrated for fondaparinux.'],
+      ] },
+      9: { priority: [
+        ['Bleeding and medicine checks', 'Recall why unexpected bleeding, black stools and significant unexplained bruising matter, and why a pharmacist should check over-the-counter pain medicines.'],
+        ['Procedures and injections', 'Recall why to tell clinicians about anticoagulant use before procedures. If home injections are prescribed, teaching and sharps disposal are part of counselling.'],
+      ] },
+    },
     Propranolol: {
       9: { priority: [['Wheeze and bronchodilator response', 'Because propranolol also blocks beta₂ receptors, it can worsen bronchospasm and blunt the effect of some inhaled reliever medicines. New wheeze warrants prompt review.']] },
     },
