@@ -35,6 +35,21 @@ const classEntries = new Map();
 const medicines = new Map();
 const checkboxes = new Map();
 const aliases = {
+  Bivalirudin: 'Angiomax',
+  Danaparoid: 'Orgaran',
+  Dexamethasone: 'Dexmethsone',
+  Eltrombopag: 'Revolade',
+  Ethambutol: 'Myambutol',
+  Flucloxacillin: 'Flopen',
+  'Inactivated influenza vaccine': 'Flucelvax influenza vaccination flu vaccine',
+  'Intravenous immunoglobulin': 'IVIG IV Ig Privigen',
+  Nitrofurantoin: 'Nitrodantin Macrodantin',
+  Prednisolone: 'Panafcortelone Solone',
+  Rituximab: 'MabThera Truxima rituxmab',
+  Romiplostim: 'Nplate',
+  'Sofosbuvir/velpatasvir': 'Epclusa',
+  Trimethoprim: 'Alprim Triprim',
+  'Umeclidinium/vilanterol': 'Anoro',
   Alteplase: 'Actilyse',
   Azithromycin: 'Zithromax',
   Clarithromycin: 'Klacid',
@@ -495,7 +510,7 @@ function appendMedicationAnswer(content, medicine, primaryClass, shared, specifi
 function medicineReferencesFor(medicine) {
   return [
     productReference(medicine), structuredSafety.references?.[medicine.title],
-    structuredPractice.references?.[medicine.title],
+    activeCourse.practiceReferences?.[medicine.title] || structuredPractice.references?.[medicine.title],
     ...[...medicine.areas].map((id) => activeAreaReferences[id]),
   ].filter(Boolean);
 }

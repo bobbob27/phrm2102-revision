@@ -1,6 +1,28 @@
 // Priority pairs name the interacting medicines or products and explain the result.
 // A medicine can add distinguishing pairs, replace a broad class list, or add context.
 const classInteractions = {
+  Heparinoids: [
+    ['Anticoagulants, antiplatelets or thrombolytics', 'Overlapping effects on haemostasis can increase serious bleeding. The specialist team reviews any overlap.'],
+    ['NSAIDs such as ibuprofen or diclofenac', 'Platelet and gastrointestinal effects can add to bleeding risk.'],
+  ],
+  'Parenteral direct thrombin inhibitors': [
+    ['Heparins, oral anticoagulants and thrombolytics', 'Overlapping effects increase bleeding. Review recent exposure and any planned transition.'],
+    ['Antiplatelets and NSAIDs', 'These can add to bleeding risk. Antiplatelets may form part of a planned PCI regimen.'],
+  ],
+  'Systemic glucocorticoids': [
+    ['NSAIDs or aspirin', 'Combined use increases gastrointestinal ulceration and bleeding risk.'],
+    ['Live vaccines and other immunosuppressants', 'Immunosuppressive steroid exposure can increase risks with live vaccines. Other immunosuppressants can add infection risk.'],
+    ['Strong CYP3A inhibitors or inducers', 'Azole antifungals, ritonavir and rifampicin can change steroid exposure. The effect depends on the steroid and regimen.'],
+    ['Insulin or other diabetes medicines', 'Steroid-induced hyperglycaemia can affect glycaemic control.'],
+  ],
+  'Anti-CD20 monoclonal antibodies': [
+    ['Live vaccines', 'B-cell depletion may reduce vaccine responses. Live vaccines require specialist timing and safety review.'],
+    ['Other immunosuppressants', 'Combined immune suppression can increase infection risk.'],
+  ],
+  'Intravenous immunoglobulins': [
+    ['Measles- or varicella-containing live vaccines', 'Passively transferred antibodies can reduce the immune response. Follow the Australian Immunisation Handbook for vaccine timing.'],
+    ['Nephrotoxic medicines', 'Review the combined kidney risk before IVIg, especially if renal impairment is already present.'],
+  ],
   'Fibrinolytics (thrombolytics)': [
     ['Anticoagulants such as warfarin, a DOAC or heparin', 'Add to bleeding risk. Recent anticoagulant use is part of stroke thrombolysis eligibility assessment. Some cardiac protocols include anticoagulant therapy.'],
     ['Antiplatelets such as aspirin or clopidogrel, and NSAIDs', 'Reduced platelet function can increase bleeding. Timing and any intended combination are determined by the indication and protocol.'],
@@ -266,6 +288,13 @@ const classInteractions = {
 };
 
 const medicineInteractions = {
+  Eltrombopag: { priority: [
+    ['Iron, calcium, magnesium, aluminium and other polyvalent cations', 'Chelation reduces eltrombopag absorption. The interaction applies to some antacids, supplements and calcium-rich food. Follow product-specific administration advice.'],
+    ['Transporter substrates such as rosuvastatin', 'Eltrombopag can inhibit transporters and increase exposure. Review the exact medicine and toxicity risk.'],
+  ], replace: true },
+  Romiplostim: { priority: [
+    ['Other medicines used to raise platelets', 'If continued together during a treatment change, monitor platelet counts to detect excessive rises.'],
+  ], replace: true },
   Captopril: {
     more: [['Food', 'Food can reduce captopril absorption. Check formulation instructions.']],
   },

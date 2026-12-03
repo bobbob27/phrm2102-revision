@@ -752,6 +752,10 @@ const structuredPractice = {
     },
   },
   references: {
+    Prednisolone: ['Australia and New Zealand consensus on autoimmune haemolytic anaemia', 'https://pubmed.ncbi.nlm.nih.gov/43000214/'],
+    Rituximab: ['Australia and New Zealand adult ITP consensus', 'https://www.mja.com.au/journal/2022/216/1/consensus-guidelines-management-adult-immune-thrombocytopenia-australia-and-new'],
+    Fondaparinux: ['Queensland Health specialist HIT guideline', 'https://www.health.qld.gov.au/__data/assets/pdf_file/0035/1178486/hit-guideline.pdf'],
+    Bivalirudin: ['Australian and New Zealand HIT consensus', 'https://www.mja.com.au/journal/2019/210/11/diagnosis-and-management-heparin-induced-thrombocytopenia-consensus-statement'],
     Tenecteplase: ['Australian Product Information for Metalyse (myocardial infarction presentation)', 'https://www.tga.gov.au/resources/artg/75013'],
     'Sacubitril/valsartan': ['Australian Product Information for Entresto', 'https://www.safetyandquality.gov.au/medicine-finder/entresto'],
     Empagliflozin: ['TGA safety update on SGLT2 inhibitors and ketoacidosis', 'https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/sodium-glucose-co-transporter-2-inhibitors'],

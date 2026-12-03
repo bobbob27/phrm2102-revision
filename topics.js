@@ -49,6 +49,8 @@ const revisionAreas = [
       ['Direct thrombin inhibitors', 'Dabigatran'],
       ['Heparins', 'Unfractionated heparin', 'Enoxaparin'],
       ['Synthetic indirect factor Xa inhibitors', 'Fondaparinux'],
+      ['Heparinoids', 'Danaparoid'],
+      ['Parenteral direct thrombin inhibitors', 'Bivalirudin'],
       ['Fibrinolytics (thrombolytics)', 'Alteplase', 'Tenecteplase'],
     ],
   },
@@ -97,12 +99,16 @@ const revisionAreas = [
   {
     id: 'anaemia',
     title: 'Anaemia and haematological conditions',
-    focus: 'Compare iron deficiency with vitamin B12 deficiency. Explain how the cause of anaemia changes the purpose of treatment.',
+    focus: 'Compare replacement in deficiency anaemias, immune treatment in warm autoimmune haemolytic anaemia, and ways to raise platelet counts in immune thrombocytopenia (ITP).',
     groups: [
       ['Iron replacement', 'Ferrous sulfate', 'Ferric carboxymaltose'],
       ['Vitamin B12 replacement', 'Hydroxocobalamin', 'Cyanocobalamin'],
       ['Folate replacement', 'Folic acid'],
       ['Erythropoiesis-stimulating agents', 'Epoetin alfa', 'Darbepoetin alfa'],
+      ['Systemic glucocorticoids', 'Prednisolone', 'Dexamethasone'],
+      ['Anti-CD20 monoclonal antibodies', 'Rituximab'],
+      ['Intravenous immunoglobulins', 'Intravenous immunoglobulin'],
+      ['Thrombopoietin receptor agonists', 'Eltrombopag', 'Romiplostim'],
     ],
   },
   {

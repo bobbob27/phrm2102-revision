@@ -6,11 +6,14 @@ const phrm3101Data = {
       focus: 'Compare how antibiotic classes work, explain the importance of susceptibility and distinguish a reported allergy from a side effect.',
       groups: [
         ['Penicillin antibiotics', 'Amoxicillin', 'Amoxicillin/clavulanate'],
+        ['Antistaphylococcal penicillins', 'Flucloxacillin'],
         ['First-generation cephalosporins', 'Cefalexin'],
         ['Third-generation cephalosporins', 'Ceftriaxone'],
         ['Tetracyclines', 'Doxycycline'],
         ['Macrolides', 'Azithromycin', 'Clarithromycin'],
         ['Antibacterial folate antagonists', 'Trimethoprim/sulfamethoxazole'],
+        ['Single-agent folate antagonists', 'Trimethoprim'],
+        ['Nitrofuran antibiotics', 'Nitrofurantoin'],
         ['Nitroimidazoles', 'Metronidazole'],
       ],
     },
@@ -22,6 +25,7 @@ const phrm3101Data = {
         ['Topical antifungals', 'Clotrimazole', 'Terbinafine'],
         ['Herpesvirus polymerase inhibitors', 'Valaciclovir', 'Valganciclovir'],
         ['Hepatitis B polymerase inhibitors', 'Entecavir'],
+        ['Hepatitis C direct-acting antiviral combinations', 'Sofosbuvir/velpatasvir'],
       ],
     },
     {
@@ -29,6 +33,9 @@ const phrm3101Data = {
       focus: 'Use representative examples to explain combination treatment and why interactions matter.',
       groups: [
         ['Rifamycin antibiotics', 'Rifampicin'],
+        ['Mycolic acid synthesis inhibitors', 'Isoniazid'],
+        ['Pyrazinamide', 'Pyrazinamide'],
+        ['Mycobacterial arabinosyltransferase inhibitors', 'Ethambutol'],
         ['Antimalarial combinations', 'Atovaquone/proguanil'],
         ['HIV integrase inhibitor combinations', 'Dolutegravir/lamivudine'],
       ],
@@ -41,6 +48,8 @@ const phrm3101Data = {
         ['Inhaled corticosteroids', 'Budesonide', 'Fluticasone propionate'],
         ['Inhaled corticosteroid and LABA combinations', 'Budesonide/formoterol', 'Fluticasone propionate/salmeterol'],
         ['Inhaled muscarinic antagonists', 'Ipratropium', 'Tiotropium'],
+        ['LABA/LAMA combinations', 'Umeclidinium/vilanterol'],
+        ['Oral corticosteroids', 'Prednisolone'],
       ],
     },
     {
@@ -59,8 +68,23 @@ const phrm3101Data = {
         ['Mycophenolate formulations', 'Mycophenolate mofetil', 'Mycophenolate sodium'],
       ],
     },
+    {
+      id: 'immunisation', title: 'Immunisation',
+      focus: 'Explain how an inactivated vaccine builds immune memory. Compare vaccine response and timing in people with immunosuppression.',
+      groups: [['Inactivated vaccines', 'Inactivated influenza vaccine']],
+    },
   ],
   classNotes: {
+    'Antistaphylococcal penicillins': 'Flucloxacillin binds penicillin-binding proteins and blocks peptidoglycan cross-linking. It resists breakdown by many staphylococcal penicillinases.|Selected skin and soft tissue infections caused by susceptible organisms such as methicillin-susceptible Staphylococcus aureus.|Narrow-spectrum activity against susceptible staphylococci. It is not reliable for MRSA.|Gastrointestinal upset, rash, severe hypersensitivity and delayed cholestatic liver injury.|Review significant beta-lactam allergy and previous flucloxacillin-associated jaundice or hepatic dysfunction.|Probenecid can increase exposure. Prolonged concurrent paracetamol in susceptible patients can contribute to a rare high anion-gap acidosis.|Assess response and signs of allergy. Review liver tests when warranted and investigate jaundice even after treatment ends.|Unlike amoxicillin, flucloxacillin resists some staphylococcal penicillinases. The likely pathogen, infection site and local guidance matter.|Review product-specific food instructions and why jaundice, severe rash or persistent diarrhoea warrant prompt assessment.',
+    'Hepatitis C direct-acting antiviral combinations': 'Sofosbuvir inhibits the HCV NS5B RNA polymerase. Velpatasvir inhibits NS5A, a protein needed for viral replication and assembly.|Selected chronic hepatitis C across genotypes. Liver disease, prior treatment and interactions affect regimen selection.|Two direct targets can achieve sustained virological response for many patients.|Headache and fatigue are common. Hepatitis B reactivation and severe bradycardia with amiodarone are important risks.|Check for hepatitis B coinfection, liver disease and interacting medicines before therapy.|Amiodarone can cause serious bradycardia. Acid suppression can reduce velpatasvir absorption. Strong inducers can reduce exposure to either component.|Assess HCV RNA response after treatment and review adherence and interactions. Monitor HBV according to status.|A hepatitis C combination targeting NS5B and NS5A. Entecavir instead suppresses hepatitis B polymerase.|Review why full treatment and follow-up testing matter. Check acid suppressants, herbal products and new medicines.',
+    'LABA/LAMA combinations': 'Vilanterol activates beta₂ receptors and umeclidinium blocks muscarinic receptors in airway smooth muscle. Both promote bronchodilation through different pathways.|Maintenance bronchodilation for COPD. This product is not for sudden symptoms or asthma treatment.|Combines two long-acting bronchodilators to help improve airflow and symptoms.|Dry mouth, palpitations and possible urinary retention or glaucoma symptoms. Paradoxical bronchospasm is rare.|Review cardiovascular history, narrow-angle glaucoma and urinary retention risk. Confirm the inhaler device and its role.|Avoid duplicate long-acting bronchodilators. Beta blockers can oppose bronchodilation, and strong CYP3A4 inhibitors can raise vilanterol exposure.|Review symptoms, exacerbations, inhaler technique and side effects.|Contains long-acting beta₂ agonist and muscarinic antagonist components. It contains no inhaled corticosteroid.|Explain daily maintenance use and check inhaler technique. Sudden worsening after inhalation needs prompt assessment.',
+    'Nitrofuran antibiotics': 'Bacterial enzymes reduce nitrofurantoin to reactive intermediates that damage multiple bacterial targets, including DNA and proteins.|Selected uncomplicated lower urinary tract infections where the organism is likely susceptible.|Concentrates in urine, which suits bladder infections. It does not achieve reliable tissue levels for pyelonephritis or systemic infection.|Nausea and headache can occur. Rare but serious effects include lung reactions, liver injury and peripheral neuropathy.|Review kidney function and symptoms of upper tract infection. Consider product-specific pregnancy and G6PD precautions.|Probenecid can reduce urinary secretion. Magnesium trisilicate can reduce absorption.|Assess symptom response, culture results where relevant and signs of lung or liver reactions. Longer use warrants specific safety follow-up.|Compare its local urinary exposure and multi-target mechanism with trimethoprim’s folate inhibition.|Review formulation instructions. Fever or flank pain can suggest an upper tract infection. New breathlessness or jaundice warrants prompt assessment.',
+    'Single-agent folate antagonists': 'Trimethoprim inhibits bacterial dihydrofolate reductase, reducing folate needed for nucleotide synthesis.|Selected uncomplicated lower urinary tract infections where local resistance and patient factors support it.|Can provide targeted oral treatment for susceptible bacteria.|Rash, gastrointestinal effects, hyperkalaemia and, especially with prolonged use, blood-count changes. Serum creatinine can rise through reduced tubular secretion.|Review renal function, folate status and concurrent medicines that raise potassium or suppress marrow. Check pregnancy suitability with current guidance.|Methotrexate adds antifolate toxicity. ACE inhibitors, ARBs and potassium-sparing medicines raise hyperkalaemia risk.|Assess urinary symptoms and culture where indicated. Check potassium, renal markers or blood count according to risk and treatment duration.|Standalone trimethoprim acts at one folate step. Co-trimoxazole adds sulfamethoxazole, a second antifolate with distinct safety considerations.|Review potassium-raising medicines, signs of serious rash and symptoms that suggest a more serious infection.',
+    'Mycolic acid synthesis inhibitors': 'Mycobacterial KatG activates isoniazid. The active product inhibits InhA and limits synthesis of mycolic acids used in the mycobacterial cell envelope.|Part of combination treatment for drug-susceptible active tuberculosis. Isoniazid is also used in selected preventive regimens after active disease is excluded.|Has early bactericidal activity against actively replicating susceptible mycobacteria.|Hepatitis and peripheral neuropathy are priority risks.|Review liver disease, alcohol use and neuropathy risk. Pyridoxine is used to reduce neuropathy risk according to the regimen.|Isoniazid can increase concentrations of some antiseizure medicines, including phenytoin and carbamazepine.|Review response, adherence, liver symptoms and laboratory results as indicated. Ask about tingling or numbness.|Isoniazid disrupts mycolic acid synthesis. Ethambutol acts on a different step in cell-envelope construction.|Explain why active tuberculosis needs multiple medicines and why jaundice or persistent tingling needs prompt review.',
+    Pyrazinamide: 'Mycobacterial pyrazinamidase converts pyrazinamide to pyrazinoic acid. Activity is favoured in acidic settings, and the downstream mechanism is multifactorial.|An initial-phase component of standard combination treatment for susceptible active tuberculosis.|Helps eliminate persisting bacteria and contributes to the effectiveness of a shorter multidrug course.|Hepatotoxicity, hyperuricaemia and joint pain are important. Gout can flare.|Review liver disease, gout and renal function. Specialist teams interpret elevated urate in the context of symptoms.|Other hepatotoxic medicines or substantial alcohol exposure can add liver risk. Pyrazinamide can complicate gout management.|Follow treatment response and liver safety. Assess symptoms of gout or joint pain rather than interpreting urate alone.|Unlike isoniazid and ethambutol, pyrazinamide activity is favoured in acidic environments.|Know why the medicine is part of a combination and what symptoms of liver injury or acute gout to report.',
+    'Mycobacterial arabinosyltransferase inhibitors': 'Ethambutol inhibits mycobacterial arabinosyltransferases, disrupting arabinogalactan assembly in the cell wall.|Part of initial combination treatment for active tuberculosis when indicated by susceptibility and specialist assessment.|Provides a companion drug while susceptibility is being established.|Optic neuropathy can cause blurred vision and altered colour discrimination.|Review baseline vision, capacity to report changes and renal function. Renal impairment can increase exposure.|Aluminium-containing antacids can reduce ethambutol absorption.|Record baseline visual acuity and colour discrimination. Follow visual symptoms and renal function according to specialist guidance.|Ethambutol’s major distinguishing toxicity is optic neuropathy. It acts at a different cell-wall target from isoniazid.|Report reduced vision, blurred vision or colour changes promptly to the treating team.',
+    'Oral corticosteroids': 'Activate intracellular glucocorticoid receptors and change gene transcription, reducing airway inflammation in asthma exacerbations.|A systemic anti-inflammatory option for selected acute asthma exacerbations under the patient’s care plan.|Helps speed recovery and reduce relapse risk when indicated. It does not provide immediate bronchodilation.|Sleep and mood changes, hyperglycaemia and gastrointestinal upset can occur. Cumulative exposure increases longer-term risks.|Review infection, diabetes, repeated courses and relevant medicines. Use the prescribed regimen.|NSAIDs add gastrointestinal risk. Strong CYP3A modifiers can affect steroid exposure and other immunosuppressants add to infection risk.|Review symptom recovery, reliever use and adverse effects. Repeated courses warrant review of baseline asthma control.|Prednisolone produces systemic effects. Inhaled corticosteroids deliver anti-inflammatory treatment to the airways for ongoing control.|Know the distinction between a reliever, controller and systemic steroid course. Follow the written action plan and review repeated courses with the care team.',
+    'Inactivated vaccines': 'Inactivated influenza antigens prompt an adaptive immune response, including antibodies and immunological memory, without replicating.|Seasonal prevention of influenza with an age-appropriate product. The Australian Immunisation Handbook gives current recommendations.|Reduces influenza and its complications. Protection varies with circulating strains and individual immune response.|Sore arm, headache or short-lived fever can occur. Severe allergic reactions are rare.|Check the exact product, age indication and history of anaphylaxis to a previous dose or component. Follow local vaccination guidance.|Immunosuppressive treatment can reduce the immune response. Follow Australian guidance on timing and co-administration.|Observe for immediate reactions and check that vaccination is documented. Review annual seasonal recommendations.|An injected inactivated vaccine differs from live attenuated influenza vaccines. Formulations and age eligibility vary.|Explain why seasonal vaccination is repeated and what common short-lived reactions are expected.',
     'Third-generation cephalosporins': 'Bind bacterial penicillin-binding proteins and inhibit peptidoglycan cross-linking, disrupting bacterial cell-wall synthesis.|Selected serious infections caused by susceptible bacteria. Ceftriaxone is a representative parenteral medicine for bacterial meningitis.|Ceftriaxone reaches cerebrospinal fluid when meninges are inflamed. Its spectrum and site of use differ from oral cefalexin.|Diarrhoea, rash, severe allergic reactions and biliary sludge or precipitates. Consider antibiotic-associated colitis with significant diarrhoea.|Check severe beta-lactam hypersensitivity and neonatal restrictions. Hyperbilirubinaemic neonates and neonates needing IV calcium are key exclusions for ceftriaxone.|Ceftriaxone can form a precipitate with IV calcium-containing fluids. INR can rise in people taking warfarin.|Monitor clinical response, microbiology and hypersensitivity. Review blood count and organ function in prolonged treatment as appropriate.|Ceftriaxone is a parenteral third-generation cephalosporin. Compare the infection site and target organisms with oral first-generation cefalexin.|Recall why severe allergic symptoms or significant persistent diarrhoea need prompt review and why a medicine history matters in hospital.',
     'Penicillin antibiotics': 'Bind bacterial penicillin-binding proteins and inhibit peptidoglycan cross-linking, weakening the cell wall of growing susceptible bacteria.|Selected susceptible bacterial infections. Context and current guidelines determine when a narrower agent is appropriate.|Bactericidal activity against susceptible organisms. Clavulanate restores activity against some beta-lactamase producers.|Diarrhoea, nausea, rash and potentially severe hypersensitivity. Amoxicillin/clavulanate can cause liver injury.|Clarify the allergy history, review renal function and check prior amoxicillin/clavulanate-associated jaundice before using the combination.|Check methotrexate clearance, probenecid effects and INR changes with warfarin. Allopurinol may increase rash with amoxicillin.|Review clinical response and hypersensitivity. Check renal function when relevant and investigate jaundice with the combination.|Amoxicillin has no beta-lactamase inhibitor. Clavulanate broadens coverage only where the enzyme is inhibited.|Recall why the drug should be taken exactly as prescribed and why leftovers should not be shared.',
     'First-generation cephalosporins': 'Inhibit penicillin-binding proteins and reduce bacterial peptidoglycan cross-linking.|Selected skin, soft-tissue and other infections caused by susceptible bacteria, depending on guidance.|Provide an oral beta-lactam option for susceptible organisms.|Diarrhoea, nausea, rash and potentially severe hypersensitivity.|Evaluate the specific beta-lactam allergy and its severity. Renal impairment can increase exposure.|Probenecid reduces renal elimination. Review anticoagulation if taking warfarin.|Check clinical response, hypersensitivity and renal function when relevant.|Cefalexin is an oral first-generation agent. Spectrum differs from later generations, so the terms are not interchangeable.|Recall the distinction between minor gastrointestinal effects and signs of severe allergy.',
@@ -84,6 +108,10 @@ const phrm3101Data = {
     'Mycophenolate formulations': 'Mycophenolic acid inhibits IMP dehydrogenase, reducing de novo guanine nucleotide synthesis needed for lymphocyte proliferation.|Specialist prevention of graft rejection as part of combination transplant regimens.|Suppresses proliferation of activated T and B lymphocytes.|Diarrhoea, low white cell counts and increased infection risk.|Major reproductive safety risks. Specialist advice is required before changes or pregnancy planning.|Antacids, bile acid binders and some antimicrobials may affect exposure. Ciclosporin can reduce mycophenolic acid exposure.|Monitor blood count, infection and gastrointestinal tolerance according to transplant service guidance.|Mofetil is a prodrug. Sodium is an enteric-coated salt. Do not assume milligram-for-milligram substitution.|Recall why formulation, pregnancy precautions and prompt reporting of infection signs matter.',
   },
   medicineNotes: {
+    Prednisolone: {
+      2: 'Selected acute asthma exacerbations may need oral prednisolone under clinical guidance. Its purpose is to reduce inflammation during the flare.',
+      8: 'Compare an oral systemic steroid course for an exacerbation with regular inhaled corticosteroids and rapid-acting bronchodilators.',
+    },
     Ceftriaxone: {
       2: 'A representative hospital antibiotic for suspected or confirmed bacterial meningitis. Local protocols determine any additional cover based on age, risk factors and likely organisms.',
       4: 'Prioritise severe beta-lactam hypersensitivity, significant antibiotic-associated diarrhoea and biliary sludge or pseudolithiasis. Blood-count changes can occur.',
@@ -136,6 +164,15 @@ const phrm3101Data = {
     'Mycophenolate sodium': { 8: 'An enteric-coated salt of mycophenolic acid. Product-specific release and strengths matter when comparing formulations.' },
   },
   medicineReferences: Object.fromEntries(Object.entries({
+    Flucloxacillin: 'https://www.tga.gov.au/resources/artg/387419',
+    'Sofosbuvir/velpatasvir': 'https://www.tga.gov.au/resources/artg/266823',
+    'Umeclidinium/vilanterol': 'https://au.gsk.com/media/6226/anoro_ellipta_pi_au.pdf',
+    Nitrofurantoin: 'arx-nitrofurantoin',
+    Trimethoprim: 'triprim',
+    Isoniazid: 'https://www.tga.gov.au/resources/artg/13455',
+    Pyrazinamide: 'https://www.tga.gov.au/sites/default/files/2025-08/auspar-pyrazinamide-aft-250806-pi.pdf',
+    Ethambutol: 'https://www.tga.gov.au/resources/artg/147246',
+    'Inactivated influenza vaccine': 'https://www.tga.gov.au/resources/artg/452625',
     Amoxicillin: 'amoxil-capsules',
     'Amoxicillin/clavulanate': 'augmentin-duo-augmentin-duo-forte-tablets',
     Cefalexin: 'keflex-capsulessuspension',
@@ -170,6 +207,51 @@ const phrm3101Data = {
     source.startsWith('https:') ? source : 'https://www.safetyandquality.gov.au/medicine-finder/' + source,
   ]])),
   interactions: {
+    Flucloxacillin: { priority: [
+      ['Probenecid', 'Can slow renal tubular secretion of flucloxacillin and increase exposure.'],
+      ['Paracetamol in susceptible patients', 'The combination has been associated with rare high anion-gap metabolic acidosis, particularly with severe illness, renal impairment or other risk factors.'],
+    ], replace: true },
+    'Sofosbuvir/velpatasvir': { priority: [
+      ['Amiodarone', 'Use with sofosbuvir-containing regimens has caused serious symptomatic bradycardia. The Australian Product Information advises against co-administration. Any exception requires specialist oversight.'],
+      ['Proton pump inhibitors and other acid reducers', 'Increased gastric pH can reduce velpatasvir absorption. Check the exact product and regimen.'],
+      ['Rifampicin, some antiseizure medicines and St John’s wort', 'Induction can lower antiviral exposure and reduce treatment effectiveness.'],
+    ], more: [
+      ['Rosuvastatin', 'Velpatasvir can raise exposure by inhibiting transporters, increasing muscle toxicity risk.'],
+    ], replace: true },
+    'Umeclidinium/vilanterol': { priority: [
+      ['Other LABA or LAMA medicines', 'Duplicate therapy can increase cardiovascular or antimuscarinic adverse effects.'],
+      ['Beta blockers', 'Can oppose the effects of vilanterol. Review the individual medicines and clinical reason for use.'],
+      ['Strong CYP3A4 inhibitors such as ketoconazole', 'Can increase systemic vilanterol exposure and its adverse effects.'],
+    ], replace: true },
+    Nitrofurantoin: { priority: [
+      ['Probenecid or sulfinpyrazone', 'Reduced renal tubular secretion can lower urinary concentrations and increase systemic exposure.'],
+      ['Magnesium trisilicate antacids', 'Can reduce nitrofurantoin absorption.'],
+      ['Urinary alkalinisers', 'Can reduce antibacterial activity in the urine. Check for products taken for urinary symptoms.'],
+    ], replace: true },
+    Trimethoprim: { priority: [
+      ['Methotrexate', 'Overlapping antifolate effects increase the risk of marrow suppression.'],
+      ['ACE inhibitors, ARBs, spironolactone and other potassium-raising medicines', 'Trimethoprim can reduce renal potassium excretion and add to hyperkalaemia risk.'],
+      ['Warfarin', 'The anticoagulant effect can increase. Review INR and the risk of bleeding.'],
+    ], replace: true },
+    Isoniazid: { priority: [
+      ['Phenytoin or carbamazepine', 'Inhibition of metabolism can increase antiseizure medicine exposure and toxicity.'],
+      ['Alcohol and other medicines that can injure the liver', 'Can add to liver risk. The TB team interprets this alongside the planned combination.'],
+    ], replace: true },
+    Pyrazinamide: { priority: [
+      ['Other hepatotoxic medicines and alcohol', 'Review additive liver risk, including during multidrug TB treatment.'],
+      ['Medicines for gout', 'Pyrazinamide raises urate and can make gout harder to control. Review the existing regimen with the treating team.'],
+    ], replace: true },
+    Ethambutol: { priority: [
+      ['Aluminium-containing antacids', 'Can reduce absorption and lower ethambutol exposure. Check the Product Information for separation.'],
+    ], replace: true },
+    Prednisolone: { priority: [
+      ['NSAIDs and aspirin', 'Combined use increases gastrointestinal ulceration and bleeding risk.'],
+      ['CYP3A modifiers such as rifampicin or some azoles', 'Enzyme induction can reduce steroid exposure and inhibition can raise it.'],
+      ['Live vaccines and other immunosuppressants', 'Review cumulative immune suppression and when live vaccines can be given.'],
+    ], replace: true },
+    'Inactivated influenza vaccine': { priority: [
+      ['Immunosuppressants such as rituximab', 'May reduce the immune response. Review timing with the treating team and current immunisation guidance.'],
+    ], replace: true },
     Ceftriaxone: { priority: [
       ['IV calcium-containing solutions', 'Mixing ceftriaxone with IV calcium solutions such as Hartmann’s can form precipitates. Ceftriaxone is contraindicated in neonates who need or are expected to need IV calcium.'],
       ['Warfarin', 'INR can rise during ceftriaxone treatment in people taking warfarin. Monitor INR and assess for bleeding.'],
@@ -207,8 +289,13 @@ const phrm3101Data = {
     ], replace: true },
   },
   areaReferences: {
+    'tb-malaria-and-hiv': ['NSW Health standard tuberculosis medicines', 'https://www.health.nsw.gov.au/tb-meds'],
+    immunisation: ['Australian Immunisation Handbook on influenza', 'https://immunisationhandbook.health.gov.au/contents/vaccine-preventable-diseases/influenza-flu'],
     antibacterials: ['Australian Antimicrobial Stewardship Clinical Care Standard', 'https://www.safetyandquality.gov.au/clinical-care-standards/antimicrobial-stewardship'],
     'asthma-and-copd': ['Australian inhaler and device comparison', 'https://www.nationalasthma.org.au/resources/asthma-copd-medications-chart'],
     'transplant-medicines': ['Australian Immunisation Handbook: immunocompromised people', 'https://immunisationhandbook.health.gov.au/contents/vaccination-for-special-risk-groups/vaccination-for-people-who-are-immunocompromised'],
+  },
+  practiceReferences: {
+    Prednisolone: ['Australian Asthma Handbook on managing acute asthma in primary care', 'https://www.asthmahandbook.org.au/acute-asthma/adults-and-adolescents/managing-acute-asthma-in-adults-and-adolescents-in-primary-care'],
   },
 };

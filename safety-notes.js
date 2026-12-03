@@ -2,6 +2,28 @@
 // Priority rows are visible on opening the answer and optional rows provide context.
 const structuredSafety = {
   classes: {
+    'Systemic glucocorticoids': {
+      4: { priority: [['Glucose, sleep and mood', 'Hyperglycaemia, insomnia and mood changes can occur during treatment.'], ['Infection and cumulative effects', 'Systemic exposure can increase infection risk. Repeated or prolonged courses add bone and adrenal risks.']] },
+      5: { priority: [['Clinical history and medicines', 'Review infection, diabetes, psychiatric history and other immunosuppressants.'], ['Course length and recent steroid exposure', 'Tapering and adrenal precautions depend on cumulative exposure and the specialist plan.']] },
+    },
+    'Anti-CD20 monoclonal antibodies': {
+      4: { priority: [['Infusion reactions and serious infections', 'Rituximab can cause acute infusion reactions and can reactivate hepatitis B.'], ['Neurological symptoms', 'Progressive multifocal leukoencephalopathy is rare and serious. New neurological symptoms require prompt assessment.']] },
+      5: { priority: [['Infection, HBV and vaccination review', 'Check significant active infection, screen for hepatitis B and review vaccine timing before IV treatment.']] },
+    },
+    'Intravenous immunoglobulins': {
+      4: { priority: [['Infusion symptoms', 'Headache, fever and reactions during infusion can occur. Serious hypersensitivity is uncommon.'], ['Thrombosis, haemolysis and renal injury', 'Review patient and product factors that raise these risks. Aseptic meningitis is uncommon.']] },
+      5: { priority: [['Previous reactions and underlying risks', 'Review serious immunoglobulin reactions, relevant IgA-related hypersensitivity, kidney function and thrombosis risk.']] },
+    },
+    'Thrombopoietin receptor agonists': {
+      4: { priority: [['Thrombosis and platelet changes', 'Counts can rise too far during treatment or fall again after withdrawal.'], ['Product-specific effects', 'Eltrombopag can affect liver tests. Romiplostim can increase bone marrow reticulin.']] },
+      5: { priority: [['Confirm indication and follow counts', 'Review the cause of thrombocytopenia and the patient’s underlying thrombotic and product-specific risks.']] },
+    },
+    Heparinoids: {
+      4: { priority: [['Bleeding', 'Anticoagulant effects can persist with impaired kidney function.'], ['Hypersensitivity and antibody cross-reactivity', 'Rare cross-reactivity with HIT antibodies can occur and needs specialist assessment.']] },
+    },
+    'Parenteral direct thrombin inhibitors': {
+      4: { priority: [['Bleeding', 'Check for access-site and internal bleeding, especially with concurrent antithrombotics.'], ['Acute stent thrombosis', 'A recognised concern after PCI in some settings.']] },
+    },
     'Fibrinolytics (thrombolytics)': {
       4: { priority: [
         ['Major bleeding', 'Intracranial haemorrhage is the most serious concern. Internal bleeding and bleeding at puncture sites can also occur.'],
