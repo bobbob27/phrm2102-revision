@@ -1,0 +1,6 @@
+node_modules/
+_site/
+.study-preview/
+study/drafts/
+playwright-report/
+test-results/

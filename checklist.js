@@ -831,6 +831,8 @@ bindProcessControls();
 byId('course-code').textContent = activeCourse.code;
 byId('page-title').textContent = activeCourse.name;
 byId('course-profile').href = activeCourse.profile;
+const caseStudyLink = byId('course-case-studies');
+if (caseStudyLink) caseStudyLink.href = 'case-studies.html?course=' + encodeURIComponent(activeCourseId);
 if (activeCourseId === 'phrm3101') {
   byId('course-description').textContent = 'Revise selected medicines and physical processes from the public 2026 course topics.';
   byId('medicine-search').placeholder = 'e.g. amoxicillin';

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-phrm3101-asthma-and-copd-intermediate-selection",
+  "revision": 2,
+  "kind": "draft",
+  "courseId": "phrm3101",
+  "topicId": "asthma-and-copd",
+  "difficulty": "intermediate",
+  "format": "selection",
+  "title": "Checking inhalers at a COPD follow-up",
+  "sections": [
+    {
+      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "questions": [
+        {
+          "id": "which-lama",
+          "type": "medicine",
+          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
+          "choices": [
+            "salbutamol",
+            "ipratropium",
+            "tiotropium",
+            "budesonide"
+          ],
+          "accepted": [
+            [
+              "tiotropium"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
+          "sources": [
+            "course-profile",
+            "spiriva-pi",
+            "copd-standard"
+          ]
+        },
+        {
+          "id": "which-process",
+          "type": "process",
+          "prompt": "Which card describes the direct effect on airway smooth muscle when the long-acting antimuscarinic in this case blocks muscarinic receptors?",
+          "choices": [
+            "airway-inflammation",
+            "airway-tone"
+          ],
+          "accepted": [
+            [
+              "airway-tone"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "Tiotropium limits muscarinic-mediated airway smooth-muscle contraction and promotes bronchodilation.",
+          "sources": [
+            "course-profile",
+            "spiriva-pi"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "questions": [
+        {
+          "id": "which-saba",
+          "type": "medicine",
+          "prompt": "Which listed medicine is a short-acting beta₂ agonist?",
+          "choices": [
+            "ipratropium",
+            "tiotropium",
+            "salbutamol",
+            "budesonide"
+          ],
+          "accepted": [
+            [
+              "salbutamol"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "Salbutamol is the short-acting beta₂ agonist among these options.",
+          "sources": [
+            "course-profile",
+            "copd-standard"
+          ]
+        }
+      ]
+    }
+  ],
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "starter-author-phrm3101-asthma-and-copd-intermediate-selection"
+  }
+}

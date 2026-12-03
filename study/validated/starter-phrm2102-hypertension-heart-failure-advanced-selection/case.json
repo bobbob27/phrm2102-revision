@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-phrm2102-hypertension-heart-failure-advanced-selection",
+  "revision": 2,
+  "kind": "draft",
+  "courseId": "phrm2102",
+  "topicId": "hypertension-heart-failure",
+  "difficulty": "advanced",
+  "format": "selection",
+  "title": "Tracing a medicine in a cardiovascular review",
+  "sections": [
+    {
+      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "questions": [
+        {
+          "id": "which-ace",
+          "type": "medicine",
+          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
+          "choices": [
+            "atenolol",
+            "ramipril",
+            "candesartan",
+            "spironolactone"
+          ],
+          "accepted": [
+            [
+              "ramipril"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "Ramipril is the ACE inhibitor among the options.",
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        },
+        {
+          "id": "which-system",
+          "type": "process",
+          "prompt": "Which process card covers the overall hormonal pathway linking renin, angiotensin II and aldosterone?",
+          "choices": [
+            "renin-angiotensin-aldosterone-system",
+            "cardiac-beta-receptors",
+            "baroreceptor-reflex",
+            "natriuretic-peptides"
+          ],
+          "accepted": [
+            [
+              "renin-angiotensin-aldosterone-system"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "The renin–angiotensin–aldosterone system is the named pathway.",
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "questions": [
+        {
+          "id": "which-product",
+          "type": "process",
+          "prompt": "Which named peptide is produced when ACE converts angiotensin I?",
+          "choices": [
+            "angiotensin-ii",
+            "aldosterone",
+            "baroreceptor-reflex",
+            "natriuretic-peptides"
+          ],
+          "accepted": [
+            [
+              "angiotensin-ii"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "ACE converts angiotensin I to angiotensin II. Aldosterone is a downstream hormone.",
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        },
+        {
+          "id": "which-breakdown",
+          "type": "process",
+          "prompt": "Which card explains the less rapid breakdown of bradykinin after ACE is inhibited?",
+          "choices": [
+            "aldosterone",
+            "ace-bradykinin",
+            "natriuretic-peptides",
+            "renal-sodium-transport"
+          ],
+          "accepted": [
+            [
+              "ace-bradykinin"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "ACE also breaks down bradykinin. The ACE and bradykinin card covers that role.",
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        }
+      ]
+    }
+  ],
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "starter-author-phrm2102-hypertension-heart-failure-advanced-selection"
+  }
+}

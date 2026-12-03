@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-phrm2102-hypertension-heart-failure-intermediate-written",
+  "revision": 2,
+  "kind": "draft",
+  "courseId": "phrm2102",
+  "topicId": "hypertension-heart-failure",
+  "difficulty": "intermediate",
+  "format": "written",
+  "title": "Tracing a medicine in a cardiovascular review",
+  "sections": [
+    {
+      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "questions": [
+        {
+          "id": "what-conversion",
+          "type": "written",
+          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
+          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
+          "marks": 2,
+          "points": [
+            {
+              "description": "Identifies angiotensin I as the substrate.",
+              "marks": 1
+            },
+            {
+              "description": "Identifies angiotensin II as the product.",
+              "marks": 1
+            }
+          ],
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        },
+        {
+          "id": "active-form",
+          "type": "written",
+          "prompt": "Name the active metabolite formed from ramipril and the enzyme it inhibits.",
+          "modelAnswer": "The active metabolite is ramiprilat. It inhibits angiotensin-converting enzyme (ACE).",
+          "marks": 2,
+          "points": [
+            {
+              "description": "Names ramiprilat.",
+              "marks": 1
+            },
+            {
+              "description": "Names ACE as the inhibited enzyme.",
+              "marks": 1
+            }
+          ],
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "questions": [
+        {
+          "id": "lower-aldosterone",
+          "type": "written",
+          "prompt": "Explain why inhibiting ACE can lower aldosterone secretion.",
+          "modelAnswer": "ACE inhibition reduces angiotensin II formation. With less angiotensin II, there is less stimulation of aldosterone secretion.",
+          "marks": 2,
+          "points": [
+            {
+              "description": "Links ACE inhibition to reduced angiotensin II.",
+              "marks": 1
+            },
+            {
+              "description": "Links reduced angiotensin II to lower stimulation of aldosterone secretion.",
+              "marks": 1
+            }
+          ],
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        }
+      ]
+    }
+  ],
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "starter-author-phrm2102-hypertension-heart-failure-intermediate-written"
+  }
+}
