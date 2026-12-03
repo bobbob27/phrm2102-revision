@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-phrm2102-hypertension-heart-failure-introductory-mixed",
+  "revision": 2,
+  "kind": "draft",
+  "courseId": "phrm2102",
+  "topicId": "hypertension-heart-failure",
+  "difficulty": "introductory",
+  "format": "mixed",
+  "title": "Tracing a medicine in a cardiovascular review",
+  "sections": [
+    {
+      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "questions": [
+        {
+          "id": "which-ace",
+          "type": "medicine",
+          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
+          "choices": [
+            "atenolol",
+            "ramipril",
+            "candesartan",
+            "spironolactone"
+          ],
+          "accepted": [
+            [
+              "ramipril"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "Ramipril is the ACE inhibitor among the options.",
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        },
+        {
+          "id": "what-conversion",
+          "type": "written",
+          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
+          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
+          "marks": 2,
+          "points": [
+            {
+              "description": "Identifies angiotensin I as the substrate.",
+              "marks": 1
+            },
+            {
+              "description": "Identifies angiotensin II as the product.",
+              "marks": 1
+            }
+          ],
+          "sources": [
+            "course-profile",
+            "tritace-pi"
+          ]
+        }
+      ]
+    }
+  ],
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "starter-author-phrm2102-hypertension-heart-failure-introductory-mixed"
+  }
+}

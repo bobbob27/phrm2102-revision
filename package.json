@@ -1,0 +1,21 @@
+{
+  "name": "pharm-after-class",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node study/build.mjs",
+    "preview": "node study/preview.mjs",
+    "study:generate": "node --env-file-if-exists=study/drafts/.env study/generate.mjs",
+    "study:review": "node study/review.mjs",
+    "test": "node --test tests/site.test.cjs && vitest run",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "4.1.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

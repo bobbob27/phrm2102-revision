@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "b5ac4325250525c334f27d383007359f9e7fab8339d606f92ceebebabb4d7b82",
+  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
+  "verifierId": "codex-study-verifier",
+  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "model": "Codex",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "b5ac4325250525c334f27d383007359f9e7fab8339d606f92ceebebabb4d7b82",
+    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
+    "verifierId": "codex-study-verifier",
+    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "answers": [
+      {
+        "questionId": "which-lama",
+        "choices": [
+          [
+            "tiotropium"
+          ]
+        ],
+        "reasoning": "Spiriva Respimat PI sections 1 and 5.1 identify tiotropium as a long-acting antimuscarinic. The COPD Clinical Care Standard Quality Statement 6, printed page 36, lists ipratropium as a short-acting antimuscarinic and salbutamol as a short-acting beta₂ agonist. Budesonide is an inhaled corticosteroid in the catalogue."
+      },
+      {
+        "questionId": "which-process",
+        "choices": [
+          [
+            "airway-tone"
+          ]
+        ],
+        "reasoning": "Spiriva Respimat PI section 5.1 links muscarinic M3 blockade by tiotropium to relaxation of airway smooth muscle. The catalogue card Airway smooth muscle and bronchodilation matches this direct effect."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Tiotropium is the sole long-acting muscarinic antagonist among the options. The airway smooth muscle and bronchodilation card reflects the direct effect of airway muscarinic blockade."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The exercise asks learners to identify drug classes or explain the inhaler’s role and mechanism. It distinguishes direct bronchodilation from airway inflammation where applicable and keeps treatment decisions with the prescriber."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Each published selection key matches its independently derived option set."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "which-lama",
+    "which-process"
+  ]
+}

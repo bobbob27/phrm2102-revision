@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice case studies | Pharm After Class</title>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="study/study.css">
+  <script type="module" src="study/app.mjs"></script>
+</head>
+<body>
+  <a href="#case-title" class="skip">Skip to case studies</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><strong>Pharm After Class</strong><a id="study-revision" href="./">Revision checklist</a></div>
+    </div>
+  </header>
+  <main class="wrap study">
+    <section class="overview study-intro" aria-labelledby="case-title">
+      <div>
+        <p class="eyebrow">Exam practice</p>
+        <h1 id="case-title" tabindex="-1">Practice case studies</h1>
+        <p class="intro">Work through fictional pharmacy scenarios and review the marking guide after answering.</p>
+        <p class="intro">Clinical cases are AI-assisted study material and have not been professionally clinically validated. Never use them to make decisions for real patients.</p>
+      </div>
+    </section>
+    <p id="study-load" class="study-message" role="status">The case bank is unavailable. Reload to try again.</p>
+    <section id="study-picker" class="study-card study-panel" aria-labelledby="picker-title" hidden>
+      <h2 id="picker-title" tabindex="-1">Choose your practice</h2>
+      <div class="study-filters">
+        <div><label for="study-course">Course</label><select id="study-course"></select></div>
+        <div><label for="study-topic">Topic</label><select id="study-topic"></select></div>
+        <div><label for="study-difficulty">Difficulty</label><select id="study-difficulty"></select></div>
+        <div><label for="study-format">Question format</label><select id="study-format"></select></div>
+      </div>
+      <p id="study-availability" role="status"></p>
+      <button type="button" class="button primary" id="study-start">Start case study</button>
+    </section>
+    <section id="study-attempt" aria-labelledby="attempt-title" hidden>
+      <div class="study-actionbar">
+        <h2 id="attempt-title"></h2>
+        <button type="button" class="button subtle" id="study-exit">Change filters</button>
+      </div>
+      <div id="study-content"></div>
+    </section>
+    <noscript><p class="study-message">Enable JavaScript to practise with the case studies.</p></noscript>
+  </main>
+</body>
+</html>

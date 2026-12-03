@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "starter-phrm3101-asthma-and-copd-introductory-mixed",
+  "revision": 2,
+  "kind": "draft",
+  "courseId": "phrm3101",
+  "topicId": "asthma-and-copd",
+  "difficulty": "introductory",
+  "format": "mixed",
+  "title": "Checking inhalers at a COPD follow-up",
+  "sections": [
+    {
+      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "questions": [
+        {
+          "id": "which-lama",
+          "type": "medicine",
+          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
+          "choices": [
+            "salbutamol",
+            "ipratropium",
+            "tiotropium",
+            "budesonide"
+          ],
+          "accepted": [
+            [
+              "tiotropium"
+            ]
+          ],
+          "count": 1,
+          "marks": 1,
+          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
+          "sources": [
+            "course-profile",
+            "spiriva-pi",
+            "copd-standard"
+          ]
+        },
+        {
+          "id": "how-bronchodilation",
+          "type": "written",
+          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
+          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
+          "marks": 2,
+          "points": [
+            {
+              "description": "Identifies muscarinic or M3 receptor blockade.",
+              "marks": 1
+            },
+            {
+              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
+              "marks": 1
+            }
+          ],
+          "sources": [
+            "course-profile",
+            "spiriva-pi"
+          ]
+        }
+      ]
+    }
+  ],
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "starter-author-phrm3101-asthma-and-copd-introductory-mixed"
+  }
+}
