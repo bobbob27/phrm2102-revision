@@ -1,70 +1,95 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "cec244e685a6ba60e5dd403d7f317de6fe04f7939c271e615f99d1beac13cca0",
-  "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "58670d085261cb82e6cdc7fd0d22be4206c7866370564aceb22f40cc8e30bdc8",
+  "evidenceSha256": "c65a9a8cc5ab25973dc440687e7da4a7e0b3da33e4b2f16e9e6513b1cda0546e",
+  "verifierId": "codex-pilot-blind-verifier",
+  "runId": "codex-pilot-blind-verifier/2026-12-04/6abf65aa-4c18-4d8f-a96c-32a29e7d61df",
   "model": "Codex",
   "reviewedOn": "2026-12-04",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "cec244e685a6ba60e5dd403d7f317de6fe04f7939c271e615f99d1beac13cca0",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "58670d085261cb82e6cdc7fd0d22be4206c7866370564aceb22f40cc8e30bdc8",
+    "evidenceSha256": "c65a9a8cc5ab25973dc440687e7da4a7e0b3da33e4b2f16e9e6513b1cda0546e",
+    "verifierId": "codex-pilot-blind-verifier",
+    "runId": "codex-pilot-blind-verifier/2026-12-04/6abf65aa-4c18-4d8f-a96c-32a29e7d61df",
     "answers": [
       {
-        "questionId": "which-ace",
+        "questionId": "establish-exposure-timeline",
         "choices": [
           [
-            "ramipril"
+            "a"
           ]
         ],
-        "reasoning": "Tritace PI sections 1 and 5.1 identify ramipril as the active ingredient and describe ACE inhibition via its active metabolite ramiprilat. The catalogue lists atenolol as a beta blocker, candesartan as an angiotensin receptor blocker and spironolactone as a mineralocorticoid receptor antagonist."
+        "reasoning": "The date of the first dose establishes actual exposure. Comparing it with cough onset can show whether the medicine came first, which a prescription appointment or administrative date cannot establish. The medication management guide recommends confirming recent changes with the person."
+      },
+      {
+        "questionId": "formulation-reconciliation",
+        "choices": [
+          [
+            "b"
+          ]
+        ],
+        "reasoning": "The National Medication Management Plan User Guide, pages 10 and 13, uses medicine labels and community pharmacist information to corroborate a medicine history. Checking the labelled current pack against the dispensing record can establish the actual product and formulation."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-sasha-introductory-final",
+      "score": 9.6,
+      "reasoning": "Reviewed reconciliation, first-use timeline and assessment of cough with the exact references."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-sasha-introductory-final",
+      "score": 9.1,
+      "reasoning": "Distinct questions on first exposure, symptom history, and pack reconciliation."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Ramipril is the sole ACE inhibitor among the four options. The renin–angiotensin pathway prompt and guide correctly identify angiotensin I as substrate and angiotensin II as the pathway product."
+      "reasoning": "First dose and symptom onset establish the relevant timeline. The label and dispensing record can corroborate product identity. Healthdirect supports asking about phlegm to distinguish wet from dry cough and describes sleep disruption as a consequence. The guide appropriately accepts other specific impacts on function."
     },
     "indications": {
-      "verdict": "pass",
-      "reasoning": "Tritace PI section 4.1 supports ramipril’s hypertension indication in the adult fictional scenario. The prescriber has already selected the drug class and the exercise asks for identification or pharmacology."
-    },
-    "contraindications": {
       "verdict": "not-applicable",
-      "reasoning": "The fictional chart asks for class identification and mechanism. There is no new-treatment decision or contraindication claim to assess."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "The medicines shown are class-identification choices. The scenario gives no concurrent medicine regimen or interaction claim."
+      "reasoning": "The new medicine is unnamed. No specific indication or choice of treatment is assessed."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "This is an adult revision tutorial about a GP’s existing treatment plan. There are no symptoms, examination findings or referral decisions in the supplied chart."
+      "reasoning": "The case begins with a referral and asks for information gathering, including cough characteristics and daily impact. It does not give any acute warning sign or ask the learner to determine disposition."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case keeps medicine identification grounded in the prescriber’s chosen class. The ACE pathway prompts distinguish the direct angiotensin I conversion from downstream aldosterone secretion and the separate bradykinin breakdown pathway where relevant."
+      "reasoning": "Both forms apply medicine-history or symptom-assessment skills to the omissions in the referral. A recorded prescribing date does not establish first use. Product identification can be corroborated across current packaging and the dispensing history."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set. Ang I and Ang II are equivalent names in context."
-    },
-    "courseScope": {
-      "verdict": "pass",
-      "reasoning": "PHRM2102 learning outcome 1 and cardiovascular learning activities cover the physiology and pharmacology used here. The exercise uses its own marking points."
+      "reasoning": "The two independent option sets match the keys. The impact question accepts sleep, work, ordinary activity or another concrete impact. Equivalent terms for sputum or phlegm satisfy the dry-cough question."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 2, 2026 UQ PHRM2102 profile and Tritace Australian Product Information revised 19 June 2026. The profile’s LO1 and cardiovascular learning activities establish scope. The PI’s sections 1 and 5.1 support the drug and mechanism claims. Section 4.1 corroborates the hypertension indication in the scenario."
+      "reasoning": "I opened the cited UQ profile, Healthdirect cough resource, Tritace PI and ACSQHC National Medication Management Plan User Guide. Guide pages 10 and 13 support checking labels and corroborating history and recent changes. Healthdirect differentiates dry and productive cough and describes daily impacts such as sleep disruption."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The items review an existing regimen or a change made by the treating team. No initiation decision or specific contraindication is asserted."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The items do not specify a drug combination requiring an interaction decision or make an interaction claim."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "UQ PHRM2102 semester 2, 2026 learning outcomes 1 and 4 support cardiovascular physiology, pharmacology, consultation and medicine reconciliation. The rubric belongs to this practice exercise."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-ace",
-    "what-conversion"
+    "establish-exposure-timeline",
+    "check-night-impact",
+    "formulation-reconciliation",
+    "differentiate-cough-history"
   ]
 }

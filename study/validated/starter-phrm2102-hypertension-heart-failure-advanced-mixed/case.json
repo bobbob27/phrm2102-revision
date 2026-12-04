@@ -1,115 +1,234 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-advanced-mixed",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-mixed",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "advanced",
   "format": "mixed",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Sasha’s cough and an incomplete medicine history",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Sasha’s usual amlodipine is unchanged. Sasha began taking the newly prescribed Tritace six weeks ago. A dry cough began one week after the first dose. Sasha’s family had a cold two weeks ago, and that episode has resolved. The referral has transcribed “ramiprilat” from a pharmacology note as a second new medicine. Sasha confirms that Tritace was the only prescription added.",
       "questions": [
         {
-          "id": "which-ace",
-          "type": "medicine",
-          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
-          "choices": [
-            "atenolol",
-            "ramipril",
-            "candesartan",
-            "spironolactone"
+          "id": "separate-therapeutic-and-adverse-effects",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Sasha’s home blood pressure has improved. Which interpretation best separates the desired response from the new symptom?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Improved pressure makes a drug-related cough less likely because it indicates the treatment is tolerated."
+            },
+            {
+              "id": "b",
+              "label": "The change in pressure supports a response, while the cough still needs assessment as a separate outcome."
+            },
+            {
+              "id": "c",
+              "label": "Improvement in pressure and persistent cough together establish the cough’s cause."
+            },
+            {
+              "id": "d",
+              "label": "If pressure has improved, a review of the symptom should focus on the earlier amlodipine."
+            }
           ],
           "accepted": [
             [
-              "ramipril"
+              "b"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Ramipril is the ACE inhibitor among the options.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "A medicine can contribute to the desired blood pressure response and still cause a separate adverse effect. The cough’s cause needs its own assessment."
         },
         {
-          "id": "what-conversion",
+          "id": "use-order-of-events",
           "type": "written",
-          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
-          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies angiotensin I as the substrate.",
-              "marks": 1
-            },
-            {
-              "description": "Identifies angiotensin II as the product.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "What feature of the timing weakens the family cold as an explanation for the onset of Sasha’s cough?",
+          "modelAnswer": "Sasha’s cough began before the family’s later cold episode, which weakens that specific explanation.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies that the cough preceded the household illness. Accept an answer describing the relative chronology without exact dates.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "compare-case-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which comparison would most directly strengthen the suspicion of a medicine-related cough during a prescriber-led review?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "a",
+                "label": "Compare the cough on days with lower versus higher blood pressure while the medicines stay the same."
+              },
+              {
+                "id": "b",
+                "label": "Compare cough symptoms before and after a prescriber-approved change while tracking other respiratory changes."
+              },
+              {
+                "id": "c",
+                "label": "Compare the cough in Sasha with cough in household members who had the cold."
+              },
+              {
+                "id": "d",
+                "label": "Compare symptom timing in the morning and at night while prescription exposure stays the same."
+              }
+            ],
+            "accepted": [
+              [
+                "b"
+              ]
+            ],
+            "explanation": "A change in symptoms after a clinician-directed treatment change can help assess a suspected adverse effect. A coincident change has to be considered."
+          },
+          {
+            "id": "dont-double-count-active-metabolite",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why would counting the ramiprilat entry as a second administered medicine misrepresent the exposure history?",
+            "modelAnswer": "Ramiprilat is the active metabolite produced after taking the ramipril in Tritace. The note does not document a separate medicine that Sasha took.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that ramiprilat is formed from the prescribed ramipril and should be treated as part of the same medication exposure.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "scenario": "Before starting Tritace, Sasha’s creatinine was 72 µmol/L and potassium was 4.3 mmol/L. The new report shows creatinine 125 µmol/L and potassium 5.6 mmol/L. The lab flags both as above its reference range. Sasha reports recently starting ibuprofen most days and confirms that a potassium supplement was started before the first test. The fictional treating team is reviewing the results and medicine timeline.",
       "questions": [
         {
-          "id": "which-system",
-          "type": "process",
-          "prompt": "Which process card covers the overall hormonal pathway linking renin, angiotensin II and aldosterone?",
-          "choices": [
-            "renin-angiotensin-aldosterone-system",
-            "cardiac-beta-receptors",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "integrate-nsaid-exposure",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation best accounts for both lab findings and the timeline of Sasha’s medicine use?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Ibuprofen and Tritace could contribute to both changes. Review the potassium supplement as an additional exposure."
+            },
+            {
+              "id": "b",
+              "label": "The raised potassium establishes the supplement as the cause of both changes because Sasha was already taking it at the earlier test."
+            },
+            {
+              "id": "c",
+              "label": "The creatinine rise points to Tritace alone because concomitant ibuprofen can affect potassium but not renal function."
+            },
+            {
+              "id": "d",
+              "label": "The two abnormalities are separate by definition, so the medication history can only help explain one at a time."
+            }
           ],
           "accepted": [
             [
-              "renin-angiotensin-aldosterone-system"
+              "a"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "The renin–angiotensin–aldosterone system is the named pathway.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "Product information lists possible worsening renal function and increased potassium with concomitant NSAID and ACE inhibitor exposure. The overall assessment still includes the supplement."
         },
         {
-          "id": "lower-aldosterone",
+          "id": "check-both-safety-trends",
           "type": "written",
-          "prompt": "Explain why inhibiting ACE can lower aldosterone secretion.",
-          "modelAnswer": "ACE inhibition reduces angiotensin II formation. With less angiotensin II, there is less stimulation of aldosterone secretion.",
           "marks": 2,
+          "prompt": "Write a two-part handover explaining what the change in each blood result suggests. Keep the interpretation separate from a diagnosis of its cause.",
+          "modelAnswer": "The creatinine rise raises concern for worse kidney function. The potassium rise is a separate electrolyte safety issue requiring review.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
           "points": [
             {
-              "description": "Links ACE inhibition to reduced angiotensin II.",
+              "description": "Interprets rising creatinine as a possible decline in kidney function.",
               "marks": 1
             },
             {
-              "description": "Links reduced angiotensin II to lower stimulation of aldosterone secretion.",
+              "description": "Identifies the new raised potassium as an electrolyte safety concern. Accept hyperkalaemia.",
               "marks": 1
             }
-          ],
-          "sources": [
-            "course-profile",
-            "tritace-pi"
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "reconstruct-otc-use",
+            "type": "written",
+            "marks": 2,
+            "prompt": "When comparing the two lab samples, what start-date information and what measure of actual ibuprofen use should go in the medication history?",
+            "modelAnswer": "Record when ibuprofen use began relative to the tests and the amount or frequency actually taken.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies when actual use began relative to the tests.",
+                "marks": 1
+              },
+              {
+                "description": "Identifies actual dose or frequency of use, rather than only the product name.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "why-previous-normal-is-insufficient",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why does a normal potassium result when Sasha was already on the supplement fail to clear the supplement from the current review?",
+            "modelAnswer": "The earlier result was taken before Tritace was added. Potassium risk can change when a further potassium-raising exposure is added.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that the earlier test reflects a different exposure combination and cannot settle the current combined risk.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-advanced-mixed"
-  }
+  ]
 }

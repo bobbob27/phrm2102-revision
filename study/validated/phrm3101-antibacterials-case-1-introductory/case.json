@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-antibacterials-case-1-introductory",
+  "familyId": "phrm3101-antibacterials-case-1",
+  "topicId": "antibacterials",
+  "courseId": "phrm3101",
+  "difficulty": "introductory",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "An antibiotic allergy entry with two conflicting histories",
+  "sections": [
+    {
+      "scenario": "Taylor, an adult admitted for a planned procedure, has “penicillin allergy” on the shared hospital record. The entry was transferred from a previous clinic but has no specific product, reaction, or date. Taylor remembers a course of capsules years ago.",
+      "questions": [
+        {
+          "id": "assess-label-documentation",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What should the team do with the existing label while finding out what happened?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Convert it to a confirmed allergy because it came from an earlier clinical record."
+            },
+            {
+              "id": "option-2",
+              "label": "Keep it visible as a reported allergy while verifying the history with Taylor and the original record."
+            },
+            {
+              "id": "option-3",
+              "label": "Replace it with a confirmed non-allergic reaction because the event was not described."
+            },
+            {
+              "id": "option-4",
+              "label": "Remove it until the original clinic confirms the allergy independently."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "Record the existing label and uncertainty while the history is assessed. The absence of details establishes neither allergy nor intolerance."
+        },
+        {
+          "id": "ask-first-person-description",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Write one open question you would use to get Taylor’s own account of the possible reaction.",
+          "modelAnswer": "Can you tell me what happened when you took the antibiotic?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Asks Taylor to describe what happened in their own words without assuming a particular symptom or diagnosis.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "distinguish-identity-source",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Taylor is unsure which drug was dispensed. Which evidence would most directly clarify the exact medicine supplied for that earlier encounter?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The medication name on the next antibiotic Taylor is prescribed."
+              },
+              {
+                "id": "option-2",
+                "label": "The reason for the planned procedure today."
+              },
+              {
+                "id": "option-3",
+                "label": "The name of an antibiotic prescribed to another relative with a similar infection."
+              },
+              {
+                "id": "option-4",
+                "label": "The original dispensing or administration record for the relevant encounter."
+              }
+            ],
+            "accepted": [
+              [
+                "option-4"
+              ]
+            ],
+            "explanation": "The contemporaneous medicine record can identify the specific agent more reliably than a later or unrelated prescription."
+          },
+          {
+            "id": "test-timing-history",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Write one question that would help establish when the symptoms first started relative to taking the antibiotic.",
+            "modelAnswer": "How soon after taking a dose did the symptoms start?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Asks about time from a dose to onset, or asks on which day of the course the symptoms began.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

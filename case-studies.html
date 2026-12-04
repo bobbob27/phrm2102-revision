@@ -32,12 +32,23 @@
       <div class="study-filters">
         <div><label for="study-course">Course</label><select id="study-course"></select></div>
         <div><label for="study-topic">Topic</label><select id="study-topic"></select></div>
-        <div><label for="study-difficulty">Difficulty</label><select id="study-difficulty"></select></div>
-        <div><label for="study-format">Question format</label><select id="study-format"></select></div>
+        <div><label for="study-difficulty">Difficulty</label><select id="study-difficulty" aria-describedby="study-level-help"></select></div>
+        <div><label for="study-format">Question format</label><select id="study-format" aria-describedby="study-format-help"></select></div>
+        <div><label for="study-case">Case study</label><select id="study-case"></select></div>
       </div>
       <p id="study-availability" role="status"></p>
+      <p id="study-format-help" class="study-help"></p>
+      <p id="study-level-help" class="study-help"></p>
       <button type="button" class="button primary" id="study-start">Start case study</button>
     </section>
+    <dialog id="study-discard" aria-labelledby="study-discard-title" aria-describedby="study-discard-details">
+      <h2 id="study-discard-title">Leave this attempt?</h2>
+      <p id="study-discard-details">Changing filters clears the answers in this attempt.</p>
+      <div class="study-actions">
+        <button type="button" class="button" id="study-keep" autofocus>Keep answering</button>
+        <button type="button" class="button primary" id="study-discard-confirm">Discard and change filters</button>
+      </div>
+    </dialog>
     <section id="study-attempt" aria-labelledby="attempt-title" hidden>
       <div class="study-actionbar">
         <h2 id="attempt-title"></h2>

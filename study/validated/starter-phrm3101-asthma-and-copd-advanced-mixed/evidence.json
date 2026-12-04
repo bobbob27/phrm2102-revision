@@ -2,39 +2,59 @@
   "schemaVersion": 1,
   "courseId": "phrm3101",
   "topicId": "asthma-and-copd",
-  "checkedBy": "codex-study-sources",
-  "courseExpectation": "The public course profile includes respiratory pharmacology, COPD and inhaler devices. The scoring guide belongs to this independent study case.",
-  "clinicalPractice": "Actual COPD treatment depends on symptoms, exacerbations, adherence, inhaler technique and individual assessment. The questions practise distinctions between medicines and their roles.",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
   "sources": [
     {
       "id": "course-profile",
       "type": "course",
       "title": "UQ PHRM3101 course profile",
       "edition": "Semester 1, 2026",
-      "locator": "Learning activities, weeks 7 to 9 and respiratory drug delivery tutorial",
+      "locator": "Learning outcomes and learning activities",
       "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM3101-20151-7620",
       "verifiedOn": "2026-12-04",
-      "notes": "The published course scope includes respiratory physiology and pharmacology, COPD, asthma and respiratory delivery devices."
+      "notes": "Public course context for this independent study exercise."
     },
     {
-      "id": "spiriva-pi",
+      "title": "COPD Clinical Care Standard",
+      "url": "https://www.safetyandquality.gov.au/clinical-care-standards/chronic-obstructive-pulmonary-disease",
+      "locator": "Quality Statements 2 and 6, review of symptoms, medicines and inhaler use",
+      "edition": "2024",
       "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    },
+    {
       "title": "Spiriva Respimat with dose indicator Australian Product Information",
-      "edition": "17 May 2024",
-      "locator": "Sections 1, 4.1, 4.4 and 5.1",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/spiriva-respimat-with-dose-indicator",
-      "verifiedOn": "2026-12-04",
-      "notes": "Tiotropium is a long-acting inhaled antimuscarinic. Blocking M3 receptors on airway smooth muscle promotes bronchodilation. This formulation is indicated for long-term maintenance in COPD and does not provide acute rescue treatment."
+      "locator": "Sections 1, 2, 4.1, 4.2 and 5.1, and device instructions",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
     },
     {
-      "id": "copd-standard",
+      "title": "Spiriva HandiHaler Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/spiriva-powder-for-inhalation",
+      "locator": "Sections 1–4.2 and device instructions",
+      "edition": "Online reference",
       "type": "clinical",
-      "title": "Chronic Obstructive Pulmonary Disease Clinical Care Standard",
-      "edition": "October 2024",
-      "locator": "Quality Statement 6, printed pages 36–37",
-      "url": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/chronic-obstructive-pulmonary-disease-clinical-care-standard-2024.pdf#page=40",
-      "verifiedOn": "2026-12-04",
-      "notes": "The standard distinguishes regular long-acting bronchodilation from short-acting relief and gives salbutamol as a SABA and ipratropium as a SAMA. It recommends checking inhaler technique and adherence before escalation, and demonstrating use and observing a return demonstration."
+      "id": "reference-3",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "title": "Australian Prescriber – inhaler device selection",
+      "url": "https://australianprescriber.tg.org.au/articles/inhaler-device-selection-for-people-with-asthma-or-chronic-obstructive-pulmonary-disease.html",
+      "locator": "Patient ability to use the device",
+      "edition": "2024",
+      "type": "clinical",
+      "id": "reference-4",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
     }
   ]
 }

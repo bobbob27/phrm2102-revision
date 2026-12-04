@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "12c2005a82ff50c754198f0754fa80f7a98a76c6a1b15411b5aa6957bfb8b6b2",
+  "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-noor-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "12c2005a82ff50c754198f0754fa80f7a98a76c6a1b15411b5aa6957bfb8b6b2",
+    "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-noor-introductory",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Atovaquone and proguanil hydrochloride are the active ingredients. A plan for future malaria exposure with no current diagnosis is consistent with prevention."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The fictional plan is prophylaxis. Australian product information separately describes prevention and treatment of acute malaria."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Appropriately requires identification of the exact specialist medicine before checking a potential product-specific interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The well traveller has no current illness requiring urgent referral. Medication reconciliation with the specialist or reliable medication records is appropriate before the travel clinic proceeds with the prophylaxis plan. The guide requires identifying the missing product and assessing interactions."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes resolving the missing medicine from identifying the travel product, recognising preventive intent, and finding the official interaction information."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The missing-medicine rubric explicitly accepts identifying the exact active ingredient through a unique product and verified formulation as well as through a reliable generic name. The composition and intent points credit appropriate equivalent wording."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM3101 profile. Its coverage of malaria, infection prevention and medication review supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the Australian Malarone product information. Sections 2, 4.1 and 4.5 support the composition, preventive versus treatment indications and official interaction information."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "translate-travel-brand",
+    "identify-gap-for-interaction-assessment",
+    "distinguish-intent",
+    "choose-authoritative-product-source"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-noor-introductory-recheck",
+      "score": 9.7,
+      "reasoning": "Verified Australian prophylaxis and treatment indication and both active ingredients."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-noor-introductory-recheck",
+      "score": 9.2,
+      "reasoning": "Accepts resolving the medicine from either a verified brand or the generic name."
+    }
+  }
+}

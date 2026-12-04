@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "38959c0e08b09412931b190b9f5799b815d072aeab590087dd787a7de9914e46",
+  "evidenceSha256": "ac9756c48c219efda600982798d72dd18ff2f31828e2c21d7f2a89859a63944e",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-morgan-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "38959c0e08b09412931b190b9f5799b815d072aeab590087dd787a7de9914e46",
+    "evidenceSha256": "ac9756c48c219efda600982798d72dd18ff2f31828e2c21d7f2a89859a63944e",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-morgan-advanced",
+    "answers": [
+      {
+        "questionId": "compare-competing-explanations",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "A low transferrin saturation supports reduced available iron. Ferritin can rise as part of the inflammatory response and can therefore mask underlying absolute iron deficiency."
+      },
+      {
+        "questionId": "evaluate-what-has-been-measured",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Transferrin saturation indicates how much of the circulating iron transport capacity is occupied. Ferritin helps assess iron stores, but inflammation can increase ferritin independent of iron stores."
+      },
+      {
+        "questionId": "identify-updated-diagnostic-weight",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "After the flare resolves, the low ferritin alongside persistently low iron availability and low haemoglobin gives stronger evidence that depleted iron stores contribute to the anaemia."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The inflammatory flare may raise ferritin and reduce iron availability independently of stores. The new low ferritin after the flare improves, together with persistent low transferrin saturation, supports depleted iron stores without determining their cause."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The vignette interprets an existing iron prescription. It is appropriate to confirm actual exposure before interpreting response."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Persisting anaemia and low ferritin warrant the treating clinician’s investigation of the cause and review of actual iron use. The guide preserves both. The vignette does not specify severe anaemia, active bleeding or instability that would determine urgent referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes remeasurement under less inflammatory conditions from establishing underlying cause, interpreting the fall in ferritin from change in stored iron, and the prescription from evidence of actual exposure."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The written marks accept equivalent lower-inflammatory context for repeat ferritin, the coexistence of depleted stores and impaired mobilisation, a general explanation of the unestablished cause, and different useful forms of history about whether the prescribed iron was taken."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of haematology and blood disorders supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Lifeblood’s diagnosis, underlying causes and treatment pages. The interpretation table and cause and treatment material support the distinctions tested by both forms."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "compare-competing-explanations",
+    "propose-comparable-observation",
+    "evaluate-what-has-been-measured",
+    "explain-why-withhold-single-label",
+    "identify-updated-diagnostic-weight",
+    "separate-laboratory-cause-from-source",
+    "interpret-timing-without-causal-overreach",
+    "identify-missing-treatment-evidence"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-morgan-advanced-recheck",
+      "score": 9.7,
+      "reasoning": "Verified source-specific cause and treatment assessment and interpretation after inflammation resolved."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-morgan-advanced-recheck",
+      "score": 9.2,
+      "reasoning": "New information changes interpretation and the case separately assesses actual exposure."
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-tb-malaria-and-hiv-case-3-introductory",
+  "familyId": "phrm3101-tb-malaria-and-hiv-case-3",
+  "topicId": "tb-malaria-and-hiv",
+  "courseId": "phrm3101",
+  "difficulty": "introductory",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "A travel prescription intersects with an existing regimen",
+  "sections": [
+    {
+      "scenario": "Noor feels well and has no current malaria diagnosis. Several weeks before travel, the clinic records a Malarone plan to cover a future stay in a malaria-risk region. A separate specialist manages Noor’s usual medicines, and the travel-clinic record has a blank where the regular specialist medicine should be entered.",
+      "questions": [
+        {
+          "id": "translate-travel-brand",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Name the two active ingredients recorded under the travel medicine’s trade name.",
+          "modelAnswer": "The ingredients are atovaquone and proguanil.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names both atovaquone and proguanil. Accept proguanil hydrochloride.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "identify-gap-for-interaction-assessment",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Which detail must the pharmacist obtain about the regular specialist medicine to search for a specific interaction?",
+          "modelAnswer": "Obtain its exact active ingredient from a reliable medicines record.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies the exact generic ingredient. Accept a unique brand and formulation confirmed against product information to establish the ingredients.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "distinguish-intent",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Is the planned travel medicine in this vignette intended for an existing infection or for prevention? Identify the wording that supports your answer.",
+            "modelAnswer": "It is intended for prevention because the plan applies to future exposure and there is no existing diagnosis.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies prevention and supports the interpretation with planned future exposure or absence of a current infection.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "choose-authoritative-product-source",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What Australian source would give the official interaction information for the exact travel product?",
+            "modelAnswer": "Use the Australian Product Information for Malarone, especially the interactions section.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies the Australian Product Information for the specific product, or the corresponding TGA product information.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

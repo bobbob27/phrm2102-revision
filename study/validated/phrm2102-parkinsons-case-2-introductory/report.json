@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "b34a538be4fc0fb5f2b7bbe42955f4cf3e85661509a75e0f28ec2889a16d569e",
+  "evidenceSha256": "52a645927799dad0daee0b6728d3f3cfb79cb50ffea4cc3fbefd127414377b1a",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-ari-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "b34a538be4fc0fb5f2b7bbe42955f4cf3e85661509a75e0f28ec2889a16d569e",
+    "evidenceSha256": "52a645927799dad0daee0b6728d3f3cfb79cb50ffea4cc3fbefd127414377b1a",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-ari-introductory",
+    "answers": [
+      {
+        "questionId": "identify-precursor",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Levodopa is converted to dopamine after reaching the brain. Benserazide primarily decreases the conversion outside the brain."
+      },
+      {
+        "questionId": "predict-peripheral-block-effect",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Reducing premature peripheral conversion leaves more levodopa available to enter the brain."
+      },
+      {
+        "questionId": "ingredient-pair-lookup",
+        "choices": [
+          [
+            "levodopa-benserazide"
+          ]
+        ],
+        "reasoning": "The Australian Madopar product information identifies levodopa and benserazide as the active ingredients. This matches the course entry levodopa/benserazide."
+      },
+      {
+        "questionId": "check-dopamine-source",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Levodopa can cross into the brain and undergo enzymatic conversion into dopamine there."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Levodopa reaches the brain and is converted to dopamine. Benserazide primarily limits premature conversion outside the brain. The combination is correctly represented by the course catalogue entry."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Australian product information identifies the Parkinson’s indication and the role of prolonged release. The case does not direct a regimen change."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist is confirming the labelled combination and explaining its ingredient roles. The scenario presents no deterioration, medication discrepancy or treatment decision that calls for referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The primary form separates the ingredient roles and the replay uses those roles to make a prediction about dopamine formation after the precursor reaches the brain."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The replay now offers multiple competing central mechanisms. The correct answer requires the precursor-conversion link, and it is not the sole option involving a central mechanism. The remaining introductory scaffolding is reasonable."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of neurodegenerative disorders supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the Australian Madopar product information, particularly sections 2, 5.1 and 5.2. It verifies the complete ingredient pair and the central versus peripheral actions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-precursor",
+    "predict-peripheral-block-effect",
+    "ingredient-pair-lookup",
+    "check-dopamine-source"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-ari-introductory-recheck",
+      "score": 9.7,
+      "reasoning": "Verified both Madopar ingredients and different peripheral and central roles."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-ari-introductory-recheck",
+      "score": 9.2,
+      "reasoning": "The repeat form tests a specific prediction about mechanism rather than echoing the stem."
+    }
+  }
+}

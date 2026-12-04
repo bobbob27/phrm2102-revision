@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-renal-disease-case-2-intermediate",
+  "familyId": "phrm2102-renal-disease-case-2",
+  "topicId": "renal-disease",
+  "courseId": "phrm2102",
+  "difficulty": "intermediate",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Two kidney tests, two different findings",
+  "sections": [
+    {
+      "scenario": "At a visit on 1 May during a urinary tract infection, Kai’s urine showed uACR of 11 mg/mmol and the blood test gave eGFR of 79 mL/min/1.73 m². A repeat first-morning urine sample was collected on 29 May after the urinary symptoms resolved. Kai reports completing a strenuous bicycle ride on the evening before the repeat.",
+      "questions": [
+        {
+          "id": "interpret-concurrent-infection",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "How should the team interpret the first urine result given when it was collected?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The infection may have contributed to a temporary rise, so the ratio should be interpreted against a later result."
+            },
+            {
+              "id": "option-2",
+              "label": "The infection proves all measured urinary albumin was temporary."
+            },
+            {
+              "id": "option-3",
+              "label": "The infection mainly changes the mathematical units of the test."
+            },
+            {
+              "id": "option-4",
+              "label": "The eGFR result corrects the urine ratio for the effect of infection."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "A urinary tract infection can transiently increase albumin excretion. It is a contextual limitation, not proof of the cause."
+        },
+        {
+          "id": "account-for-recent-exertion",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Why is the timing of the bicycle ride relevant when interpreting the new uACR?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Strenuous recent exercise can temporarily raise the ratio even when the infection has resolved."
+            },
+            {
+              "id": "option-2",
+              "label": "Strenuous recent exercise permanently increases the baseline for urine creatinine."
+            },
+            {
+              "id": "option-3",
+              "label": "Exercise only changes the reported ratio if infection symptoms are still present."
+            },
+            {
+              "id": "option-4",
+              "label": "The first-morning collection removes the possibility of a temporary exercise effect."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Heavy exercise within the prior day can temporarily increase urinary albumin. Record that context for the clinician reviewing the result."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "separate-markers-in-present-visit",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which interpretation keeps both initial measures in view when assessing Kai’s record?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The eGFR can be recorded as an estimate of filtration and the uACR as a separate marker requiring confirmation."
+              },
+              {
+                "id": "option-2",
+                "label": "The eGFR was above 60, which makes the urine result irrelevant."
+              },
+              {
+                "id": "option-3",
+                "label": "The raised ratio alone assigns Kai to an eGFR category below 60."
+              },
+              {
+                "id": "option-4",
+                "label": "The tests should be averaged because they represent the same underlying unit."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "The measures capture different aspects of kidney health and each must be interpreted directly."
+          },
+          {
+            "id": "identify-time-limited-albuminuria",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Suppose the first-morning repeat is within range. What could that show about the initial finding?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "It would establish the absence of any kidney disorder indefinitely."
+              },
+              {
+                "id": "option-2",
+                "label": "It could support a transient rise during the infection without establishing a definite cause."
+              },
+              {
+                "id": "option-3",
+                "label": "It would mean the earlier value should be treated as a calculation error."
+              },
+              {
+                "id": "option-4",
+                "label": "It would show the estimated filtration necessarily rose after the infection."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "A lower result would be consistent with a transient rise. It would not prove causality or determine eGFR."
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The repeat uACR is 5 mg/mmol and is again flagged as above range. No serum creatinine or eGFR is reported on that date.",
+      "questions": [
+        {
+          "id": "verify-measured-trends",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which comparison is supported directly by the data available from both dates?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Urinary ACR fell from 11 to 5 mg/mmol and remains above range."
+            },
+            {
+              "id": "option-2",
+              "label": "Estimated filtration fell from 79 to 5 mL/min/1.73 m²."
+            },
+            {
+              "id": "option-3",
+              "label": "Both the estimated filtration and urinary ACR improved."
+            },
+            {
+              "id": "option-4",
+              "label": "Estimated filtration remained stable because the same clinic collected the repeat."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "The urine result changed from 11 to 5 mg/mmol. There is no corresponding repeat eGFR here."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "avoid-premature-chronic-classification",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What limitation remains when deciding whether the urine abnormality is chronic?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Four weeks of comparison is insufficient to establish persistence over the required interval."
+              },
+              {
+                "id": "option-2",
+                "label": "A falling result cannot ever contribute to evaluating persistence."
+              },
+              {
+                "id": "option-3",
+                "label": "An investigation during infection is sufficient to establish that the condition is chronic."
+              },
+              {
+                "id": "option-4",
+                "label": "First-morning collection prevents urine results being used to investigate a long-term pattern."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "The two reports cover a short period. Chronicity requires evidence of persistence for at least three months."
+          }
+        ]
+      ]
+    }
+  ]
+}

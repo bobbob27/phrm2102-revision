@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "16367377fb88a70ce14e8c9bde45c28f943afeb54b95316df73c73c1fbcaa586",
+  "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+  "verifierId": "codex-second-pilots-fixed-blind",
+  "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-clare-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "16367377fb88a70ce14e8c9bde45c28f943afeb54b95316df73c73c1fbcaa586",
+    "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+    "verifierId": "codex-second-pilots-fixed-blind",
+    "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-clare-intermediate",
+    "answers": [
+      {
+        "questionId": "identify-heart-failure-product",
+        "choices": [
+          [
+            "empagliflozin"
+          ]
+        ],
+        "reasoning": "The Australian Jardiance product information names empagliflozin as its active ingredient, which matches the catalogue entry."
+      },
+      {
+        "questionId": "separate-sglt2-from-loop-role",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The relevant evidence is fewer heart-failure hospitalisations in HFrEF outcome trials. A short-term change in swelling or weight relates to decongestion and does not establish this outcome benefit."
+      },
+      {
+        "questionId": "explain-indication-without-diabetes",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The Australian Jardiance product information separately indicates it for adult symptomatic heart failure. That indication does not depend on a diabetes diagnosis."
+      },
+      {
+        "questionId": "interpret-urine-glucose",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "SGLT2 inhibition decreases renal reabsorption of filtered glucose, so urinary glucose can result from the medicine itself. This result alone does not establish diabetes."
+      },
+      {
+        "questionId": "bring-volume-evidence-together",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The standing symptoms, reduced oral intake and medicines affecting fluid balance make possible volume depletion appropriate to assess. None of those facts alone establishes the cause."
+      },
+      {
+        "questionId": "identify-additional-safety-data",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Blood pressure and pulse before and after standing directly assess the postural symptom pattern. Renal function and electrolytes help assess possible volume depletion and relevant medicine effects."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The case correctly identifies Jardiance as empagliflozin, an adjunct for adult symptomatic heart failure regardless of diabetes diagnosis. Hospitalisation evidence, glucosuria, decongestion and possible postural volume depletion are separate issues."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Jardiance Australian PI confirms its adult symptomatic heart failure indication as adjunctive to standard care. The HFrEF data support the named hospitalisation benefit."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The learner is not asked to initiate a drug or determine a formal contraindication under the supplied findings."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Combining diuretic effects with poor intake can contribute to volume depletion. The guide prompts clinical assessment without assigning sole causation to furosemide or empagliflozin."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The treating team is already reviewing postural light-headedness with recent poor intake. The guide identifies possible volume depletion for assessment with postural observations, examination and relevant labs. It does not tell Clare to independently change medicines. The vignette provides no collapse, severe symptom or instability requiring a separate urgent escalation decision."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates a clinical-outcome benefit from short-term relief of oedema, and drug-induced urinary glucose from diagnosing diabetes. The later orthostatic symptoms require clinical and laboratory assessment rather than assuming worsening congestion."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six blind selections match. Serial weight and intake can support the volume assessment, but they do not evaluate the immediate standing-associated vital-sign changes and relevant laboratory measures as directly as the keyed option."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "I reopened UQ PHRM2102. The published cardiovascular pharmacology and medicines-management outcomes support the case scope without implying an official university rubric."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the shared Clare sources. The Jardiance PI and Australian consensus substantiate indication, hospitalisation outcomes, urinary glucose and volume risk. Healthdirect’s diagnosis section explicitly describes measuring blood pressure and heart rate while lying and standing. The shared revised Entresto PI also opened directly."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-heart-failure-product",
+    "separate-sglt2-from-loop-role",
+    "explain-indication-without-diabetes",
+    "interpret-urine-glucose",
+    "bring-volume-evidence-together",
+    "identify-additional-safety-data"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-clare-intermediate-followup",
+      "score": 9.6,
+      "reasoning": "Verified brand, heart failure indication, expected urine finding and evaluation of possible volume depletion."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-clare-intermediate-followup",
+      "score": 9.2,
+      "reasoning": "Distinct outcome, product identification and safety reasoning, with plausible distractors."
+    }
+  }
+}

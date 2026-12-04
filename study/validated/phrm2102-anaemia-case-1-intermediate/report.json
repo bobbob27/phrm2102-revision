@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "d5b9776a1040def62736325e7396308e82e72bd8bcd74ed8ceaafc5bc4cf9246",
+  "evidenceSha256": "eb145ebbba7536a5bf7ebf3367055a4ee661215df4ca5b84e5e2489640062d69",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-morgan-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "d5b9776a1040def62736325e7396308e82e72bd8bcd74ed8ceaafc5bc4cf9246",
+    "evidenceSha256": "eb145ebbba7536a5bf7ebf3367055a4ee661215df4ca5b84e5e2489640062d69",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-morgan-intermediate",
+    "answers": [
+      {
+        "questionId": "interpret-ferritin-in-context",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Ferritin can increase during inflammation. A value above the printed lower limit cannot by itself exclude depleted iron stores in this context."
+      },
+      {
+        "questionId": "choose-availability-test",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Transferrin saturation helps assess the iron available for erythropoiesis. It can be reduced in both absolute and functional iron deficiency."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Ferritin can rise during inflammation. CRP gives inflammatory context but does not measure iron stores. Low transferrin saturation identifies limited iron availability and does not distinguish reduced stores from impaired mobilisation by itself."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case concerns interpretation of tests rather than selection of a medicine or a treatment indication."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The lab pattern warrants continued investigation with the treating clinician. The corrected reasoning keeps that investigation open. Without severity, bleeding or instability information the exercise cannot infer a need for urgent referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates each reported and pending test and distinguishes a plausible context from a diagnosis. A normal CRP could inform context and would still not measure the amount of iron stored."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The serum iron point accepts instability, recent intake or the distinction from storage iron. The saturation points credit limited iron for red-cell production without assuming a single cause or assigning empty stores."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of haematology and blood disorders supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Lifeblood diagnosis and investigation. The ferritin, transferrin saturation and serum iron sections and interpretation table cover the case distinctions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-ferritin-in-context",
+    "what-crp-adds",
+    "choose-availability-test",
+    "serum-iron-limit",
+    "interpret-percent-with-caution",
+    "separate-store-and-availability"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-morgan-intermediate-recheck",
+      "score": 9.7,
+      "reasoning": "Verified inflammation can alter ferritin and that low saturation describes reduced iron availability."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-morgan-intermediate-recheck",
+      "score": 9.2,
+      "reasoning": "Questions on CRP and the other tests assess distinct points."
+    }
+  }
+}

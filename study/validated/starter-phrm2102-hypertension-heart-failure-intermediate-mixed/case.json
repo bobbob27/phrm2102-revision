@@ -1,94 +1,174 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-intermediate-mixed",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-mixed",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "intermediate",
   "format": "mixed",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Sasha’s cough and an incomplete medicine history",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Sasha’s amlodipine prescription has been unchanged for months. The GP added Tritace three weeks ago. Home blood pressure has improved, but a dry cough began a week after the first dose. A cold has also been going around Sasha’s home, and the colleague taking the history has not yet asked about other respiratory symptoms.",
       "questions": [
         {
-          "id": "which-ace",
-          "type": "medicine",
-          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
-          "choices": [
-            "atenolol",
-            "ramipril",
-            "candesartan",
-            "spironolactone"
-          ],
+          "id": "brand-reconcile",
+          "type": "medicine-lookup",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Find the active ingredient in the newly added product so it can be entered in the generic medicine history.",
           "accepted": [
             [
               "ramipril"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Ramipril is the ACE inhibitor among the options.",
+          "explanation": "Tritace contains ramipril. Using the generic name makes it easier to check mechanisms and reconcile lists.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-1"
           ]
         },
         {
-          "id": "what-conversion",
+          "id": "explain-kinin-role",
           "type": "written",
-          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
-          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies angiotensin I as the substrate.",
-              "marks": 1
-            },
-            {
-              "description": "Identifies angiotensin II as the product.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "In one sentence, explain how inhibition of the target enzyme could contribute to the dry cough.",
+          "modelAnswer": "ACE helps degrade bradykinin. Inhibiting ACE can slow the breakdown of bradykinin and contribute to cough.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Links ACE inhibition to reduced bradykinin breakdown. Accept wording that explicitly connects kinin accumulation with the cough.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "separate-possible-causes",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which additional detail would best help distinguish a medicine-related cough from the competing explanation in Sasha’s history?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "a",
+                "label": "Whether the cough changes with the time of day Sasha takes amlodipine."
+              },
+              {
+                "id": "b",
+                "label": "Whether the cough began with new respiratory symptoms during the household illness."
+              },
+              {
+                "id": "c",
+                "label": "Whether Sasha had a similar cough before starting the new medicine."
+              },
+              {
+                "id": "d",
+                "label": "Whether the new medicine and the cough were first reported at the same appointment."
+              }
+            ],
+            "accepted": [
+              [
+                "b"
+              ]
+            ],
+            "explanation": "A respiratory symptom timeline can help evaluate the particular competing explanation. A history of earlier cough would be useful for the broader assessment."
+          },
+          {
+            "id": "angiotensin-conversion",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Sasha’s home blood pressure has improved. Explain how inhibition of ACE can contribute to that change through angiotensin II.",
+            "modelAnswer": "ACE inhibition reduces angiotensin II formation and therefore reduces angiotensin II–mediated vasoconstriction.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Links less angiotensin II with less vasoconstriction or reduced vascular resistance. Also accept reduced aldosterone with less sodium and water retention.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "scenario": "At the next medication review, the cough is still affecting sleep. The pharmacist finds a potassium supplement missing from the earlier history. An earlier blood test recorded potassium within the reference range, and the latest report flags it as slightly above range.",
       "questions": [
         {
-          "id": "which-system",
-          "type": "process",
-          "prompt": "Which process card covers the overall hormonal pathway linking renin, angiotensin II and aldosterone?",
-          "choices": [
-            "renin-angiotensin-aldosterone-system",
-            "cardiac-beta-receptors",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "reconcile-potassium-risk",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation of the new laboratory and medicine information best supports the next discussion with the treating team?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Attribute the change to the supplement because the earlier medicine list did not include it."
+            },
+            {
+              "id": "b",
+              "label": "Attribute the change to the prescription because the supplement was available without a prescription."
+            },
+            {
+              "id": "c",
+              "label": "Consider both exposures as potential contributors before assigning a cause to either one."
+            },
+            {
+              "id": "d",
+              "label": "Use the above-range result to judge which of the two medicines is the more likely contributor."
+            }
           ],
           "accepted": [
             [
-              "renin-angiotensin-aldosterone-system"
+              "c"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "The renin–angiotensin–aldosterone system is the named pathway.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "ACE inhibition can reduce aldosterone secretion and raise potassium. The supplement is an additional relevant exposure. The potassium result does not identify the cause of the cough."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "time-supplement-exposure",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What single detail from Sasha’s supplement history would distinguish recent exposure from an omission in the earlier record?",
+            "modelAnswer": "Ask when Sasha started taking the potassium supplement and compare that date with the two blood tests.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies when actual use of the supplement began. Accept asking whether Sasha was already taking it when the earlier medicine history was recorded.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-intermediate-mixed"
-  }
+  ]
 }

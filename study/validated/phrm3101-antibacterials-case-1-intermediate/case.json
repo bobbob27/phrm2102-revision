@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-antibacterials-case-1-intermediate",
+  "familyId": "phrm3101-antibacterials-case-1",
+  "topicId": "antibacterials",
+  "courseId": "phrm3101",
+  "difficulty": "intermediate",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "An antibiotic allergy entry with two conflicting histories",
+  "sections": [
+    {
+      "scenario": "Taylor’s initial interview recalls diarrhoea for a day during an antibiotic course. Taylor remembers no hives, swelling or breathing symptoms, but cannot yet name the product. A clinician is assessing the record before a planned procedure under the hospital’s antibiotic-allergy pathway.",
+      "questions": [
+        {
+          "id": "classify-recalled-symptoms",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation of this recalled symptom pattern would be defensible?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "It is less suggestive of immediate immune allergy and should be documented with its context and uncertainty."
+            },
+            {
+              "id": "option-2",
+              "label": "An isolated gastrointestinal symptom proves a severe immune-mediated reaction."
+            },
+            {
+              "id": "option-3",
+              "label": "A reaction without hives must be a severe delayed skin reaction."
+            },
+            {
+              "id": "option-4",
+              "label": "The symptom pattern establishes that every penicillin would be tolerated."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Isolated diarrhoea can be an intolerance pattern and is not typical evidence of immediate immune allergy. The team still considers the full history."
+        },
+        {
+          "id": "check-subsequent-exposure",
+          "type": "written",
+          "marks": 1,
+          "prompt": "What later medicine history could provide useful evidence about the same antibiotic?",
+          "modelAnswer": "Ask whether Taylor has taken the same antibiotic again since the original episode and what happened after taking it.",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies whether the same medicine was taken again and whether it was tolerated or caused symptoms.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "prioritise-danger-history",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which separately reported past symptom would most change how the trained clinician assesses the risk?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Mild headache the following morning."
+              },
+              {
+                "id": "option-2",
+                "label": "A change in taste after swallowing a capsule."
+              },
+              {
+                "id": "option-3",
+                "label": "Rapid lip swelling and breathing difficulty soon after a dose."
+              },
+              {
+                "id": "option-4",
+                "label": "Temporary diarrhoea during the course with no other symptoms."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Rapid swelling and breathing difficulty are features of a potentially severe immediate reaction. The details and timing call for clinical assessment."
+          },
+          {
+            "id": "capture-severity-beyond-names",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Besides the symptoms themselves, what information about the original response to the reaction would help assess severity?",
+            "modelAnswer": "Ask whether Taylor needed emergency assessment, was admitted, or received treatment for the reaction.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Names treatment, urgent care, hospitalisation or another concrete measure of the reaction’s consequence.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The original GP record identifies amoxicillin and documents diarrhoea, without recording skin, breathing or circulatory features. It describes the event as a possible adverse reaction. The hospital still has a broad penicillin allergy entry.",
+      "questions": [
+        {
+          "id": "preserve-specific-history",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Write a brief reconciliation entry distinguishing what was documented about the medicine and symptoms from the old broad category.",
+          "modelAnswer": "Historical GP note documents possible adverse reaction to amoxicillin, described as diarrhoea. The broad penicillin label needs review in light of that record.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Records the specific medicine and reported reaction without upgrading the history to confirmed allergy or assuming the existing label has been removed.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "explain-uncertainty-in-source",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why does the absence of other symptoms from the old note deserve different wording from a documented denial of those symptoms?",
+            "modelAnswer": "The clinician may not have asked or recorded them, so no mention means undocumented. It does not establish that they were absent.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes missing documentation from a confirmed negative history.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

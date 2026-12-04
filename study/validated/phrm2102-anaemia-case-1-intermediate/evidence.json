@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "courseId": "phrm2102",
+  "topicId": "anaemia",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
+  "sources": [
+    {
+      "id": "course-profile",
+      "type": "course",
+      "title": "UQ PHRM2102 course profile",
+      "edition": "Semester 2, 2026",
+      "locator": "Learning outcomes and learning activities",
+      "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660",
+      "verifiedOn": "2026-12-04",
+      "notes": "Public course context for this independent study exercise."
+    },
+    {
+      "title": "Iron deficiency anaemia diagnosis and investigation",
+      "url": "https://www.lifeblood.com.au/health-professionals/clinical-practice/clinical-indications/iron-deficiency-anaemia/diagnosis-investigation",
+      "locator": "Full blood examination, serum ferritin, transferrin saturation and interpretation table",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    }
+  ]
+}

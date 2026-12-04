@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "courseId": "phrm3101",
+  "topicId": "antibacterials",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
+  "sources": [
+    {
+      "id": "course-profile",
+      "type": "course",
+      "title": "UQ PHRM3101 course profile",
+      "edition": "Semester 1, 2026",
+      "locator": "Learning outcomes and learning activities",
+      "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM3101-20151-7620",
+      "verifiedOn": "2026-12-05",
+      "notes": "Public course context for this independent study exercise."
+    },
+    {
+      "title": "Antimicrobial Stewardship Clinical Care Standard",
+      "url": "https://www.safetyandquality.gov.au/clinical-care-standards/antimicrobial-stewardship",
+      "locator": "Adverse-reaction history and review of antimicrobial use",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "ASCIA adult penicillin allergy guideline",
+      "url": "https://allergy.org.au/hp/drug-allergy/penicillin-management-guidelines-adult/",
+      "locator": "Recommendations 1–5 and 14–15, adult risk stratification and specialist referral",
+      "edition": "2026 update",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    }
+  ]
+}

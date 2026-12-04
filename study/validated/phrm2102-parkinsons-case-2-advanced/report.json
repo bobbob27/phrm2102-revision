@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "600a27ae5ed5c183d19ba6739010d2815c4fdf14837f18a2565a3338fad2febf",
+  "evidenceSha256": "04ca0c57bb96d2882604fc94f703884bad90a0339bf16d2c94d666044bd510af",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-ari-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "600a27ae5ed5c183d19ba6739010d2815c4fdf14837f18a2565a3338fad2febf",
+    "evidenceSha256": "04ca0c57bb96d2882604fc94f703884bad90a0339bf16d2c94d666044bd510af",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-ari-advanced",
+    "answers": [
+      {
+        "questionId": "assess-time-to-effect-evidence",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Timing after verified doses of the known formulations can be compared around the switch. Prescribed times and dispensing dates can differ from actual exposure."
+      },
+      {
+        "questionId": "separate-medicine-identifiers",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Capsules per dose and schedule let the team determine whether levodopa dose or timing changed alongside the verified change of release form. The two stated capsule strengths contain the same quantities of the active components."
+      },
+      {
+        "questionId": "evaluate-edited-note",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "A later response is compatible with changed exposure timing. Symptom observations alone do not measure how much levodopa reached the brain or overall central exposure."
+      },
+      {
+        "questionId": "contrast-hbs-claims",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The Australian Madopar product information identifies HBS as a controlled-release formulation containing levodopa and benserazide, the same active pair as standard Madopar."
+      },
+      {
+        "questionId": "interpret-diary-evidence",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Unlabelled diary entries can describe symptoms, but the association with a particular product remains uncertain without confirming which formulation preceded the observation."
+      },
+      {
+        "questionId": "assess-partially-reconciled-record",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Only the three entries linked to a known product and actual dose time can inform a preliminary product-specific comparison. Other entries have uncertain exposure."
+      },
+      {
+        "questionId": "select-use-history",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Recording which product was actually taken, the actual dose time and the timing of symptom response links the exposure to each observation."
+      },
+      {
+        "questionId": "separate-regimen-from-management",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Two available containers establish access to both. The current letter records the intended switch, and actual use requires separate verification."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The standard 125 and HBS 125 capsule labels represent the same active components and equivalent strengths. HBS changes the release, and observed symptom timing cannot quantify total central exposure."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Australian product information identifies the Parkinson’s indication and the role of prolonged release. The case does not direct a regimen change."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The apparent change in onset and mixed use of the old and new forms call for reconciliation with the treating team, including actual products, doses and timing. The letter establishes intent and the responses leave unverified entries provisional. The vignette gives no acute red flags or basis for an independent regimen change or emergency referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Compares actual doses of known formulations at matched times, and separates intended dose, schedule, symptoms and the exposure uncertainty that remains in the diary."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Timing distractors now include symptom outcomes but vary the quality of links to the actual dose and formulation. The diary alternatives all include symptoms, and a question now tests what can be done with three verified records instead of repeating recognition of uncertainty."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of neurodegenerative disorders supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the Australian Madopar product information sections 2, 4.2 and 5 and Parkinson’s Australia’s medication and symptom tracker. These support the strength and release distinctions and linking timed doses and symptoms without equating diaries with direct exposure measurement."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "assess-time-to-effect-evidence",
+    "separate-medicine-identifiers",
+    "evaluate-edited-note",
+    "contrast-hbs-claims",
+    "interpret-diary-evidence",
+    "assess-partially-reconciled-record",
+    "select-use-history",
+    "separate-regimen-from-management"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-ari-advanced-recheck",
+      "score": 9.7,
+      "reasoning": "Checked dosage, formulation, timing and limitations of the available evidence against Australian sources."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-ari-advanced-recheck",
+      "score": 9.2,
+      "reasoning": "More plausible distractors and partial diary evidence add distinct decisions in both forms."
+    }
+  }
+}

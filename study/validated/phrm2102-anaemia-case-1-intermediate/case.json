@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-anaemia-case-1-intermediate",
+  "familyId": "phrm2102-anaemia-case-1",
+  "topicId": "anaemia",
+  "courseId": "phrm2102",
+  "difficulty": "intermediate",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "An iron panel during an inflammatory illness",
+  "sections": [
+    {
+      "scenario": "Morgan’s haemoglobin remains below range during an inflammatory illness. Ferritin is 72 µg/L and the lab’s lower reference limit is 30 µg/L. CRP and transferrin saturation are not yet reported. A trainee says the ferritin is enough to close the investigation.",
+      "questions": [
+        {
+          "id": "interpret-ferritin-in-context",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation best qualifies the trainee’s conclusion?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Use the ferritin at face value because it exceeds the lower reference limit."
+            },
+            {
+              "id": "option-2",
+              "label": "Recognise that systemic illness can increase ferritin and compare it with the other evidence when available."
+            },
+            {
+              "id": "option-3",
+              "label": "Replace the ferritin with serum iron as the only indicator of depleted stores."
+            },
+            {
+              "id": "option-4",
+              "label": "Treat the low haemoglobin as a direct measurement of iron stored in the body."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "Ferritin can rise in inflammation. A result above the usual lower limit does not rule out iron deficiency in this setting."
+        },
+        {
+          "id": "what-crp-adds",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Suppose the pending CRP comes back within range. Why would CRP alone still be insufficient to show whether stored iron is depleted?",
+          "modelAnswer": "CRP is an inflammatory marker. It does not directly measure the amount of stored iron.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "States that CRP indicates inflammatory context and is not a measure of iron stores.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-availability-test",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which pending result could help assess iron available for making red cells?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "White-cell count."
+              },
+              {
+                "id": "option-2",
+                "label": "Serum potassium."
+              },
+              {
+                "id": "option-3",
+                "label": "Transferrin saturation."
+              },
+              {
+                "id": "option-4",
+                "label": "Confirmation of the laboratory reference interval for haemoglobin."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Transferrin saturation can help assess iron availability when ferritin is difficult to interpret."
+          },
+          {
+            "id": "serum-iron-limit",
+            "type": "written",
+            "marks": 1,
+            "prompt": "The trainee proposes using one serum iron concentration instead. Give one reason that result alone would be a poor substitute for full iron studies.",
+            "modelAnswer": "Serum iron can reflect recent intake, so one concentration does not give a reliable picture of iron stores.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies recent intake or fluctuation as a limitation, or explicitly distinguishes one serum iron measurement from storage iron.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The lab reports above-range CRP and transferrin saturation of 13%. No earlier iron studies are available for comparison.",
+      "questions": [
+        {
+          "id": "interpret-percent-with-caution",
+          "type": "written",
+          "marks": 1,
+          "prompt": "State what the new saturation result adds to Morgan’s record without assigning a single cause for the anaemia.",
+          "modelAnswer": "The low saturation supports reduced availability of iron for red-cell production.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Interprets the low saturation as low iron availability. Accept iron restriction for erythropoiesis.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "separate-store-and-availability",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Can the low saturation alone show whether Morgan’s total stored iron is depleted? Explain briefly.",
+            "modelAnswer": "No. Low availability can result from reduced stores or poor mobilisation of iron during inflammation.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes reduced supply to erythropoiesis from a direct measurement of the amount stored.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

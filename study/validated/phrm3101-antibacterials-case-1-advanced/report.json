@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "af225bc295ca5f274b45d61ee853be1114d33bc5808baeeb490884c37559b908",
+  "evidenceSha256": "9ddd69ade062ba2b3ef94017497afa2f1b91b07cac157b6a5ae558cca8796d2a",
+  "verifierId": "codex-second-pilot-blind-verifier",
+  "runId": "codex-second-pilot-blind-verifier/2026-12-05/13941da6-6e00-4bf7-937b-b58239d3f6ad",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "af225bc295ca5f274b45d61ee853be1114d33bc5808baeeb490884c37559b908",
+    "evidenceSha256": "9ddd69ade062ba2b3ef94017497afa2f1b91b07cac157b6a5ae558cca8796d2a",
+    "verifierId": "codex-second-pilot-blind-verifier",
+    "runId": "codex-second-pilot-blind-verifier/2026-12-05/13941da6-6e00-4bf7-937b-b58239d3f6ad",
+    "answers": [
+      {
+        "questionId": "compare-conflicting-histories",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Quality Statement 3 supports separate specific documentation of suspected drug, timing and severity with explicit unknowns. The merged label cannot show that records refer to the same drug or reaction."
+      },
+      {
+        "questionId": "interpret-no-reexposure-correctly",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Absence of subsequent penicillin exposure means absence of a tolerance observation. It does not prove an allergy or establish that other antimicrobial tolerance transfers to penicillin."
+      },
+      {
+        "questionId": "use-new-severity-evidence",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Rapid lip swelling, wheeze and a marked pressure fall following a dose fit a high-risk immediate reaction. ASCIA recommends specialist assessment for high-risk historical reactions. The separately documented diarrhoea does not downgrade the later event."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-taylor-advanced-followup",
+      "score": 9.6,
+      "reasoning": "Verified current adult Australian allergy guideline for risk distinctions and specialist assessment."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-taylor-advanced-followup",
+      "score": 9.2,
+      "reasoning": "Separate prescribing versus administration, severity, and specialist referral. Balanced papers."
+    }
+  },
+  "checks": {
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case assesses antibiotic allergy histories and documentation. It does not determine the indication for prescribing a particular antimicrobial."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The key rejects unsupervised exposure after a high-risk history. ASCIA recommendations 14–15 require appropriate trained specialist assessment."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No drug combination or interaction claim is made."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "UQ PHRM3101 Semester 1, 2026 covers antimicrobial prescribing, allergies, antibiotic pharmacology and medication reviews. These are independent practice marking points."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked the UQ profile, the Antimicrobial Stewardship Clinical Care Standard Quality Statement 3, and the ASCIA Adult Penicillin Allergy Management 2026 update, including adult risk and specialist referral recommendations."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Keep the records distinct until exposure and timing are established. Administration distinguishes actual use from intent. No later exposure yields no tolerance evidence. The later wheeze, swelling and blood pressure fall support a high-risk immediate reaction. The separate gastrointestinal episode does not reduce that risk."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The emergency features occurred historically. An appropriately trained drug-allergy specialist is the correct evaluation pathway. The case does not present an ongoing acute reaction."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The forms distinguish confirmed exposure, onset, tolerance, severity, referral and handover. They handle each episode separately and preserve uncertainties until clarified."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All three blind sets match. Actual administration or its time supports the order comparison, and dose-to-onset meets the exact mechanism prompt. A concrete discriminator for the separate entries and equivalent high-risk or specialist-pathway wording earn credit."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "compare-conflicting-histories",
+    "note-how-to-resolve-event-link",
+    "interpret-no-reexposure-correctly",
+    "make-time-link-usable",
+    "use-new-severity-evidence",
+    "avoid-relabel-on-handover",
+    "explain-why-intolerance-does-not-dismiss-risk",
+    "reject-unsupervised-test"
+  ]
+}

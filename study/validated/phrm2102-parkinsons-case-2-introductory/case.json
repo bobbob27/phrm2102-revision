@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-parkinsons-case-2-introductory",
+  "familyId": "phrm2102-parkinsons-case-2",
+  "topicId": "parkinsons",
+  "courseId": "phrm2102",
+  "difficulty": "introductory",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Resolving an incomplete Parkinson’s medicine record",
+  "sections": [
+    {
+      "scenario": "Ari brings a box labelled Madopar. The pharmacist checks the product information and explains that the combination includes a dopamine precursor plus a medicine that helps prevent its premature conversion outside the brain.",
+      "questions": [
+        {
+          "id": "identify-precursor",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which active ingredient supplies the precursor that can cross into the brain and be converted to dopamine?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Benserazide"
+            },
+            {
+              "id": "option-2",
+              "label": "Pramipexole"
+            },
+            {
+              "id": "option-3",
+              "label": "Levodopa"
+            },
+            {
+              "id": "option-4",
+              "label": "Rasagiline"
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "Levodopa is the dopamine precursor. The companion benserazide acts mainly in the periphery."
+        },
+        {
+          "id": "predict-peripheral-block-effect",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "How does limiting the conversion outside the brain support the intended effect of the precursor?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "It allows more precursor to be available for entry into the brain."
+            },
+            {
+              "id": "option-2",
+              "label": "It increases the rate at which peripheral dopamine crosses into the brain."
+            },
+            {
+              "id": "option-3",
+              "label": "It changes dopamine receptors to respond without dopamine."
+            },
+            {
+              "id": "option-4",
+              "label": "It shifts the main site of dopamine production from the brain to the blood."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Blocking early peripheral conversion leaves more levodopa available for delivery to the central nervous system."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "ingredient-pair-lookup",
+            "type": "medicine-lookup",
+            "count": 1,
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "Find the exact active-ingredient combination represented by Ari’s labelled product.",
+            "accepted": [
+              [
+                "levodopa-benserazide"
+              ]
+            ],
+            "explanation": "Madopar contains levodopa and benserazide."
+          },
+          {
+            "id": "check-dopamine-source",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which prediction fits the purpose of leaving the precursor available to enter the brain?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The precursor can reach the brain and be converted to dopamine there."
+              },
+              {
+                "id": "option-2",
+                "label": "The precursor changes dopamine receptors directly without being converted."
+              },
+              {
+                "id": "option-3",
+                "label": "Dopamine formed in the blood supplies the brain by replacing the need for the precursor."
+              },
+              {
+                "id": "option-4",
+                "label": "Both ingredients enter the brain and supply dopamine independently."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "The precursor can cross the blood–brain barrier and be converted to dopamine centrally. Its companion limits earlier peripheral conversion."
+          }
+        ]
+      ]
+    }
+  ]
+}

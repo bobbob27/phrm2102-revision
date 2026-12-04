@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-tb-malaria-and-hiv-case-3-intermediate",
+  "familyId": "phrm3101-tb-malaria-and-hiv-case-3",
+  "topicId": "tb-malaria-and-hiv",
+  "courseId": "phrm3101",
+  "difficulty": "intermediate",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "A travel prescription intersects with an existing regimen",
+  "sections": [
+    {
+      "scenario": "Noor’s travel plan lists Malarone for prophylaxis. The travel appointment record omits a regular medicine initiated by a specialist. A handover describes that medicine only as a rifamycin.",
+      "questions": [
+        {
+          "id": "name-affected-active",
+          "type": "written",
+          "marks": 1,
+          "prompt": "The Product Information flags an interaction with rifampicin and rifabutin. Which active ingredient’s plasma concentration is affected, and in which direction?",
+          "modelAnswer": "Atovaquone concentrations can be lower.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies atovaquone and the direction of change.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "explain-reconciliation-need",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Before drawing a patient-specific conclusion, what should the pharmacist verify with the specialist record?",
+          "modelAnswer": "Verify the exact rifamycin and whether Noor currently takes it.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies the exact medicine currently used.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "explain-separate-list-failure",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why can reviewing each clinic’s own medication list independently miss the issue?",
+            "modelAnswer": "The potential interaction involves medicines on different lists. Both have to be included in a single interaction review.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that the interacting exposures are split across two lists and need to be reconciled together.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "check-temporal-overlap",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which timing detail is relevant when reviewing whether an interaction could apply to the planned prophylaxis?",
+            "modelAnswer": "Establish whether Noor would be taking the specialist medicine during the planned prophylaxis period.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies possible concurrent use or asks for dates needed to check overlap.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The specialist confirms current rifampicin use. The product has not been started and Noor’s departure is still weeks away.",
+      "questions": [
+        {
+          "id": "alert-teams-to-confirmed-interaction",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Who should be contacted to review the documented travel plan now, while there is time before Noor’s trip?",
+          "modelAnswer": "Alert the travel prescriber and ask for coordinated review with the specialist team.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names an appropriate treating clinician to review the plan, such as the travel prescriber or the specialist who can coordinate with them.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "distinguish-reference-claim-from-decision",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Does the source warning establish which alternative prophylaxis is appropriate for Noor? Explain in one sentence.",
+            "modelAnswer": "It identifies a reason to review the existing plan. A replacement requires a destination-specific and patient-specific clinical assessment.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Separates the interaction finding from selection of a replacement product. Accept reasons such as itinerary, resistance or the full clinical history.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

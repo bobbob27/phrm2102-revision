@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "0c419a4fc410e60e484b3a0c2bdb5d0dda7983fea2912d589e0fde9536a7c260",
+  "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+  "verifierId": "codex-second-pilots-fixed-blind",
+  "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-clare-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "0c419a4fc410e60e484b3a0c2bdb5d0dda7983fea2912d589e0fde9536a7c260",
+    "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+    "verifierId": "codex-second-pilots-fixed-blind",
+    "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-clare-advanced",
+    "answers": [
+      {
+        "questionId": "judge-additive-therapy",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The evidence-based beta blocker and proposed mineralocorticoid receptor antagonist act through different mechanisms. Considering one alongside the other does not demonstrate treatment failure."
+      },
+      {
+        "questionId": "avoid-inference-from-plan",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Assessing time on the treatment requires confirming the dose and regimen Clare actually used and when regular use or a substantive change began. Prescriptions and dispensing dates do not show actual exposure."
+      },
+      {
+        "questionId": "distinguish-regimen-class",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The team needs to establish whether the older ACE inhibitor was actually taken and whether it was intended to be replaced. A record date or a duplicate listing cannot confirm either fact."
+      },
+      {
+        "questionId": "check-washout-rationale",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The Entresto product information identifies angioedema as the reason to avoid overlapping ACE and neprilysin inhibition. Verifying when ramipril was last taken is relevant to checking the switch."
+      },
+      {
+        "questionId": "apply-mra-safety-to-new-results",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The higher potassium and changed renal function matter for eligibility and safety of the proposed potassium-retaining therapy. The prescriber needs to review the current findings before deciding."
+      },
+      {
+        "questionId": "reconcile-potassium-exposure",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Recording the particular substitute and its actual frequency identifies a potentially relevant source of potassium rather than a generic non-prescription item."
+      },
+      {
+        "questionId": "explain-combined-potassium-risk",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "Blocking mineralocorticoid receptors reduces aldosterone-mediated distal renal potassium secretion and can increase potassium retention."
+      },
+      {
+        "questionId": "separate-current-from-proposed-exposure",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "An existing above-range result is relevant to a proposed medicine’s safety. A medicine that has not been taken cannot account for the present finding, and other contributors have not been isolated."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The contemporary Australian consensus supports complementary HFrEF therapies. The selected answers correctly distinguish actual medicine exposure from prescription history, explain the ACE inhibitor and ARNI overlap risk, and account for potassium-retaining MRA effects."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Considering an MRA beside existing HFrEF medicines is consistent with the consensus, subject to safety review. The improvement on other medicines does not make them interchangeable."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The Entresto Australian PI contraindicates overlap with an ACE inhibitor and specifies a washout. Existing elevated potassium and changed renal function are treated as findings to resolve with the prescriber before an MRA is issued."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The angioedema risk from ACE and neprilysin inhibition is correctly distinguished from the potassium risk with MRA use and a potassium-containing substitute. A proposed medicine that Clare has not taken cannot explain the current results."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The prescriber is already involved and asks for reconciliation before issuing a new treatment. Both the unresolved possibility of recent ACE inhibitor use and new potassium and creatinine findings require timely clarification with that team. The guide supports that review without directing unsupervised initiation or overlap, and the case gives no new acute red flag."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Uses the correct distinction between a historical repeat and current exposure, and separates why an additional therapy is considered from whether it is safe to start today. The follow-up information changes the clinical assessment and requires a specific handover."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight verified single-best answers match. Dispensing information, prescribed timing and symptom history can assist assessment but cannot substitute for the dose actually taken and its chronology. The distractors about salt substitute use or creatinine as the sole cause go beyond the evidence."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "I reopened UQ PHRM2102. The published cardiovascular pharmacology and medicines-management outcomes support the case scope without implying an official university rubric."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The revised direct ACSQHC Entresto PI returned HTTP 200. Sections 4.3 and 4.5 substantiate the contraindication, angioedema mechanism and 36-hour washout. The MJA consensus agrees, and Aldactone PI sections 4.4 and 5.1 support the potassium, renal and mechanism claims. Reopened the remaining supplied case references."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "judge-additive-therapy",
+    "avoid-inference-from-plan",
+    "distinguish-regimen-class",
+    "check-washout-rationale",
+    "apply-mra-safety-to-new-results",
+    "reconcile-potassium-exposure",
+    "explain-combined-potassium-risk",
+    "separate-current-from-proposed-exposure"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-clare-advanced-followup",
+      "score": 9.7,
+      "reasoning": "HFrEF adjunct, reconciliation and MRA safety supported by direct product and consensus references."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-clare-advanced-followup",
+      "score": 9.2,
+      "reasoning": "Regimen and exposure questions assess distinct judgements and the revised options are comparable."
+    }
+  }
+}

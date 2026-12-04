@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "9a349a8f2700933faf4eaae48395b6181c53b0881ba8785b19246027dc174bc7",
+  "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-kai-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "9a349a8f2700933faf4eaae48395b6181c53b0881ba8785b19246027dc174bc7",
+    "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-kai-advanced",
+    "answers": [
+      {
+        "questionId": "assess-duration-with-confounder",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The first and last well samples are dated 3 April and 3 June, two calendar months apart. The January infection sample is excluded for this comparison."
+      },
+      {
+        "questionId": "test-stability-claim",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The three estimated filtration values are close. A small fluctuation over these dates does not establish a clear downward trend."
+      },
+      {
+        "questionId": "choose-next-evidence",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Another comparable well first-morning urine sample, far enough from the April sample to document at least three months of persistence, directly addresses duration."
+      },
+      {
+        "questionId": "distinguish-risk-despite-preserved-filtration",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A filtration estimate alone overlooks abnormal urinary albumin, which provides separate evidence about kidney damage and risk even at eGFR above 60."
+      },
+      {
+        "questionId": "incorporate-archived-well-result",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "The archived 10 February sample adds an earlier above-range well measurement. February to June spans more than three months."
+      },
+      {
+        "questionId": "prepare-evidence-summary",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The urine result contributes to the chronology of elevated uACR. Serum creatinine is measured in blood and supplies different information."
+      },
+      {
+        "questionId": "prevent-false-equivalence",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "uACR is urine albumin relative to urine creatinine in a urine sample. The separately reported serum creatinine does not enter that calculation."
+      },
+      {
+        "questionId": "isolate-updated-evidence",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The archived result extends the time over which the abnormality was observed under comparable conditions. It cannot identify the cause by itself."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The April and June well samples are two months apart. The February archive establishes a series of marked results beyond three months. The similar eGFR values do not establish a clear decline in filtration, and uACR uses urine rather than serum creatinine."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case concerns interpretation of tests rather than selection of a medicine or a treatment indication."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The archived result supports persistent albuminuria and continued GP assessment of cause and risk. The three well uACR values and stable available eGFR do not by themselves show an urgent specialist-referral trigger. The case preserves follow-up rather than implying that filtration estimates settle the urine finding."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Uses archive date, specimen and circumstances to distinguish longer persistence from evidence about cause. The January UTI sample is explicitly excluded in the relevant comparisons."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The individual answers distinguish timing, separate analytes, and causal overreach in both forms. There is no competing best answer for the supplied dates and specimen types."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of kidney injury and disease supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Kidney Health Australia’s CKD handbook fifth edition. Its diagnostic algorithm and urine ACR section address confirmation, temporary influences, and sustained albuminuria as separate evidence from eGFR."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "assess-duration-with-confounder",
+    "test-stability-claim",
+    "choose-next-evidence",
+    "distinguish-risk-despite-preserved-filtration",
+    "incorporate-archived-well-result",
+    "prepare-evidence-summary",
+    "prevent-false-equivalence",
+    "isolate-updated-evidence"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-kai-advanced-recheck",
+      "score": 9.7,
+      "reasoning": "Verified that comparable well samples extend over three months and that eGFR is separate."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-kai-advanced-recheck",
+      "score": 9.2,
+      "reasoning": "Archive changes the inference, equivalent marks and no repeated option sequence."
+    }
+  }
+}

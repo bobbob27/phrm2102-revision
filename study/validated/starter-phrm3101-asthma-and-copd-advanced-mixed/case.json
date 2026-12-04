@@ -1,114 +1,227 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-advanced-mixed",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-mixed",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "advanced",
   "format": "mixed",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Which inhaler was actually used?",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Jesse has COPD and uses Spiriva Respimat for maintenance and a separate reliever. The dispensing record shows this month’s maintenance repeat was collected ten days late. The daily doses actually taken are unknown. During the same period Jesse stopped using the stairs to the bus stop and started taking a lift. Reliever use fell, but breathlessness when climbing was not recorded.",
       "questions": [
         {
-          "id": "which-lama",
-          "type": "medicine",
-          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
-          "choices": [
-            "salbutamol",
-            "ipratropium",
-            "tiotropium",
-            "budesonide"
+          "id": "interpret-fewer-reliever-uses",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation best explains why the fall in reliever use does not establish improved breathlessness?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "The reliever-use change is sufficient evidence of improvement because the total number of trips stayed similar."
+            },
+            {
+              "id": "b",
+              "label": "Avoiding stairs changed exposure to an activity that might bring on breathlessness."
+            },
+            {
+              "id": "c",
+              "label": "The maintenance dispensing gap shows the count decreased because Jesse used that medicine less often."
+            },
+            {
+              "id": "d",
+              "label": "Any improvement in breathlessness would first need to appear as a change in reliever use during rest."
+            }
           ],
           "accepted": [
             [
-              "tiotropium"
+              "b"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi",
-            "copd-standard"
-          ]
+          "explanation": "Activity levels and the situations that provoke symptoms matter when interpreting a change in reliever use."
         },
         {
-          "id": "how-bronchodilation",
+          "id": "address-access-barrier",
           "type": "written",
-          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
-          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies muscarinic or M3 receptor blockade.",
-              "marks": 1
-            },
-            {
-              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Suppose Jesse confirms running out of the maintenance inhaler before collecting the repeat. Give one question that would identify a practical barrier to obtaining it on time.",
+          "modelAnswer": "Ask whether Jesse had a valid repeat available, or whether there was a stock, cost or transport problem.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Accepts a focused open question about what got in the way of a timely refill or a specific barrier such as repeat availability, stock, cost or transport.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-comparable-follow-up",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which comparison would give the clearest information about whether everyday symptoms changed despite the change in transport route?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "a",
+                "label": "Compare Jesse’s breathlessness during the same routine activity before and after the change."
+              },
+              {
+                "id": "b",
+                "label": "Compare the number of trips to the bus stop without asking how each trip was made."
+              },
+              {
+                "id": "c",
+                "label": "Compare any available breathing symptom from two unrelated activities."
+              },
+              {
+                "id": "d",
+                "label": "Compare the dates the maintenance inhaler was dispensed with no record of symptoms."
+              }
+            ],
+            "accepted": [
+              [
+                "a"
+              ]
+            ],
+            "explanation": "Comparing symptoms during a similar activity reduces the influence of different physical demands."
+          },
+          {
+            "id": "what-supply-data-prove",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What question would check if a gap in pharmacy supply was also a gap in doses taken?",
+            "modelAnswer": "Ask what maintenance doses Jesse actually took during the ten days and whether they came from another supply.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Asks about doses actually taken during the dispensing gap. Accept asking whether Jesse had and used an existing supply during the gap.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "scenario": "At the next review Jesse has a new prescription from the treating team for Spiriva capsules with a HandiHaler, replacing the Respimat. The active ingredient is the same but the new device uses a dry-powder capsule. Jesse brings the inhaler and its pack. Jesse can open the device but reports difficulty handling the capsules because of hand stiffness.",
       "questions": [
         {
-          "id": "which-process",
-          "type": "process",
-          "prompt": "Which card describes the direct effect on airway smooth muscle when the long-acting antimuscarinic in this case blocks muscarinic receptors?",
-          "choices": [
-            "airway-inflammation",
-            "airway-tone"
+          "id": "judge-device-evidence",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What is the most informative check of medicine delivery with the new inhaler at this visit?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Observe use of the new device from preparation through inhalation and compare with its instructions."
+            },
+            {
+              "id": "b",
+              "label": "Observe use of the original device and transfer its results to the new device."
+            },
+            {
+              "id": "c",
+              "label": "Read the labels to confirm the ingredient and infer the same delivery technique from the match."
+            },
+            {
+              "id": "d",
+              "label": "Count the remaining doses before the visit and use that as the main technique check."
+            }
           ],
           "accepted": [
             [
-              "airway-tone"
+              "a"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium limits muscarinic-mediated airway smooth-muscle contraction and promotes bronchodilation.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi"
-          ]
+          "explanation": "Technique needs to be evaluated on the device actually used. Product identity and dose counts do not show whether Jesse carries out the necessary steps."
         },
         {
-          "id": "feedback-technique",
+          "id": "device-feature-assessment",
           "type": "written",
-          "prompt": "How could the pharmacist check whether Robin can use the inhaler correctly?",
-          "modelAnswer": "Ask Robin to show how they use the inhaler or an equivalent demonstration device. Check the technique for that device and demonstrate or correct any steps as needed.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Observes Robin demonstrate their technique.",
-              "marks": 1
-            },
-            {
-              "description": "Checks the device-specific steps and demonstrates or gives corrections as needed.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Jesse has difficulty using the small capsule blister. Explain what practical capability needs checking before assuming the new device can be used independently.",
+          "modelAnswer": "Check whether Jesse can handle the capsule and load it intact into the HandiHaler using the supplied packaging and the device.",
           "sources": [
             "course-profile",
-            "copd-standard"
+            "reference-3",
+            "reference-4"
+          ],
+          "points": [
+            {
+              "description": "Identifies dexterity needed to open the blister and remove the capsule intact. Accept a proposed observation explicitly testing that step with Jesse’s stiff hands.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "explain-capsule-route",
+            "type": "written",
+            "marks": 1,
+            "prompt": "If Jesse had been swallowing the capsules, why would a count of the capsules used over a week fail to show that the intended lung exposure occurred?",
+            "modelAnswer": "Swallowing a capsule does not deliver the powder by inhalation. The count cannot show that a dose was actually prepared and inhaled through the HandiHaler.",
+            "sources": [
+              "course-profile",
+              "reference-3"
+            ],
+            "points": [
+              {
+                "description": "Explains that a count does not establish the inhaled route because swallowing bypasses the respiratory delivery step.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "separate-consistency-from-technique",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Suppose Jesse later demonstrates the new device correctly with prompts. What follow-up check would test whether Jesse can carry out those steps independently?",
+            "modelAnswer": "At follow-up ask Jesse to show how they normally prepare and use the HandiHaler without coaching during the demonstration.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Names an unaided return demonstration or proposes a specific check of unaided device technique.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-advanced-mixed"
-  }
+  ]
 }

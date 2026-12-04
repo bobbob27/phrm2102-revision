@@ -1,70 +1,95 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "36edbe17f0809b9d1c1c13f1b434b28d3c493b85fdee5124427a0b18c95feda1",
-  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "1f5cff3d0b8a1ccdb82aaf6070d2ad707a81f9248b4ccdf7ce2dd595b02ca7c6",
+  "evidenceSha256": "1ceb55672d11b8cd35e1265df8e3af837264cc1225094a7cf0468db6e8c49a75",
+  "verifierId": "codex-pilot-blind-verifier",
+  "runId": "codex-pilot-blind-verifier/2026-12-04/6abf65aa-4c18-4d8f-a96c-32a29e7d61df",
   "model": "Codex",
   "reviewedOn": "2026-12-04",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "36edbe17f0809b9d1c1c13f1b434b28d3c493b85fdee5124427a0b18c95feda1",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "1f5cff3d0b8a1ccdb82aaf6070d2ad707a81f9248b4ccdf7ce2dd595b02ca7c6",
+    "evidenceSha256": "1ceb55672d11b8cd35e1265df8e3af837264cc1225094a7cf0468db6e8c49a75",
+    "verifierId": "codex-pilot-blind-verifier",
+    "runId": "codex-pilot-blind-verifier/2026-12-04/6abf65aa-4c18-4d8f-a96c-32a29e7d61df",
     "answers": [
       {
-        "questionId": "which-lama",
+        "questionId": "read-inhaler-plan",
         "choices": [
           [
-            "tiotropium"
+            "a"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI sections 1 and 5.1 identify tiotropium as a long-acting antimuscarinic. The COPD Clinical Care Standard Quality Statement 6, printed page 36, lists ipratropium as a short-acting antimuscarinic and salbutamol as a short-acting beta₂ agonist. Budesonide is an inhaled corticosteroid in the catalogue."
+        "reasoning": "Checking the exact medicine and device against written directions reconciles each item to its prescribed role. The COPD Clinical Care Standard distinguishes as-needed relief from regular maintenance. Dispensing recency, the prescription date and the dose counter cannot establish the intended role."
+      },
+      {
+        "questionId": "maintain-between-episodes",
+        "choices": [
+          [
+            "b"
+          ]
+        ],
+        "reasoning": "The written plan assigns Spiriva Respimat to maintenance. Spiriva Respimat Product Information sections 4.1, 4.2 and 4.4 describe its regular maintenance schedule and distinguish it from acute rescue treatment."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-jesse-introductory-final",
+      "score": 9.8,
+      "reasoning": "Verified maintenance purpose, inhaler reconciliation and limits of observing only one device."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-jesse-introductory-final",
+      "score": 9.2,
+      "reasoning": "Both forms assess different decisions, with separate device observation and medicine purpose."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Tiotropium is the sole long-acting muscarinic antagonist among the options. The guide credits airway muscarinic receptor blockade and reduced smooth-muscle contraction leading to bronchodilation."
+      "reasoning": "The written plan is the correct basis for mapping the actual devices to their roles. Spiriva Respimat is regular maintenance. Both devices are needed to assess technique for each, and a check of the one present does not verify technique for the absent reliever."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
-    },
-    "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+      "reasoning": "Spiriva Respimat PI sections 4.1, 4.2 and 4.4 support regular COPD maintenance and distinguish it from acute rescue therapy. A separate reliever is supplied in the scenario."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+      "reasoning": "The scenario is a follow-up for established COPD. The review concerns stable functional symptoms, medicine use and technique. The case does not assert acute deterioration or prescribe independent treatment changes."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The exercise asks learners to identify drug classes or explain the inhaler’s role and mechanism. It distinguishes direct bronchodilation from airway inflammation where applicable and keeps treatment decisions with the prescriber."
+      "reasoning": "The case distinguishes prescribed purpose from dispensing dates or dose counts and shows why an observation is device-specific. The two alternate forms address different information gaps."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set. Muscarinic blockade or M3 blockade is accepted, with a correct explanation of smooth-muscle relaxation."
-    },
-    "courseScope": {
-      "verdict": "pass",
-      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+      "reasoning": "Both selection keys match the blind results. Accept bringing both devices or specifically bringing the missing device in addition to the one available. Exact synonyms of unable to verify technique earn the limitation mark."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+      "reasoning": "The UQ course profile, COPD Clinical Care Standard Quality Statements 2 and 6, and Spiriva Respimat PI support regular maintenance and checking each device. Standard Quality Statement 3 also describes a written summary of medicines and directions."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The items review an existing regimen or a change made by the treating team. No initiation decision or specific contraindication is asserted."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The items do not specify a drug combination requiring an interaction decision or make an interaction claim."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "UQ PHRM3101 semester 1, 2026 includes respiratory physiology and pharmacology, COPD, and a respiratory drug delivery tutorial. The rubric belongs to this practice exercise."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-lama",
-    "how-bronchodilation"
+    "read-inhaler-plan",
+    "request-device-confirmation",
+    "maintain-between-episodes",
+    "document-what-was-observed"
   ]
 }

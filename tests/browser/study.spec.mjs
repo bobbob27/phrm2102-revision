@@ -30,33 +30,59 @@ test('filters cases by course, topic, difficulty and all three question formats'
   await select(page, 'Question format', 'selection');
   await getButton(page, 'Start case study').click();
   await expect(page.getByRole('textbox', { name: 'Your response' })).toHaveCount(0);
-  await expect(page.getByLabel('Therapeutic class').first()).toBeVisible();
+  await expect(page.getByLabel('Therapeutic class')).toHaveCount(0);
 });
 
-test('mixed format filters medication and processes and separates automatic marks from self-marking', async ({ page }) => {
+test('mixed format separates fixed choice, full-catalogue lookup and written marking', async ({ page }) => {
   await open(page);
   await select(page, 'Course', 'phrm2102');
   await select(page, 'Topic', 'hypertension-heart-failure');
   await select(page, 'Question format', 'mixed');
   await getButton(page, 'Start case study').click();
   const medicine = page.getByRole('group', { name: /Q1/ });
-  const process = page.getByRole('group', { name: /Q3/ });
-  await medicine.getByLabel('Therapeutic class').selectOption('ACE inhibitors');
+  const lookup = page.getByRole('group', { name: /Q3/ });
+  await expect(medicine.getByRole('combobox')).toHaveCount(0);
+  await expect(medicine.getByRole('searchbox')).toHaveCount(0);
   await expect(medicine.getByRole('radio', { name: 'Ramipril', exact: true })).toBeVisible();
-  await expect(medicine.getByRole('radio', { name: 'Candesartan', exact: true })).toHaveCount(0);
+  await expect(medicine.getByRole('radio', { name: 'Amlodipine', exact: true })).toBeVisible();
   await medicine.getByRole('radio', { name: 'Ramipril', exact: true }).check();
-  await medicine.getByLabel('Therapeutic class').selectOption('');
   await expect(medicine.getByRole('radio', { name: 'Ramipril', exact: true })).toBeChecked();
-  await process.getByLabel('Therapeutic class').selectOption('ACE inhibitors');
-  await process.getByLabel('Search physical processes').fill('renin');
-  await process.getByRole('radio', { name: /renin/i }).first().check();
+  const search = lookup.getByLabel('Search medicines', { exact: true });
+  const classFilter = lookup.getByLabel('Therapeutic class', { exact: true });
+  await classFilter.selectOption({ label: 'ACE inhibitors' });
+  await expect(lookup.getByRole('radio')).toHaveCount(0);
+  await search.fill('carbamazepine');
+  await expect(lookup.getByRole('radio', { name: 'Carbamazepine' })).toHaveCount(0);
+  await classFilter.selectOption('');
+  await expect(lookup.getByRole('radio', { name: 'Carbamazepine' })).toBeVisible();
+  await search.fill('capt');
+  await lookup.getByRole('radio', { name: 'Captopril' }).check();
+  await classFilter.selectOption({ label: 'Angiotensin receptor blockers' });
+  await expect(lookup.getByRole('status').filter({ hasText: 'Selected 1 of 1 · Captopril' })).toBeVisible();
+  await classFilter.selectOption('');
+  await search.fill('carbamazepine');
+  await expect(lookup.getByRole('status').filter({ hasText: 'Selected 1 of 1 · Captopril' })).toBeVisible();
+  await getButton(page, 'Change filters').click();
+  await expect(page.getByRole('dialog', { name: 'Leave this attempt?' })).toBeVisible();
+  await getButton(page, 'Keep answering').click();
+  await expect(medicine.getByRole('radio', { name: 'Ramipril', exact: true })).toBeChecked();
   await page.getByRole('textbox', { name: 'Your response' }).fill('Check the course medicine card for the listed class.');
+  await getButton(page, 'Review and mark').click();
   await getButton(page, 'Show marking guide').click();
   await expect(page.getByText('Selection score · 2 of 2 marks')).toBeVisible();
   await expect(page.getByText(/Your response · Check the course medicine card/)).toBeVisible();
   await expect(page.getByText(/Model answer/)).toBeVisible();
   await page.getByRole('checkbox').check();
   await expect(page.getByText('Short answers self-marked · 1 of 1 marks')).toBeVisible();
+  await getButton(page, 'New questions on this case').click();
+  await expect(page.getByRole('group', { name: /Q1.*Angiotensin receptor blockers/ })).toBeVisible();
+  await page.reload();
+  await select(page, 'Course', 'phrm2102');
+  await select(page, 'Topic', 'hypertension-heart-failure');
+  await select(page, 'Question format', 'mixed');
+  await getButton(page, 'Start case study').click();
+  await expect(page.getByRole('group', { name: /Q1.*ACE inhibitors/ })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Your response' })).toHaveValue('');
 });
 
 test('320 px and keyboard entry do not require horizontal scrolling', async ({ page }) => {
@@ -81,11 +107,29 @@ test('the release keeps study entry points and omits consultation and draft rout
     return bank.some((item) => item.courseId === 'phrm3101' && item.difficulty === 'introductory' && item.format === 'mixed');
   });
   if (published) {
+    await select(page, 'Topic', 'asthma-and-copd');
+    await select(page, 'Difficulty', 'introductory');
+    await select(page, 'Question format', 'mixed');
+    await select(page, 'Case study', 'starter-phrm3101-asthma-and-copd-introductory-mixed');
     await expect(getButton(page, 'Start case study')).toBeEnabled();
     await getButton(page, 'Start case study').click();
     await expect(page.getByRole('heading', { name: 'Scenario', exact: true })).toBeVisible();
+    const firstQuestion = await page.locator('.study-question legend').first().textContent();
+    await getButton(page, 'Review and mark').click();
+    await expect(page.getByText(/Unanswered or incomplete/)).toBeVisible();
+    await getButton(page, 'Go to question 2').click();
+    await expect(page.getByRole('group', { name: /^Q2/ })).toBeFocused();
+    await getButton(page, 'Review and mark').click();
     await getButton(page, 'Show marking guide').click();
     await expect(page.getByRole('heading', { name: 'Broader Australian clinical practice' })).toBeVisible();
     await expect(page.getByRole('link', { name: /UQ PHRM3101 course profile/ }).first()).toBeVisible();
+    await getButton(page, 'New questions on this case').click();
+    await expect(page.locator('.study-question legend').first()).not.toHaveText(firstQuestion);
+    await getButton(page, 'Change filters').click();
+    await select(page, 'Difficulty', 'advanced');
+    await expect(page.getByLabel('Case study')).toHaveValue('starter-phrm3101-asthma-and-copd-advanced-mixed');
+    await getButton(page, 'Start case study').click();
+    await expect(page.getByRole('button', { name: 'Continue to follow-up' })).toBeVisible();
+    await expect(page.locator('.study-question legend').first()).not.toHaveText(firstQuestion);
   }
 });

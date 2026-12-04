@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-hypertension-heart-failure-case-2-introductory",
+  "familyId": "phrm2102-hypertension-heart-failure-case-2",
+  "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
+  "difficulty": "introductory",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "The purpose of each medicine after a heart failure admission",
+  "sections": [
+    {
+      "scenario": "Clare was admitted with breathlessness when lying flat and new ankle swelling. Echocardiography showed a left ventricular ejection fraction of 32%, and the team diagnosed heart failure with reduced ejection fraction. Clare is receiving a loop diuretic while the team reviews the longer-term plan.",
+      "questions": [
+        {
+          "id": "identify-congestion-outcome",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which change would most directly support a reduction in Clare’s congestion during this admission?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Being able to lie flat with less breathlessness and having less ankle oedema."
+            },
+            {
+              "id": "option-2",
+              "label": "An unchanged ejection fraction on a second echocardiogram."
+            },
+            {
+              "id": "option-3",
+              "label": "A longer walk despite the same ankle oedema and breathlessness when lying flat."
+            },
+            {
+              "id": "option-4",
+              "label": "A lower resting heart rate without a change in symptoms."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Less orthopnoea and oedema support symptom relief from decongestion. They do not directly measure ventricular function."
+        },
+        {
+          "id": "interpret-ejection-fraction",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What does the 32% ejection fraction describe in Clare’s report?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-7"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The share of all circulating blood that passed through the heart in one minute."
+            },
+            {
+              "id": "option-2",
+              "label": "The proportion of blood in the filled left ventricle pumped out with each beat."
+            },
+            {
+              "id": "option-3",
+              "label": "The percentage of heart muscle that still contracts after the admission."
+            },
+            {
+              "id": "option-4",
+              "label": "The percentage of the heart’s oxygen requirement supplied at rest."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "The measurement describes the fraction of the filled ventricle’s blood volume ejected during contraction."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "name-oedema-mechanism",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "How can the loop diuretic contribute to relief of the fluid-related symptoms in this case?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-5"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "It reduces filtration to keep salt in the bloodstream."
+              },
+              {
+                "id": "option-2",
+                "label": "It accelerates breakdown of the cholesterol in circulating lipoproteins."
+              },
+              {
+                "id": "option-3",
+                "label": "It increases sodium excretion and the water excreted with it."
+              },
+              {
+                "id": "option-4",
+                "label": "It shifts excess fluid into tissues to reduce the circulating volume."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Loop diuresis promotes renal excretion of salt and water, which can lessen congestion."
+          },
+          {
+            "id": "distinguish-objective-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What would a fall in Clare’s body weight during decongestion most directly help the team track?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-9"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A possible change in fluid balance alongside the physical examination."
+              },
+              {
+                "id": "option-2",
+                "label": "A direct increase in the percentage ejected by the left ventricle."
+              },
+              {
+                "id": "option-3",
+                "label": "The reduction in long-term mortality attributable to this admission."
+              },
+              {
+                "id": "option-4",
+                "label": "How well the person will tolerate each medicine in the long-term plan."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Short-term weights can help assess fluid change when interpreted with the clinical picture. They do not measure ejection fraction or long-term outcomes."
+          }
+        ]
+      ]
+    }
+  ]
+}

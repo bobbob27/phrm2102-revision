@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-renal-disease-case-2-advanced",
+  "familyId": "phrm2102-renal-disease-case-2",
+  "topicId": "renal-disease",
+  "courseId": "phrm2102",
+  "difficulty": "advanced",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Two kidney tests, two different findings",
+  "sections": [
+    {
+      "scenario": "Kai has three dated reports. On 3 January, during a urinary tract infection, uACR was above range and eGFR was 79 mL/min/1.73 m². Kai was clinically well for the first-morning samples on 3 April and 3 June. Their results are uACR 16 and 18 mg/mmol respectively, and eGFR 81 and 78 mL/min/1.73 m² respectively.",
+      "questions": [
+        {
+          "id": "assess-duration-with-confounder",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Why does the timing of the well samples matter if the first sample is treated as potentially confounded?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The later results cover more than three months because the earlier infection is included by definition."
+            },
+            {
+              "id": "option-2",
+              "label": "The dates are irrelevant because both later eGFR estimates are above 60."
+            },
+            {
+              "id": "option-3",
+              "label": "The two better-controlled results cover only two months and cannot alone document three months of persistent albuminuria."
+            },
+            {
+              "id": "option-4",
+              "label": "The second well sample restarts the period from zero whenever its value is higher."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "If the initial potentially transient result is set aside, the later dated series has only two months of observation."
+        },
+        {
+          "id": "test-stability-claim",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation of the eGFR trend is best supported on this record?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The 81-to-78 change proves rapid progression because it occurred within two months."
+            },
+            {
+              "id": "option-2",
+              "label": "The three estimates are close in magnitude, so the record alone does not demonstrate a clear decline in filtration."
+            },
+            {
+              "id": "option-3",
+              "label": "Filtration has improved because the most recent uACR is higher."
+            },
+            {
+              "id": "option-4",
+              "label": "The earlier urine infection invalidates all subsequent filtration estimates."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "The results do not show a sustained large or consistent fall. Albuminuria requires its own assessment."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-next-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which evidence would most directly establish a longer record of the abnormal urine finding without relying on the infection sample?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Another above-range first-morning uACR while well, spanning at least three months from the first well result."
+              },
+              {
+                "id": "option-2",
+                "label": "A serum-only result tomorrow using the same laboratory."
+              },
+              {
+                "id": "option-3",
+                "label": "An average of the eGFR and uACR for the three recorded dates."
+              },
+              {
+                "id": "option-4",
+                "label": "A repeat urine ACR taken immediately regardless of symptoms and collection conditions."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "The useful addition is a comparable later urine result over a sufficient interval."
+          },
+          {
+            "id": "distinguish-risk-despite-preserved-filtration",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What clinical information would be lost by summarising Kai’s records as “eGFR above 60” alone?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The calculated filtration estimate is likely to be understated in every visit."
+              },
+              {
+                "id": "option-2",
+                "label": "The serial urine evidence of albumin loss and its separate role in kidney risk assessment."
+              },
+              {
+                "id": "option-3",
+                "label": "The exact cause of an eGFR above 60."
+              },
+              {
+                "id": "option-4",
+                "label": "The laboratory definition of serum creatinine."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "Urinary albumin provides information about kidney damage and progression risk that is not captured by eGFR alone."
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The GP obtains an archived result from 10 February. The lab confirms it was a comparable first-morning uACR of 15 mg/mmol from a visit when Kai was well. The same archive also imports a serum creatinine from that date, but there is no eGFR estimate on the archived report.",
+      "questions": [
+        {
+          "id": "incorporate-archived-well-result",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What does the archived urine result add to the evidence when the January infection sample is set aside?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The ratios now establish a decline in filtration independent of the serum results."
+            },
+            {
+              "id": "option-2",
+              "label": "The archived result establishes that the January infection caused the later ratios."
+            },
+            {
+              "id": "option-3",
+              "label": "The duration is unchanged because the February result was entered into this record after June."
+            },
+            {
+              "id": "option-4",
+              "label": "The high ratios during well visits now span more than three months."
+            }
+          ],
+          "accepted": [
+            [
+              "option-4"
+            ]
+          ],
+          "explanation": "The comparable urine values from February to June support persistence beyond three months without including the January result."
+        },
+        {
+          "id": "prepare-evidence-summary",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which handover about the two types of archived evidence is supported?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The February uACR contributes to the albuminuria record. The February serum result is a separate measurement."
+            },
+            {
+              "id": "option-2",
+              "label": "The February serum result supplies a third urine time point, regardless of the urine report."
+            },
+            {
+              "id": "option-3",
+              "label": "Together the results confirm that the January infection caused the albuminuria."
+            },
+            {
+              "id": "option-4",
+              "label": "The February serum concentration can replace the affected January urine result in the trend."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "The dated uACR is comparable with the urine results. The serum concentration is a different measurement."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "prevent-false-equivalence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "A draft summary merges the addendum’s serum creatinine with the urine ACR entry. Why is this misleading?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Urine ACR uses serum creatinine as its denominator only when collected on the same day."
+              },
+              {
+                "id": "option-2",
+                "label": "Urine ACR uses urine creatinine as its denominator. A separate serum concentration is not part of that urine measurement."
+              },
+              {
+                "id": "option-3",
+                "label": "The two laboratory measures have the same units but opposite clinical meanings."
+              },
+              {
+                "id": "option-4",
+                "label": "A serum creatinine can be converted into urine ACR after adjusting for time since symptoms resolved."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "The denominator of uACR is measured from the urine specimen."
+          },
+          {
+            "id": "isolate-updated-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "A colleague suggests the February report establishes the cause of the urine findings. Which response best reflects what the archive adds?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "It confirms an infection was present at all three well visits."
+              },
+              {
+                "id": "option-2",
+                "label": "It establishes the primary cause because the first well result was lower than the other two."
+              },
+              {
+                "id": "option-3",
+                "label": "It supports a longer series of above-range results without establishing the underlying cause."
+              },
+              {
+                "id": "option-4",
+                "label": "It proves the albuminuria was caused by declining filtration because the samples were drawn months apart."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Comparable dated results support persistence. They do not establish the underlying cause."
+          }
+        ]
+      ]
+    }
+  ]
+}

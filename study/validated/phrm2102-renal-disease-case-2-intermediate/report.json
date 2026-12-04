@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "4e1fa0499e71806226afbccc8e4b58900e8b5ac4903e416797a66a41da38252e",
+  "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-kai-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "4e1fa0499e71806226afbccc8e4b58900e8b5ac4903e416797a66a41da38252e",
+    "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-kai-intermediate",
+    "answers": [
+      {
+        "questionId": "interpret-concurrent-infection",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Urinary tract infection can temporarily increase uACR. The initial finding should be interpreted alongside follow-up samples collected under better-controlled conditions."
+      },
+      {
+        "questionId": "account-for-recent-exertion",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Kidney Health Australia lists heavy exercise within the preceding day as a contributor to transient uACR elevation. A first-morning sample can still be affected."
+      },
+      {
+        "questionId": "separate-markers-in-present-visit",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "eGFR estimates filtration and uACR measures a separate urine marker of possible kidney damage that warrants confirmation."
+      },
+      {
+        "questionId": "identify-time-limited-albuminuria",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A normal repeat is compatible with a transient initial rise while Kai had a UTI. It does not alone identify what caused the first result."
+      },
+      {
+        "questionId": "verify-measured-trends",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The measured uACR fell from 11 to 5 mg/mmol and was still flagged above range. There is no repeat eGFR to compare."
+      },
+      {
+        "questionId": "avoid-premature-chronic-classification",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The two dates are four weeks apart. That is shorter than the three months used to establish chronicity of an abnormal kidney marker."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A UTI and recent heavy exercise can each raise uACR transiently. The shorter comparison shows measured uACR fell but remains above range. No repeat eGFR is available and the interval is too short to establish chronicity."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case concerns interpretation of tests rather than selection of a medicine or a treatment indication."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The above-range urine results warrant GP follow-up with appropriately collected repeat testing. The short interval, possible temporary influences and absence of a repeat filtration estimate do not establish a chronic diagnosis, progressive fall in filtration or urgent referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates the temporary influences from what each measurement directly shows. A hypothetical normal repeat would support a transient elevation without proving a cause."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "First-morning collection does not exclude the prior evening’s exercise effect. The alternatives are distinguished by the available measurements, units, dates and qualifying circumstances."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of kidney injury and disease supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Kidney Health Australia’s CKD handbook fifth edition. Its urine ACR section lists UTI and heavy exercise within 24 hours and describes evidence of persistence over three months."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-concurrent-infection",
+    "account-for-recent-exertion",
+    "separate-markers-in-present-visit",
+    "identify-time-limited-albuminuria",
+    "verify-measured-trends",
+    "avoid-premature-chronic-classification"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-kai-intermediate-recheck",
+      "score": 9.6,
+      "reasoning": "Verified infection and exercise influences, actual dates, and interpretation of both reports."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-kai-intermediate-recheck",
+      "score": 9.1,
+      "reasoning": "Dated comparisons, combined test context and distinct inference after follow-up."
+    }
+  }
+}

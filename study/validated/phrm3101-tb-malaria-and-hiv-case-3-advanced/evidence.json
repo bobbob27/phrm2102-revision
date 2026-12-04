@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "courseId": "phrm3101",
+  "topicId": "tb-malaria-and-hiv",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
+  "sources": [
+    {
+      "id": "course-profile",
+      "type": "course",
+      "title": "UQ PHRM3101 course profile",
+      "edition": "Semester 1, 2026",
+      "locator": "Learning outcomes and learning activities",
+      "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM3101-20151-7620",
+      "verifiedOn": "2026-12-04",
+      "notes": "Public course context for this independent study exercise."
+    },
+    {
+      "title": "Malarone Australian Product Information",
+      "url": "https://medsinfo.com.au/api/documents/Malarone_PI?format=pdf",
+      "locator": "Sections 2, 4.4 and 4.5, composition and rifampicin interaction",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "title": "Coumadin Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/coumadin",
+      "locator": "Sections 4.2 and 4.4, INR and anticoagulant response",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    }
+  ]
+}
