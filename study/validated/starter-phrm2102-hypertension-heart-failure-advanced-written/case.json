@@ -1,111 +1,180 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-advanced-written",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-written",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "advanced",
   "format": "written",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "The old tablet is still in the pack",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "A signed cardiology plan for Parker places sacubitril/valsartan after the discontinuation of ramipril. A hospital chart records the last known administered ramipril dose as Monday at 8 am. Parker also has a pack from home that lists ramipril. The trainee cannot tell whether it was used after the hospital administration.",
       "questions": [
         {
-          "id": "what-conversion",
+          "id": "compare-two-exposure-sources",
           "type": "written",
-          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
-          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
           "marks": 2,
+          "prompt": "Why is the recorded hospital dose a useful starting point but an insufficient endpoint for the switch review?",
+          "modelAnswer": "It establishes a known administration. Later ramipril use from the home pack remains possible and could move the time from which the interval is counted.",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
           "points": [
             {
-              "description": "Identifies angiotensin I as the substrate.",
+              "description": "Explains that the chart confirms an administration.",
               "marks": 1
             },
             {
-              "description": "Identifies angiotensin II as the product.",
+              "description": "Identifies the unverified later exposure as relevant to the timing.",
               "marks": 1
             }
-          ],
-          "sources": [
-            "course-profile",
-            "tritace-pi"
           ]
         },
         {
-          "id": "active-form",
+          "id": "clinical-risk-with-uncertain-onset",
           "type": "written",
-          "prompt": "Name the active metabolite formed from ramipril and the enzyme it inhibits.",
-          "modelAnswer": "The active metabolite is ramiprilat. It inhibits angiotensin-converting enzyme (ACE).",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Names ramiprilat.",
-              "marks": 1
-            },
-            {
-              "description": "Names ACE as the inhibited enzyme.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "What serious safety concern makes an unverified later exposure clinically relevant even if Parker feels well?",
+          "modelAnswer": "Overlap of the ACE inhibitor with sacubitril/valsartan may increase the risk of angioedema. No symptoms now do not establish the two can overlap safely.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies the angioedema concern from overlapping exposure.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "separate-fill-information",
+            "type": "written",
+            "marks": 2,
+            "prompt": "Parker’s older documentation only lists both product names. How would you use the signed plan and the home pack differently in your reconciliation?",
+            "modelAnswer": "The signed plan records intended prescribing. The home pack shows possible access to the older medicine, which should be checked against actual use.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies the signed plan as evidence of intent.",
+                "marks": 1
+              },
+              {
+                "description": "Identifies the home pack as evidence of possible exposure that requires verification.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "overlap-versus-dose-size",
+            "type": "written",
+            "marks": 1,
+            "prompt": "A trainee suggests accepting a possible overlap because the old ramipril tablet is a low strength. Explain why that is inconsistent with the cited Product Information.",
+            "modelAnswer": "The overlap restriction concerns use of an ACE inhibitor, including a low-strength tablet. The Product Information does not give a lower-dose exception.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that strength does not remove the contraindicated overlap or washout requirement.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "scenario": "The visiting nurse confirms a separate ramipril dose from the home pack on Monday at 9 pm. The first dose of the replacement is charted for Wednesday at 8 am. No replacement dose has yet been given. The responsible prescriber is available to review the plan.",
       "questions": [
         {
-          "id": "lower-aldosterone",
+          "id": "recompute-switch-interval",
           "type": "written",
-          "prompt": "Explain why inhibiting ACE can lower aldosterone secretion.",
-          "modelAnswer": "ACE inhibition reduces angiotensin II formation. With less angiotensin II, there is less stimulation of aldosterone secretion.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Links ACE inhibition to reduced angiotensin II.",
-              "marks": 1
-            },
-            {
-              "description": "Links reduced angiotensin II to lower stimulation of aldosterone secretion.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "What interval would the current schedule leave between the most recent confirmed administration and the first replacement dose?",
+          "modelAnswer": "The current schedule would leave 35 hours, from Monday at 9 pm to Wednesday at 8 am.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Calculates the updated interval as 35 hours.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "bradykinin-change",
+          "id": "explain-reconciliation-change",
           "type": "written",
-          "prompt": "Explain what happens to bradykinin breakdown when ACE is inhibited.",
-          "modelAnswer": "ACE helps break down bradykinin. Its inhibition slows that breakdown so bradykinin can increase.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies a role for ACE in breaking down bradykinin.",
-              "marks": 1
-            },
-            {
-              "description": "Explains that breakdown slows when ACE is inhibited.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "How should the chronology be corrected while preserving both the hospital and visiting nurse reports?",
+          "modelAnswer": "Keep both verified events. Identify the later home dose as the most recent exposure so the earlier hospital administration is not mistaken for the last dose.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Retains both administrations and uses the later verified record as the most recent exposure.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "communicate-under-minimum",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What specific discrepancy should be escalated before the transition proceeds?",
+            "modelAnswer": "A confirmed evening dose makes the planned morning dose 35 hours later, below the Product Information minimum. Ask the prescriber to review the schedule.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that the updated exposure places the scheduled first dose within the minimum separation or asks for review of that specific timing.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "prevent-pack-recurrence",
+            "type": "written",
+            "marks": 1,
+            "prompt": "The packing record has now been corrected, but the earlier pack is still in Parker’s home. What should the pharmacist and visiting nurse coordinate before it is used again?",
+            "modelAnswer": "Check the actual pack in the home against the verified instructions and arrange for it to be replaced or reconciled by the responsible team.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies a concrete check, replacement or reconciliation of the pack already supplied, using the verified current instructions.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-advanced-written"
-  }
+  ]
 }

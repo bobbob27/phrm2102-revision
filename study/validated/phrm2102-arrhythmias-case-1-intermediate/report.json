@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "4eca28eec00bf787c6ed49341a9d8abdeb53fce838a96a5fdf58ceb4efe3df84",
+  "evidenceSha256": "65996af7baa970abe3f249bbd26a0c2dc7405a706ce1306dc8ef21738eeef8fc",
+  "verifierId": "codex-final-blind",
+  "runId": "written-pilot-blind-avery-intermediate-1125905b-aa7d-4e22-b27b-afb27be197fa",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "4eca28eec00bf787c6ed49341a9d8abdeb53fce838a96a5fdf58ceb4efe3df84",
+    "evidenceSha256": "65996af7baa970abe3f249bbd26a0c2dc7405a706ce1306dc8ef21738eeef8fc",
+    "verifierId": "codex-final-blind",
+    "runId": "written-pilot-blind-avery-intermediate-1125905b-aa7d-4e22-b27b-afb27be197fa",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The Australian CHA₂DS₂-VA score credits prior stroke two points and documented hypertension one point. AF can be asymptomatic and a sinus-rhythm ECG reflects the observed time."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case preserves the risk-based purpose of anticoagulation and correctly identifies aspirin as an inappropriate substitute for AF-related stroke prevention."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No contraindication determination is asked or implied by the facts."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts do not require assessment of concurrent medicine effects."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The cardiology team retains treatment oversight, and the aspirin suggestion is explicitly raised with the treating team. No independent change is portrayed."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "A symptom-free month, one ECG and the risk history answer distinct questions. A dispensing gap invites review of doses and existing supply. It cannot establish missed doses by itself."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The six points accept equivalent prior-stroke terms, the role of documented hypertension, asymptomatic AF or limits of symptom reports, corroboration of doses and supply, and the specific limitation of aspirin for AF."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular pharmacology and medicines reconciliation. The public profile supports the course mapping."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The National Heart Foundation fact sheet page 1 confirms score factors. The Australian AF guideline supports interpreted ECG and explicitly recommends against antiplatelet therapy for stroke prevention in nonvalvular AF."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-risk-history",
+    "infer-symptoms-with-care",
+    "score-hypertension",
+    "state-review-evidence",
+    "separate-date-specific-finding",
+    "separate-antiplatelet-substitute"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-avery-intermediate",
+      "score": 9.7,
+      "reasoning": "Verified each scenario and marking guide against the cited Australian sources and found no material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-avery-intermediate",
+      "score": 9.2,
+      "reasoning": "Independent content review confirmed comparable repeat papers, case-specific questions and coherent marking points."
+    }
+  }
+}

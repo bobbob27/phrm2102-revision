@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "267513ecc3091bd87d87ab25d706700e7a82e84a42b3fca85bced88d161f8dbd",
+  "evidenceSha256": "65996af7baa970abe3f249bbd26a0c2dc7405a706ce1306dc8ef21738eeef8fc",
+  "verifierId": "codex-final-blind",
+  "runId": "written-pilot-blind-avery-introductory-873bb7b6-1fe1-4416-938e-2864cdf1b4c8",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "267513ecc3091bd87d87ab25d706700e7a82e84a42b3fca85bced88d161f8dbd",
+    "evidenceSha256": "65996af7baa970abe3f249bbd26a0c2dc7405a706ce1306dc8ef21738eeef8fc",
+    "verifierId": "codex-final-blind",
+    "runId": "written-pilot-blind-avery-introductory-873bb7b6-1fe1-4416-938e-2864cdf1b4c8",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "An AF-associated atrial clot can embolise and obstruct the cerebral arterial supply. Rhythm treatment can improve symptoms. A clinically interpreted ECG or rhythm trace identifies the rhythm during recording."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case accurately separates the symptom and rhythm goal from embolic stroke prevention in nonvalvular AF."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No contraindication determination is asked or implied by the facts."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts do not require assessment of concurrent medicine effects."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The exercise takes place within the treating team's existing care and asks for explanation, symptoms and evidence. There is no reported deterioration or proposed treatment change that requires an additional referral step."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Palpitation burden, function and rhythm documentation serve distinct purposes. The stroke mechanism correctly links cardiac embolisation to obstruction of cerebral circulation."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four marking guides credit equivalent language. The symptom measure may vary, and either an ECG or an appropriately interpreted rhythm tracing answers the evidence prompt."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular pharmacology and medicines reconciliation. The public profile supports the course mapping."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian AF guideline supports ECG confirmation and rhythm management. The National Heart Foundation fact sheet and AF guideline support AF-related thromboembolic prevention."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-treatment-objective",
+    "explain-clot-goal",
+    "choose-rhythm-evidence",
+    "separate-drug-goals"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-avery-introductory",
+      "score": 9.7,
+      "reasoning": "Verified each scenario and marking guide against the cited Australian sources and found no material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-avery-introductory",
+      "score": 9.2,
+      "reasoning": "Independent content review confirmed comparable repeat papers, case-specific questions and coherent marking points."
+    }
+  }
+}

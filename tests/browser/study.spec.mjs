@@ -133,3 +133,31 @@ test('the release keeps study entry points and omits consultation and draft rout
     await expect(page.locator('.study-question legend').first()).not.toHaveText(firstQuestion);
   }
 });
+
+test('a reviewed case keeps its family across difficulty and uses catalogue lookup only where authored', async ({ page }) => {
+  await page.goto(release + '/case-studies.html?course=phrm2102');
+  await select(page, 'Topic', 'hypertension-heart-failure');
+  await select(page, 'Difficulty', 'introductory');
+  await select(page, 'Question format', 'selection');
+  await select(page, 'Case study', 'phrm2102-hypertension-heart-failure-case-2-introductory');
+  await select(page, 'Difficulty', 'intermediate');
+  await expect(page.getByLabel('Case study')).toHaveValue('phrm2102-hypertension-heart-failure-case-2-intermediate');
+  await getButton(page, 'Start case study').click();
+
+  const lookup = page.getByRole('group', { name: /^Q1/ });
+  const fixed = page.getByRole('group', { name: /^Q2/ });
+  await expect(lookup.getByRole('searchbox', { name: 'Search medicines' })).toBeVisible();
+  await expect(fixed.getByRole('searchbox')).toHaveCount(0);
+  await expect(fixed.getByRole('combobox')).toHaveCount(0);
+  await lookup.getByRole('searchbox').fill('empag');
+  await lookup.getByRole('radio', { name: 'Empagliflozin', exact: true }).check();
+
+  await getButton(page, 'Continue to follow-up').click();
+  await getButton(page, 'Review and mark').click();
+  await getButton(page, 'Show marking guide').click();
+  await expect(page.getByText('Selection score · 1 of 3 marks')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Jardiance Australian Product Information' }).first()).toBeVisible();
+  await getButton(page, 'New questions on this case').click();
+  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await expect(page.getByRole('group', { name: /lack of a diabetes diagnosis/ })).toBeVisible();
+});

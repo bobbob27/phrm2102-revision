@@ -1,119 +1,316 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-advanced-selection",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-selection",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "advanced",
   "format": "selection",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "When a COPD inhaler changes",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Arden is stable at a COPD medication review. A new prescription is written for Anoro Ellipta but the device has not yet been supplied. The earlier chart notes bloating after dairy foods without allergy assessment. A separate record references a childhood allergic reaction without naming the food.",
       "questions": [
         {
-          "id": "which-lama",
-          "type": "medicine",
-          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
-          "choices": [
-            "salbutamol",
-            "ipratropium",
-            "tiotropium",
-            "budesonide"
+          "id": "distinguish-allergy-from-intolerance",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What is the useful distinction when checking the relevance of the reported dairy symptoms?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Digestive symptoms alone establish a severe immune reaction to milk protein."
+            },
+            {
+              "id": "option-2",
+              "label": "A food history is irrelevant to an inhaled medicine even when it contains an excipient derived from milk."
+            },
+            {
+              "id": "option-3",
+              "label": "Clarify whether the records describe lactose intolerance or a genuine milk protein allergy, since the product warning concerns the latter."
+            },
+            {
+              "id": "option-4",
+              "label": "A comment about dairy establishes that every powder inhaler contains the same excipients."
+            }
           ],
           "accepted": [
             [
-              "tiotropium"
+              "option-3"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi",
-            "copd-standard"
-          ]
+          "explanation": "Lactose intolerance and milk protein allergy are separate histories. The exact product and allergy evidence matter."
         },
         {
-          "id": "which-process",
-          "type": "process",
-          "prompt": "Which card describes the direct effect on airway smooth muscle when the long-acting antimuscarinic in this case blocks muscarinic receptors?",
-          "choices": [
-            "airway-inflammation",
-            "airway-tone"
+          "id": "choose-product-excipient-source",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which source can establish the relevant excipients for the exact prescribed product?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "A patient’s recalled recipe for dairy-free foods."
+            },
+            {
+              "id": "option-2",
+              "label": "The current Australian Product Information for Anoro Ellipta."
+            },
+            {
+              "id": "option-3",
+              "label": "The Australian Product Information for any medicine with the same inhaler casing."
+            },
+            {
+              "id": "option-4",
+              "label": "An older general COPD symptom diary."
+            }
           ],
           "accepted": [
             [
-              "airway-tone"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium limits muscarinic-mediated airway smooth-muscle contraction and promotes bronchodilation.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi"
-          ]
+          "explanation": "The exact Australian Product Information documents composition and relevant contraindications."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "distinguish-product-and-device",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Why should the pharmacist retain the full product name when asking the treating team to review the allergy history?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Different prescriptions delivered through similar devices can have different active ingredients and excipients."
+              },
+              {
+                "id": "option-2",
+                "label": "Any device name alone fixes the active ingredients and all excipients."
+              },
+              {
+                "id": "option-3",
+                "label": "The brand label guarantees Arden had the same allergy documentation at the time of the earlier reaction."
+              },
+              {
+                "id": "option-4",
+                "label": "Once COPD is confirmed, the distinction between formulations is irrelevant."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Product composition and formulation cannot be established from device appearance alone."
+          },
+          {
+            "id": "establish-childhood-food-history",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which information from the childhood record would most directly help decide whether it is relevant to the contraindication?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The exact food or ingredient involved and the symptoms, severity and timing of the event."
+              },
+              {
+                "id": "option-2",
+                "label": "Whether the original record was printed, regardless of content."
+              },
+              {
+                "id": "option-3",
+                "label": "Whether Arden had already received a COPD diagnosis at the same age."
+              },
+              {
+                "id": "option-4",
+                "label": "Whether a family member avoided dairy for personal preference."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "A specific verified trigger and reaction history can clarify relevance to the formulation’s milk protein warning."
+          }
+        ]
       ]
     },
     {
-      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "scenario": "The GP supplies an allergy specialist’s letter confirming severe milk protein allergy. The Anoro prescription remains unfilled, and Arden has no acute symptoms.",
       "questions": [
         {
-          "id": "which-saba",
-          "type": "medicine",
-          "prompt": "Which listed medicine is a short-acting beta₂ agonist?",
-          "choices": [
-            "ipratropium",
-            "tiotropium",
-            "salbutamol",
-            "budesonide"
-          ],
-          "accepted": [
-            [
-              "salbutamol"
-            ]
-          ],
+          "id": "use-confirmed-contraindication",
+          "type": "choice",
           "count": 1,
           "marks": 1,
-          "explanation": "Salbutamol is the short-acting beta₂ agonist among these options.",
+          "prompt": "Which conclusion should the pharmacist bring to the prescriber before the prescription is supplied?",
           "sources": [
             "course-profile",
-            "copd-standard"
-          ]
-        },
-        {
-          "id": "which-antimuscarinics",
-          "type": "medicine",
-          "prompt": "Select the two muscarinic antagonists, one short-acting and one long-acting.",
-          "choices": [
-            "tiotropium",
-            "budesonide",
-            "ipratropium",
-            "salbutamol"
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The old digestive symptoms rule out the confirmed protein allergy."
+            },
+            {
+              "id": "option-2",
+              "label": "The named presentation is contraindicated with severe milk protein allergy and needs prescriber review."
+            },
+            {
+              "id": "option-3",
+              "label": "Since the device is inhaled, the allergy applies only to medicines swallowed whole."
+            },
+            {
+              "id": "option-4",
+              "label": "The last COPD symptom score is sufficient to assess whether the confirmed food allergy matters."
+            }
           ],
           "accepted": [
             [
-              "tiotropium",
-              "ipratropium"
+              "option-2"
             ]
           ],
-          "count": 2,
-          "marks": 2,
-          "explanation": "Tiotropium is long-acting and ipratropium is short-acting. This is a comparison of medicine classes, not a combined regimen.",
+          "explanation": "The exact Product Information contraindicates use with severe milk protein allergy. The treating team reviews the planned therapy."
+        },
+        {
+          "id": "record-character-of-allergy",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What information belongs in the reconciled record to avoid repeating the original misunderstanding?",
           "sources": [
             "course-profile",
-            "copd-standard"
-          ]
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "A summary that flags a verified severe milk protein allergy and identifies the specialist letter."
+            },
+            {
+              "id": "option-2",
+              "label": "A general “dairy symptoms” label that leaves the type and source undocumented."
+            },
+            {
+              "id": "option-3",
+              "label": "A record of the product’s dose with no food-allergy information."
+            },
+            {
+              "id": "option-4",
+              "label": "A note that the allergy was presumed from the age when COPD was diagnosed."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "The verified allergy and its source are relevant to future product decisions."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "interpret-prerelease-risk",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What can the team say about the new device as a possible explanation for Arden’s historical food reactions?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The shared presence of milk protein establishes the device as the historical culprit."
+              },
+              {
+                "id": "option-2",
+                "label": "The diagnosis shows an adverse reaction to the same active bronchodilator years before it was prescribed."
+              },
+              {
+                "id": "option-3",
+                "label": "This is a safety risk for the planned prescription. Arden has had no exposure to the proposed device in the case."
+              },
+              {
+                "id": "option-4",
+                "label": "The planned prescription establishes sensitivity to both active ingredients."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "A prospective contraindication does not show that a product never used caused a prior event."
+          },
+          {
+            "id": "prioritise-safe-alternative-assessment",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What would the treating team need to assess when considering a different maintenance product?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Whether an acceptable COPD medicine is available in a compatible formulation and whether Arden can use its device."
+              },
+              {
+                "id": "option-2",
+                "label": "Whether the replacement has the same coloured mouthpiece as the prescribed inhaler."
+              },
+              {
+                "id": "option-3",
+                "label": "Whether the alternative must contain the same excipients to produce the same therapeutic effect."
+              },
+              {
+                "id": "option-4",
+                "label": "Whether to rely only on the active ingredient without checking the alternate delivery device."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Suitability depends on the therapeutic aim, product formulation and ability to use the device."
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-advanced-selection"
-  }
+  ]
 }

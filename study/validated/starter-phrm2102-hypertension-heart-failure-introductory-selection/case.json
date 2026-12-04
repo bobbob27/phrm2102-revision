@@ -1,68 +1,149 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-introductory-selection",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-selection",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "introductory",
   "format": "selection",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Reading the heart failure medicine plan",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Ben was treated for congestion due to heart failure with reduced ejection fraction. The current review records that Ben is stable. Furosemide helped reduce fluid-related symptoms. The cardiology plan now records Bicor as part of the long-term regimen.",
       "questions": [
         {
-          "id": "which-ace",
-          "type": "medicine",
-          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
-          "choices": [
-            "atenolol",
-            "ramipril",
-            "candesartan",
-            "spironolactone"
-          ],
-          "accepted": [
-            [
-              "ramipril"
-            ]
-          ],
+          "id": "reconcile-brand",
+          "type": "medicine-lookup",
           "count": 1,
           "marks": 1,
-          "explanation": "Ramipril is the ACE inhibitor among the options.",
+          "prompt": "Find the generic name for the additional medicine in this chart.",
+          "accepted": [
+            [
+              "bisoprolol"
+            ]
+          ],
+          "explanation": "Bicor contains bisoprolol.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-2"
           ]
         },
         {
-          "id": "which-system",
-          "type": "process",
-          "prompt": "Which process card covers the overall hormonal pathway linking renin, angiotensin II and aldosterone?",
-          "choices": [
-            "renin-angiotensin-aldosterone-system",
-            "cardiac-beta-receptors",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "interpret-exertional-change",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which observation would best help assess whether Ben’s usual activities became easier after the admission?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Total calendar days since the last imaging appointment."
+            },
+            {
+              "id": "option-2",
+              "label": "Distance walked before needing to stop on the same level route."
+            },
+            {
+              "id": "option-3",
+              "label": "The daily dose printed in the original discharge letter."
+            },
+            {
+              "id": "option-4",
+              "label": "The latest home scale measurement on its own."
+            }
           ],
           "accepted": [
             [
-              "renin-angiotensin-aldosterone-system"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "The renin–angiotensin–aldosterone system is the named pathway.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "A functional measure tied to Ben’s usual activity helps assess a change in day-to-day limitation."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "identify-medicine-objective",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which explanation best describes why the cardiologist may prescribe an evidence-based beta blocker once Ben is stable?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "To replace any medicine used for acute fluid relief."
+              },
+              {
+                "id": "option-2",
+                "label": "To make the echo report reflect a different method of measurement."
+              },
+              {
+                "id": "option-3",
+                "label": "As part of treatment that can improve outcomes over time in suitable people with HFrEF."
+              },
+              {
+                "id": "option-4",
+                "label": "To reduce the need to assess blood pressure at future visits."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "An evidence-based beta blocker can improve longer-term HFrEF outcomes. Diuretic treatment for congestion has a separate role."
+          },
+          {
+            "id": "interpret-pulse-effect",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which change could reflect the direct effect of beta blockade on Ben’s heart?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A lower resting heart rate."
+              },
+              {
+                "id": "option-2",
+                "label": "A direct increase in LDL concentration as a marker of receptor binding."
+              },
+              {
+                "id": "option-3",
+                "label": "A higher resting heart rate caused by activating beta-1 receptors."
+              },
+              {
+                "id": "option-4",
+                "label": "A rapid fall in blood glucose proving the medicine reached the heart."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Blocking cardiac beta receptors can slow the heart rate."
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-introductory-selection"
-  }
+  ]
 }

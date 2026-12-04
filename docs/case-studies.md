@@ -16,6 +16,6 @@ The operator generates and verifies cases before they reach the site. The studen
 
 ## Case bank status
 
-The release manifest is the source of truth for the cases in a build. The picker lists topics, difficulty levels and formats with reviewed cases. Earlier starter records have one paper each. Revised and expanded records carry distinct papers for repeat attempts. The review screen links directly to unanswered questions.
+The release manifest is the source of truth for the cases in a build. The picker lists the topics, difficulty levels and formats available in the reviewed bank. The reviewed papers for each case cycle when a learner starts again. The review screen links directly to unanswered questions.
 
 Cloudflare authenticated the model metadata request. Live generation returned HTTP 400 with schema mode and reached the local deadline with JSON mode. The site serves reviewed cases from the built question bank. A successful live Cloudflare generation still needs verification.

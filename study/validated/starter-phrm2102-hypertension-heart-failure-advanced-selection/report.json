@@ -1,99 +1,153 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "0c3be4cb4c36c0cac32d43fc8feb305e94d2b74c5acc3be3d615f6b7daf1bf72",
-  "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "cdf5321a61a03e2bdb445e33ce12adfd684f3102750285c10f70dfe99ffdf731",
+  "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+  "verifierId": "codex-selection-pilot-blind-verifier",
+  "runId": "codex-selection-pilot-blind-verifier/2026-12-05/ben-advanced/1b757971-99fd-4f87-b8eb-3ae8d192614d",
   "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "0c3be4cb4c36c0cac32d43fc8feb305e94d2b74c5acc3be3d615f6b7daf1bf72",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "cdf5321a61a03e2bdb445e33ce12adfd684f3102750285c10f70dfe99ffdf731",
+    "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+    "verifierId": "codex-selection-pilot-blind-verifier",
+    "runId": "codex-selection-pilot-blind-verifier/2026-12-05/ben-advanced/1b757971-99fd-4f87-b8eb-3ae8d192614d",
     "answers": [
       {
-        "questionId": "which-ace",
+        "questionId": "classify-dose-evidence",
         "choices": [
           [
-            "ramipril"
+            "option-1"
           ]
         ],
-        "reasoning": "Tritace PI sections 1 and 5.1 identify ramipril as the active ingredient and describe ACE inhibition via its active metabolite ramiprilat. The catalogue lists atenolol as a beta blocker, candesartan as an angiotensin receptor blocker and spironolactone as a mineralocorticoid receptor antagonist."
+        "reasoning": "To align symptoms with actual exposure, establish the time and dose taken before each dated observation. A prescription or dispensing record describes intent or supply, not ingestion on the day."
       },
       {
-        "questionId": "which-system",
+        "questionId": "use-baseline-versus-followup",
         "choices": [
           [
-            "renin-angiotensin-aldosterone-system"
+            "option-2"
           ]
         ],
-        "reasoning": "The catalogue names this pathway for the components in the prompt. Tritace PI section 5.1 explains how ACE-generated angiotensin II stimulates aldosterone secretion in this system. The receptor, reflex and natriuretic peptide cards are different processes."
+        "reasoning": "A measured fall needs comparable heart-rate measurements on both sides of a verified exposure change. A single later pulse, other vital signs or unmeasured fatigue cannot establish that change."
       },
       {
-        "questionId": "which-product",
+        "questionId": "interpret-pack-discrepancy",
         "choices": [
           [
-            "angiotensin-ii"
+            "option-3"
           ]
         ],
-        "reasoning": "Tritace PI section 5.1 identifies angiotensin II as the peptide that ACE produces from angiotensin I. Aldosterone is a downstream adrenal steroid hormone and the other cards represent distinct physiological processes."
+        "reasoning": "The strength and number of tablets actually taken determine the dose. Compare this patient history with verified instructions. Existing stock, labels and average counts do not specify the dose on either day."
       },
       {
-        "questionId": "which-breakdown",
+        "questionId": "separate-prognosis-from-tolerance",
         "choices": [
           [
-            "ace-bradykinin"
+            "option-1"
           ]
         ],
-        "reasoning": "Tritace PI section 5.1 describes ACE (kininase II) as one contributor to bradykinin degradation. Blockade reduces ACE-mediated breakdown, which the ACE and bradykinin card addresses."
+        "reasoning": "Symptoms and observations at actual doses help assess individual tolerability. Heart-failure outcome trials support long-term benefit at the population level, without guaranteeing an individual prognosis or dose tolerance."
+      },
+      {
+        "questionId": "detect-unmatched-pulse-comparison",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A resting pulse and a pulse just after a brisk walk are different measurements. Retain and label both. They cannot isolate a resting heart-rate effect even when actual doses are known."
+      },
+      {
+        "questionId": "choose-functional-followup",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Time to symptoms on comparable activities is a functional comparison. Recording timing and dose helps distinguish exertion differences from possible changes in tolerability."
+      },
+      {
+        "questionId": "preserve-data-limitation",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The new verification resolves the dose uncertainty. Differences in the activities and the timing or conditions of measurement remain and belong with the observations."
+      },
+      {
+        "questionId": "attribute-with-concurrent-evidence",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "A concurrent illness could also contribute to symptoms. It should be considered with other evidence and timing without excluding a medicine or heart failure contribution by assumption."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-ben-advanced",
+      "score": 9.7,
+      "reasoning": "Verified the medicine and clinical claims against the cited Australian guideline and product information. No material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-ben-advanced",
+      "score": 9.1,
+      "reasoning": "Reviewed both forms for equal marks, distinct decisions, supported keys and answer cues. No material blocker."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Ramipril is the sole ACE inhibitor among the four options. The renin–angiotensin–aldosterone system is the specific pathway covering renin, angiotensin II and aldosterone. Angiotensin II is the named peptide produced from angiotensin I by ACE. The ACE and bradykinin card describes why inhibition slows ACE-mediated bradykinin breakdown."
+      "reasoning": "Verified actual dose and timing can anchor the diary. Exposure verification cannot make a resting and post-walk pulse equivalent or eliminate different activity demands. A concurrent illness can also contribute. Trial outcomes and Ben’s individual tolerance are different decision inputs."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Tritace PI section 4.1 supports ramipril’s hypertension indication in the adult fictional scenario. The prescriber has already selected the drug class and the exercise asks for identification or pharmacology."
-    },
-    "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The fictional chart asks for class identification and mechanism. There is no new-treatment decision or contraindication claim to assess."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "The medicines shown are class-identification choices. The scenario gives no concurrent medicine regimen or interaction claim."
+      "reasoning": "The Australian consensus supports an evidence-based beta blocker as part of chronic HFrEF care. The items evaluate an established regimen, without introducing an indication or claiming a fixed benefit for Ben."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "This is an adult revision tutorial about a GP’s existing treatment plan. There are no symptoms, examination findings or referral decisions in the supplied chart."
+      "reasoning": "The HFrEF team is already handling the recent titration and diary review. The findings guide that assessment, and the questions give no acute signs that require a separate escalation decision."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case keeps medicine identification grounded in the prescriber’s chosen class. The ACE pathway prompts distinguish the direct angiotensin I conversion from downstream aldosterone secretion and the separate bradykinin breakdown pathway where relevant."
+      "reasoning": "The two forms check actual dose, evidence for a measured trend, individual versus trial outcomes, comparable activity or pulse measurements, evidence limitations and a competing illness."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set."
+      "reasoning": "All eight independent sets match. Verified instructions, stock and records can support reconciliation; only actual timed intake supports the dose comparison. Rest and exercise values can be retained with conditions documented."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This record assesses an existing regimen or its evaluation without presenting a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The assessed concept is the medicine role, tolerability, device or documentation rather than a drug–drug interaction."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM2102 learning outcome 1 and cardiovascular learning activities cover the physiology and pharmacology used here. The exercise uses its own marking points."
+      "reasoning": "UQ PHRM2102 Semester 2, 2026 covers cardiovascular pharmacology and related medication review. The case uses its own practice key."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 2, 2026 UQ PHRM2102 profile and Tritace Australian Product Information revised 19 June 2026. The profile’s LO1 and cardiovascular learning activities establish scope. The PI’s sections 1 and 5.1 support the drug and mechanism claims. Section 4.1 corroborates the hypertension indication in the scenario."
+      "reasoning": "The UQ PHRM2102 profile supports cardiovascular pharmacology and medicine review. The Australian HFrEF pharmacological consensus supports outcome-proven beta blockers. Bicor PI sections 1, 2, 4.1, 4.2, 4.4, 4.8 and 5.1 corroborate the product, indication, planned titration, monitoring, possible fatigue and beta-1 mechanism."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-ace",
-    "which-system",
-    "which-product",
-    "which-breakdown"
+    "classify-dose-evidence",
+    "use-baseline-versus-followup",
+    "interpret-pack-discrepancy",
+    "separate-prognosis-from-tolerance",
+    "detect-unmatched-pulse-comparison",
+    "choose-functional-followup",
+    "preserve-data-limitation",
+    "attribute-with-concurrent-evidence"
   ]
 }

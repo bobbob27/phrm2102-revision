@@ -1,61 +1,78 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "9a2cc945a368b16401594702f71b92eea3ac73b1209bbc9d8a8fb73c6eeb8d94",
-  "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
-  "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "caseSha256": "e56579fcdca70853ab4133f01ddd55c2d17fd435bf96f97e3a25711bed47123f",
+  "evidenceSha256": "870f9cefd0683c0b01cbd914df633d422e0b73a86ba51a050a5f8f7f97b94168",
+  "verifierId": "codex-final-blind",
+  "runId": "written-pilot-blind-parker-intermediate-4c1269d4-2f8d-4b05-abc9-448aebc58322",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "9a2cc945a368b16401594702f71b92eea3ac73b1209bbc9d8a8fb73c6eeb8d94",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "e56579fcdca70853ab4133f01ddd55c2d17fd435bf96f97e3a25711bed47123f",
+    "evidenceSha256": "870f9cefd0683c0b01cbd914df633d422e0b73a86ba51a050a5f8f7f97b94168",
+    "verifierId": "codex-final-blind",
+    "runId": "written-pilot-blind-parker-intermediate-4c1269d4-2f8d-4b05-abc9-448aebc58322",
     "answers": []
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "The renin–angiotensin pathway prompt and guide correctly identify angiotensin I as substrate and angiotensin II as the pathway product. The guide identifies ramiprilat and angiotensin-converting enzyme, consistent with Tritace PI section 5.1. The guide correctly links reduced angiotensin II formation with less stimulus for aldosterone secretion."
+      "reasoning": "The interval from Monday 8 am to Tuesday 8 am is 24 hours. It falls below the 36-hour separation from the final ACE-inhibitor administration required by the Australian Entresto Product Information."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Tritace PI section 4.1 supports ramipril’s hypertension indication in the adult fictional scenario. The prescriber has already selected the drug class and the exercise asks for identification or pharmacology."
+      "reasoning": "The hospital or cardiology team is managing a heart-failure transition. The questions concern safe execution of an existing plan and do not infer eligibility from an unspecified heart-failure subtype."
     },
     "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The fictional chart asks for class identification and mechanism. There is no new-treatment decision or contraindication claim to assess."
+      "verdict": "pass",
+      "reasoning": "Entresto Product Information sections 4.3 and 4.5 contraindicate coadministration with ACE inhibitors and specify the minimum separation from the last actual dose."
     },
     "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "The medicines shown are class-identification choices. The scenario gives no concurrent medicine regimen or interaction claim."
+      "verdict": "pass",
+      "reasoning": "The clinically relevant overlap follows the actual active medicines and their pharmacology. The written answers distinguish this from brands and the date the prescription was issued."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "This is an adult revision tutorial about a GP’s existing treatment plan. There are no symptoms, examination findings or referral decisions in the supplied chart."
+      "reasoning": "The responsible treating team verifies the revised first administration time and the pharmacy aligns the pack with the verified instruction. The case appropriately uses the discrepancy to prompt prescriber review."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case keeps medicine identification grounded in the prescriber’s chosen class. The ACE pathway prompts distinguish the direct angiotensin I conversion from downstream aldosterone secretion and the separate bradykinin breakdown pathway where relevant."
+      "reasoning": "Product identification needs a corroborating source. Safe chronology is anchored to confirmed administration. The pack must match the amended orders to prevent the recorded discrepancy from carrying forward."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Ang I and Ang II are equivalent names in context. ACE, its full name, and kininase II identify the same enzyme. An answer can explain reduced adrenal stimulation in its own words."
+      "reasoning": "The rubric allows an original label or packing record, the prescriber or responsible treating team, equivalent explanations of brand versus exposure, and the correct time calculation and escalation. The two escalation marks assess start instruction and pack implementation."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM2102 learning outcome 1 and cardiovascular learning activities cover the physiology and pharmacology used here. The exercise uses its own marking points."
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular pharmacology and medicines reconciliation. The public profile supports the course mapping."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 2, 2026 UQ PHRM2102 profile and Tritace Australian Product Information revised 19 June 2026. The profile’s LO1 and cardiovascular learning activities establish scope. The PI’s sections 1 and 5.1 support the drug and mechanism claims. Section 4.1 corroborates the hypertension indication in the scenario."
+      "reasoning": "Checked Australian Entresto Product Information sections 4.3 and 4.5 and the National Medication Management Plan User Guide pages 10 and 13. These support the timing, interaction, reconciliation sources and recording of follow-up decisions."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "what-conversion",
-    "active-form",
-    "lower-aldosterone"
-  ]
+    "determine-identified-tablet",
+    "why-plan-date-is-not-dose-date",
+    "reconcile-active-repeat",
+    "two-pathways-one-safety-concern",
+    "calculate-documented-gap",
+    "write-neutral-escalation"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-parker-intermediate",
+      "score": 9.8,
+      "reasoning": "Verified each scenario and marking guide against the cited Australian sources and found no material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-parker-intermediate",
+      "score": 9.2,
+      "reasoning": "Independent content review confirmed comparable repeat papers, case-specific questions and coherent marking points."
+    }
+  }
 }

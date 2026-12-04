@@ -1,79 +1,113 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "b5ac4325250525c334f27d383007359f9e7fab8339d606f92ceebebabb4d7b82",
-  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "e8b4ec4546330bb88b8104e41e002a1a64a8cc54ff1b276f069f2081fdbeb381",
+  "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+  "verifierId": "codex-selection-pilot-blind-verifier",
+  "runId": "codex-selection-pilot-blind-verifier/2026-12-05/arden-introductory/215d6f5a-a89c-4bdb-9f83-310c8e2380d9",
   "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "b5ac4325250525c334f27d383007359f9e7fab8339d606f92ceebebabb4d7b82",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "e8b4ec4546330bb88b8104e41e002a1a64a8cc54ff1b276f069f2081fdbeb381",
+    "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+    "verifierId": "codex-selection-pilot-blind-verifier",
+    "runId": "codex-selection-pilot-blind-verifier/2026-12-05/arden-introductory/215d6f5a-a89c-4bdb-9f83-310c8e2380d9",
     "answers": [
       {
-        "questionId": "which-lama",
+        "questionId": "recognise-active-pair",
         "choices": [
           [
-            "tiotropium"
+            "umeclidinium-vilanterol"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI sections 1 and 5.1 identify tiotropium as a long-acting antimuscarinic. The COPD Clinical Care Standard Quality Statement 6, printed page 36, lists ipratropium as a short-acting antimuscarinic and salbutamol as a short-acting beta₂ agonist. Budesonide is an inhaled corticosteroid in the catalogue."
+        "reasoning": "Anoro Ellipta Australian Product Information sections 1 and 2 identify the combination umeclidinium and vilanterol. The catalogue models this exact fixed combination as one entry."
       },
       {
-        "questionId": "which-process",
+        "questionId": "describe-labelled-device",
         "choices": [
           [
-            "airway-tone"
+            "option-1"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI section 5.1 links muscarinic M3 blockade by tiotropium to relaxation of airway smooth muscle. The catalogue card Airway smooth muscle and bronchodilation matches this direct effect."
+        "reasoning": "The specific brand and device name lets a later reviewer check the actual product instructions. Packaging colour, list order and acquisition dates do not identify the delivery device."
+      },
+      {
+        "questionId": "recognise-maintenance-role",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Anoro Ellipta Australian Product Information sections 4.1 and 4.4 describe regular COPD maintenance rather than acute rescue. The separate reliever has a different role in this plan."
+      },
+      {
+        "questionId": "choose-confirmation-of-use",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The COPD Clinical Care Standard Quality Statement 6 recommends observing the person use the actual device. An observed preparation directly answers how Arden prepares it today."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-arden-introductory",
+      "score": 9.7,
+      "reasoning": "Verified the medicine and clinical claims against the cited Australian guideline and product information. No material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-arden-introductory",
+      "score": 9.1,
+      "reasoning": "Reviewed both forms for equal marks, distinct decisions, supported keys and answer cues. No material blocker."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Tiotropium is the sole long-acting muscarinic antagonist among the options. The airway smooth muscle and bronchodilation card reflects the direct effect of airway muscarinic blockade."
+      "reasoning": "Anoro Ellipta contains umeclidinium and vilanterol and is used for regular COPD maintenance. The exact product and device drive device-specific coaching. Observing preparation directly checks what Arden does."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
-    },
-    "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+      "reasoning": "Anoro Ellipta PI sections 4.1 and 4.4 support maintenance bronchodilation in adults with COPD and distinguish acute treatment, for which Arden’s plan lists a separate reliever."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+      "reasoning": "The pharmacist is reconciling stable COPD treatment and can observe inhaler technique during the review. The situation gives no symptoms or contraindication requiring a separate referral."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The exercise asks learners to identify drug classes or explain the inhaler’s role and mechanism. It distinguishes direct bronchodilation from airway inflammation where applicable and keeps treatment decisions with the prescriber."
+      "reasoning": "The forms distinguish the active-pair lookup, exact device identification, intended maintenance role and observed preparation. They preserve the separate purpose of the reliever."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set."
+      "reasoning": "All four independent sets match, including the single catalogue ID for the two active ingredients. Printed directions can guide an assessment; actual preparation is seen in the demonstration."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This record assesses an existing regimen or its evaluation without presenting a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The assessed concept is the medicine role, tolerability, device or documentation rather than a drug–drug interaction."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+      "reasoning": "UQ PHRM3101 Semester 1, 2026 covers respiratory pharmacology, COPD and respiratory delivery devices. The case uses its own practice key."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+      "reasoning": "The UQ PHRM3101 profile includes COPD and respiratory drug delivery. The COPD Clinical Care Standard Quality Statement 6 supports matching roles and observing technique. Anoro Ellipta PI sections 1–2, 4.1–4.4 and 5.1 support composition, maintenance, device instructions, excipient contraindication and mechanism."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-lama",
-    "which-process"
+    "recognise-active-pair",
+    "describe-labelled-device",
+    "recognise-maintenance-role",
+    "choose-confirmation-of-use"
   ]
 }

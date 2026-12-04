@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-arrhythmias-case-1-intermediate",
+  "familyId": "phrm2102-arrhythmias-case-1",
+  "topicId": "arrhythmias",
+  "courseId": "phrm2102",
+  "difficulty": "intermediate",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Atrial fibrillation after rhythm treatment",
+  "sections": [
+    {
+      "scenario": "Avery’s clinic already manages nonvalvular atrial fibrillation. The GP has documented hypertension and a previous ischaemic stroke. Avery is taking a prescribed anticoagulant and reports no palpitations in the past month. No new ECG has been done.",
+      "questions": [
+        {
+          "id": "identify-risk-history",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Which item in Avery’s history gets two points on the Australian CHA₂DS₂-VA stroke risk score?",
+          "modelAnswer": "A previous stroke gets two points.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies the previous stroke. Accept prior cerebral infarction or an equivalent description.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "infer-symptoms-with-care",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Why would the absence of palpitations be insufficient to document that atrial fibrillation stopped during the entire month?",
+          "modelAnswer": "Atrial fibrillation can occur without noticeable symptoms. Patient recall is not continuous rhythm monitoring.",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies possible asymptomatic episodes or the limits of symptom reports for establishing the ongoing rhythm.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "score-hypertension",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Avery’s blood pressure is controlled today. How should the documented hypertension be treated when calculating the Australian stroke risk score?",
+            "modelAnswer": "It remains a documented risk factor and contributes one point.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Credits the recognised history of hypertension. Accept that it contributes one point, or that a normal recorded pressure does not erase the diagnosis.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "state-review-evidence",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Suppose the pharmacy record shows a dispensing gap. What actual use history should be sought before judging whether Avery missed doses?",
+            "modelAnswer": "Ask which doses Avery actually took and whether a supply already at home covered the gap.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes taken doses from dispensing dates. Accept asking about an existing supply or checking a concrete history of missed doses.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The clinic then obtains an ECG showing sinus rhythm at that visit. Avery asks whether this changes the reason the anticoagulant was originally prescribed. The cardiology team has not changed the treatment plan.",
+      "questions": [
+        {
+          "id": "separate-date-specific-finding",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Explain how the ECG should be used alongside Avery’s stroke risk history when the clinician reviews the plan.",
+          "modelAnswer": "The ECG identifies the rhythm at that visit. The history used to assess thromboembolic risk still needs to be considered separately.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Distinguishes one current rhythm result from the ongoing stroke-risk assessment.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "separate-antiplatelet-substitute",
+            "type": "written",
+            "marks": 1,
+            "prompt": "A relative suggests substituting aspirin to reduce the clot-related stroke risk from atrial fibrillation. What would you flag for the treating team?",
+            "modelAnswer": "Aspirin is an antiplatelet. It is not recommended as a substitute for anticoagulation to prevent AF-related stroke.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies that aspirin is not an equivalent substitute for anticoagulation for this AF indication.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

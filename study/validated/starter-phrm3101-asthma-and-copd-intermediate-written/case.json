@@ -1,90 +1,138 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-intermediate-written",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-written",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "intermediate",
   "format": "written",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "What happened between COPD reviews?",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Mika’s COPD review is scheduled after reporting persistent breathlessness. The repeat collection was delayed by a week. The inhaler was recently changed and a demonstration of the current device has not been recorded. Mika says some days were harder than usual but is stable at the review.",
       "questions": [
         {
-          "id": "how-bronchodilation",
+          "id": "get-specific-use-timeline",
           "type": "written",
-          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
-          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies muscarinic or M3 receptor blockade.",
-              "marks": 1
-            },
-            {
-              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "What would you ask to check whether the late collection affected the number of daily doses Mika took?",
+          "modelAnswer": "Ask whether Mika had any doses left during the week and which days the maintenance medicine was actually taken.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Asks about actual dosing during the week or whether an existing supply covered it.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "maintenance-role",
+          "id": "record-severity-between-visits",
           "type": "written",
-          "prompt": "Explain the role of tiotropium in COPD and whether it is an acute rescue medicine.",
-          "modelAnswer": "It is a long-acting maintenance bronchodilator in COPD. It is not an acute rescue medicine.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies long-acting maintenance.",
-              "marks": 1
-            },
-            {
-              "description": "Separates maintenance from acute rescue.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Give one concrete measure, separate from collection dates, that would help the team compare Mika’s symptom burden between visits.",
+          "modelAnswer": "Compare walking distance to the first breathlessness-related stop on the same route, or use a validated symptom assessment at both visits.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names a reasonably comparable symptom-burden measure or functional activity across visits.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "relate-device-change-to-timeline",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What timing comparison would help assess whether Mika’s breathlessness worsened after first using the new device?",
+            "modelAnswer": "Compare when Mika first used the new device with when the sustained symptom change began.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies actual first use of the replacement device and timing of the new symptom pattern.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "identify-specific-check",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why would seeing someone demonstrate their original inhaler fail to verify use of the replacement?",
+            "modelAnswer": "The preparation or inhalation steps can differ between devices. Mika needs to demonstrate the device in current use.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies that correct technique depends on the specific device.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "scenario": "Mika confirms missing several doses while waiting for the repeat. Mika used the replacement inhaler each day for a week after obtaining it but still felt more breathless than before. An observed demonstration shows a critical technique error, which the pharmacist corrects at the visit.",
       "questions": [
         {
-          "id": "feedback-technique",
+          "id": "explain-why-treatment-judgement-is-premature",
           "type": "written",
-          "prompt": "How could the pharmacist check whether Robin can use the inhaler correctly?",
-          "modelAnswer": "Ask Robin to show how they use the inhaler or an equivalent demonstration device. Check the technique for that device and demonstrate or correct any steps as needed.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Observes Robin demonstrate their technique.",
-              "marks": 1
-            },
-            {
-              "description": "Checks the device-specific steps and demonstrates or gives corrections as needed.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Why do the worse symptoms in the week after supply fail to establish pharmacological failure of the prescribed maintenance medicine?",
+          "modelAnswer": "Daily reported use does not ensure correct delivery. The observed error may have changed exposure, so the clinical team needs to reassess the response after addressing it.",
           "sources": [
             "course-profile",
-            "copd-standard"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Links the specific technique problem with uncertain delivery during the comparison week or explains why reported daily use leaves that question open.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "verify-sustained-technique",
+            "type": "written",
+            "marks": 1,
+            "prompt": "How could the pharmacist check at a later review whether Mika can still perform the corrected step without coaching?",
+            "modelAnswer": "Ask Mika to show how the device is normally prepared and used, without prompting the corrected step.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies a later unaided demonstration of the exact device or another direct check of the corrected step.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-intermediate-written"
-  }
+  ]
 }

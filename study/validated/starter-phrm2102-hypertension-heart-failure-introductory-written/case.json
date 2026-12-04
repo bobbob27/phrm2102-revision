@@ -1,64 +1,95 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-introductory-written",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-written",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "introductory",
   "format": "written",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "The old tablet is still in the pack",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Parker brings a blister pack after a heart-failure admission. The signed discharge letter contains two entries, “ramipril ceased on discharge” and “sacubitril/valsartan to commence after the specified interval”. The blister pack still has the old tablet sealed in one compartment. The team has not yet confirmed what Parker took earlier in the week.",
       "questions": [
         {
-          "id": "what-conversion",
+          "id": "clarify-transported-intent",
           "type": "written",
-          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
-          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies angiotensin I as the substrate.",
-              "marks": 1
-            },
-            {
-              "description": "Identifies angiotensin II as the product.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "How should the two entries be represented when reconciling which medicine is intended to be ongoing?",
+          "modelAnswer": "The new combination is intended to replace ramipril in the plan.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "States that the letter specifies a replacement or switch.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "active-form",
+          "id": "distinguish-remainder-and-exposure",
           "type": "written",
-          "prompt": "Name the active metabolite formed from ramipril and the enzyme it inhibits.",
-          "modelAnswer": "The active metabolite is ramiprilat. It inhibits angiotensin-converting enzyme (ACE).",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Names ramiprilat.",
-              "marks": 1
-            },
-            {
-              "description": "Names ACE as the inhibited enzyme.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Why can a tablet remaining in one compartment not establish Parker’s last dose?",
+          "modelAnswer": "The pack shows what is still present. Earlier doses may have been taken from other compartments or other supplies.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Separates tablets left in the pack from what Parker actually took and when.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "name-switch-risk",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which serious adverse effect is the Product Information concerned about if Parker takes both medicines without the required separation?",
+            "modelAnswer": "Angioedema.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies angioedema. Accept swelling of the lips, tongue or throat when described as the relevant adverse effect.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "find-original-prescriber-record",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which record would clarify whether the old tablet should still appear in Parker’s current blister pack?",
+            "modelAnswer": "The current signed cardiology plan, confirmed with the prescriber or the community pharmacy’s most recent packing instructions.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies the latest verified prescribing or packaging instructions as relevant evidence of the intended regimen.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-introductory-written"
-  }
+  ]
 }

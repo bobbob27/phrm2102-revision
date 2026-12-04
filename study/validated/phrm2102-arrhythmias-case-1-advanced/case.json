@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-arrhythmias-case-1-advanced",
+  "familyId": "phrm2102-arrhythmias-case-1",
+  "topicId": "arrhythmias",
+  "courseId": "phrm2102",
+  "difficulty": "advanced",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Atrial fibrillation after rhythm treatment",
+  "sections": [
+    {
+      "scenario": "Avery is 67 and has nonvalvular atrial fibrillation, a prior ischaemic stroke and treated hypertension. A three-day monitor after catheter ablation recorded no atrial fibrillation. The cardiologist’s plan continues Eliquis for embolic prevention. No myocardial infarction, peripheral arterial disease or aortic plaque is recorded.",
+      "questions": [
+        {
+          "id": "limit-monitoring-inference",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Avery asks whether three days without recorded AF prove there will be no later recurrence. Explain the evidential limitation.",
+          "modelAnswer": "The monitor sampled a finite period. It cannot rule out intermittent or later episodes beyond that observation window.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies the finite observation period and that it cannot rule out future or intermittent AF.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "apply-risk-after-rhythm-treatment",
+          "type": "written",
+          "marks": 1,
+          "prompt": "How would you explain why the stroke prevention plan still deserves review against Avery’s risk history after the procedure?",
+          "modelAnswer": "A successful procedure does not reset established factors such as prior stroke. The team considers that risk when reviewing the prevention plan.",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-3"
+          ],
+          "points": [
+            {
+              "description": "Links the ongoing prevention decision to the existing risk factors rather than treating ablation as evidence that those factors no longer count.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "compute-documented-risk",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Using only the risk factors listed in this scenario, calculate Avery’s Australian CHA₂DS₂-VA score. Show the contributing factors.",
+            "modelAnswer": "The stated factors total 4: 2 for prior stroke, 1 for hypertension and 1 for age 65–74.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Credits prior stroke as 2, hypertension and age as 1 each, total 4 for the documented factors.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "interpret-factor-xa-target",
+            "type": "written",
+            "marks": 1,
+            "prompt": "How does the target of Eliquis help reduce thrombin generation in Avery’s treatment?",
+            "modelAnswer": "The medicine directly inhibits factor Xa in the coagulation cascade and thereby reduces thrombin generation.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Links inhibition of factor Xa with reduced production of thrombin.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The cardiology team later records aspirin after a coronary intervention. Avery also confirms taking a self-purchased oral NSAID before noticing new unexplained bruising. The pharmacist and prescribers are coordinating the review. Avery has no active bleeding or acute symptoms in the vignette.",
+      "questions": [
+        {
+          "id": "choose-what-to-escalate",
+          "type": "written",
+          "marks": 2,
+          "prompt": "What information about when and how the nonprescription medicine was actually taken should be communicated?",
+          "modelAnswer": "Give the date it was started relative to the bruising, with the dose or frequency Avery actually used.",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies a relevant timing detail. Accept the onset date, last administration date or sequence relative to symptoms.",
+              "marks": 1
+            },
+            {
+              "description": "Identifies actual dose or frequency, beyond the label instructions.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "separate-antiplatelet-intent",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Which detail in the coronary letter would help the treating team check how long the added antiplatelet was intended?",
+          "modelAnswer": "Check for a planned duration, stop date or review date for aspirin.",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies a documented treatment duration, review date or intended reassessment of aspirin.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "identify-modifiable-risk",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which newly discovered potentially modifiable exposure needs review as part of the bleeding-risk assessment?",
+            "modelAnswer": "The self-purchased oral NSAID and its actual use alongside the prescribed medicines.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies the new oral NSAID as a relevant exposure the treating team can review.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "why-bleed-risk-can-rise",
+            "type": "written",
+            "marks": 2,
+            "prompt": "Explain how aspirin and Eliquis can increase bleeding risk together despite working at different targets.",
+            "modelAnswer": "Eliquis inhibits factor Xa in coagulation and aspirin inhibits platelet function. The effects on haemostasis can add to each other.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies aspirin’s inhibition of platelet function.",
+                "marks": 1
+              },
+              {
+                "description": "Explains why adding impaired platelet function to anticoagulation can increase bleeding risk.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

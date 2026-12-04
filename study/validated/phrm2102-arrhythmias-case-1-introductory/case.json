@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-arrhythmias-case-1-introductory",
+  "familyId": "phrm2102-arrhythmias-case-1",
+  "topicId": "arrhythmias",
+  "courseId": "phrm2102",
+  "difficulty": "introductory",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Atrial fibrillation after rhythm treatment",
+  "sections": [
+    {
+      "scenario": "Avery was diagnosed with nonvalvular atrial fibrillation. The treatment record describes separate plans for palpitations and clot-related stroke risk. Avery feels better after rhythm treatment and wants to understand how the two plans fit together.",
+      "questions": [
+        {
+          "id": "identify-treatment-objective",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Apart from avoiding a stroke, what outcome might the team track to see whether Avery feels better after rhythm treatment?",
+          "modelAnswer": "Track the frequency or impact of palpitations, or a relevant functional symptom reported before treatment.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies a relevant symptom or functional outcome. Accept episode frequency, exercise tolerance or symptom interference with daily activities.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "explain-clot-goal",
+          "type": "written",
+          "marks": 1,
+          "prompt": "How can a clot formed in the heart cause an ischaemic stroke in the context of Avery’s condition?",
+          "modelAnswer": "A clot can travel from the heart and obstruct the blood supply to part of the brain.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies that a cardiac clot can embolise and block a cerebral vessel or the blood supply to part of the brain.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-rhythm-evidence",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What recorded result would more directly identify the rhythm at a visit than Avery’s report of how the heartbeat feels?",
+            "modelAnswer": "An ECG or rhythm tracing interpreted at the visit.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Names an ECG or another clinically interpreted rhythm tracing.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "separate-drug-goals",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What misconception could arise if the chart combined both treatments under “medicine for the irregular heartbeat”?",
+            "modelAnswer": "Someone could assume that both medicines act on the rhythm. A medicine for embolic prevention has a different purpose.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that anticoagulation is intended to reduce clot-related risk rather than to restore rhythm, or distinguishes the separate treatment goals.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
