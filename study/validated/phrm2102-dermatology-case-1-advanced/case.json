@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-dermatology-case-1-advanced",
+  "familyId": "phrm2102-dermatology-case-1",
+  "topicId": "dermatology",
+  "courseId": "phrm2102",
+  "difficulty": "advanced",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Two tubes and a changing eczema history",
+  "sections": [
+    {
+      "scenario": "Robin has a prescribed plan with a designated product for previously assessed elbow flares. At a medicines review, Robin reports applying the elbow product to new irritated eyelid skin because it was the only tube at hand. The product has a higher corticosteroid potency than Robin’s earlier facial treatment. The eyelid symptoms have not yet been medically assessed.",
+      "questions": [
+        {
+          "id": "evaluate-apply-to-unassessed-site",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which part of the history most directly limits extrapolating the elbow instructions to the new site?",
+          "explanation": "The affected site and clinical circumstances guide product choice. A new eyelid problem needs its own assessment.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "label": "The label shows topical use, which makes the body site immaterial.",
+              "id": "option-1"
+            },
+            {
+              "label": "The higher-potency product was prescribed for a different site, and eyelid symptoms can require a different assessment and plan.",
+              "id": "option-2"
+            },
+            {
+              "label": "The elbow prescription is usable at the eyelids if the package size is the same.",
+              "id": "option-3"
+            },
+            {
+              "label": "The fact both sites itch is sufficient evidence that the same product and duration are appropriate.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ]
+        },
+        {
+          "id": "identify-relevant-exposure",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Name one detail about how Robin used the elbow medicine at the new site that would help the clinician assess actual exposure.",
+          "modelAnswer": "Ask how often Robin applied it to the eyelid area, for how many days, or how much was applied.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names concrete use at the new site, such as frequency, duration or amount.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "interpret-validity-of-historical-response",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "If the prior elbow flare improved with its prescribed treatment, which interpretation would be most defensible here?",
+            "explanation": "Outcomes at a previously diagnosed site do not determine the diagnosis or treatment of a new site.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "label": "It supports possible benefit in the earlier setting, with no direct evidence about the cause of the new eyelid problem.",
+                "id": "option-1"
+              },
+              {
+                "label": "It establishes that the eyelid problem shares the same diagnosis because each site has irritation.",
+                "id": "option-2"
+              },
+              {
+                "label": "It shows the stronger product is appropriate for any new site that later becomes symptomatic.",
+                "id": "option-3"
+              },
+              {
+                "label": "It shows a site-specific review is only useful after the new symptom has settled.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ]
+          },
+          {
+            "id": "identify-what-must-be-verified",
+            "type": "written",
+            "marks": 2,
+            "prompt": "For each body site, what product information and what application schedule should the reconciled record specify?",
+            "modelAnswer": "Specify which product applies to each body site and what schedule or duration is intended at that site.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies exact product or potency for its intended site.",
+                "marks": 1
+              },
+              {
+                "description": "Identifies intended frequency or duration at the specified site.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "At follow-up in a NSW pharmacy, Robin reports rapidly worsening facial pain and has new weeping and crusting. A temperature of 38.5°C is documented. The earlier routine flare plan did not address these findings.",
+      "questions": [
+        {
+          "id": "choose-referral-for-new-findings",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which response best fits the NSW practice standard when these findings develop?",
+          "explanation": "The practice standard calls for urgent emergency department assessment with fever or systemic illness. The worsening presentation warrants assessment for a complication without assuming its exact cause.",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "label": "Book the next available routine consultation and use the existing flare plan while waiting.",
+              "id": "option-1"
+            },
+            {
+              "label": "Arrange standard dermatitis follow-up unless the affected area crosses a preset size threshold.",
+              "id": "option-2"
+            },
+            {
+              "label": "Arrange urgent emergency department assessment because of the fever and rapid deterioration.",
+              "id": "option-3"
+            },
+            {
+              "label": "Use crusting alone to identify the cause and await a response to treatment before referring.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ]
+        },
+        {
+          "id": "communicate-new-course",
+          "type": "written",
+          "marks": 2,
+          "prompt": "While arranging assessment, give one question about symptom timing and one clinically useful detail to check that is not already recorded.",
+          "modelAnswer": "Ask when the new pain and weeping started and how fast they progressed. Clarify where the changes are spreading or whether the eye itself is involved.",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Asks for onset or rate of progression of the new symptoms.",
+              "marks": 1
+            },
+            {
+              "description": "Names a concrete additional detail such as spread, extent, associated eye symptoms or another relevant unrecorded symptom.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "avoid-single-diagnosis-from-appearance",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why are weeping and crusting alone insufficient to confirm an infection or establish its cause?",
+            "modelAnswer": "Several conditions can cause similar findings. A clinician must assess the pattern and decide whether further testing is needed.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes evidence of a possible complication from identification of the exact pathogen or cause.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "bring-recent-treatment-to-review",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which medication or skin product information should accompany Robin for urgent assessment to help distinguish exposure from the clinical diagnosis?",
+            "modelAnswer": "Bring the labelled tubes and a timeline of which product was used on the face or eyelids.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies the exact product and its use at the affected site. Accept adding timing or a photo of the original label with the site history.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
