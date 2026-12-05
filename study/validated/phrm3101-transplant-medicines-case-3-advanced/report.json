@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "7c07a57bc0a2ff3b5cd161001416b71426566dea832e38f350e6e894ec015619",
+  "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+  "verifierId": "codex-jordan-advanced-recheck-blind",
+  "runId": "case-quality-jordan-advanced-recheck-blind-2026-12-05",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "7c07a57bc0a2ff3b5cd161001416b71426566dea832e38f350e6e894ec015619",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "verifierId": "codex-jordan-advanced-recheck-blind",
+    "runId": "case-quality-jordan-advanced-recheck-blind-2026-12-05",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The Australian product information distinguishes immediate-release Prograf from prolonged-release Advagraf XL, and gives their corresponding pre-dose timing. The historical sample was a 12-hour pre-dose result. The new result was collected at 22 hours, two hours early for the intended 24-hour pre-dose sample. The specimen, assay and renal assessment distinctions are supported."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case examines monitoring of existing specialist-managed tacrolimus immunosuppression after transplant. It does not use trough interpretation to direct a change of indication or treatment."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No contraindication is asserted or tested in this exercise."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise notes that other drug exposure could affect a concentration without asking the learner to assess a specific interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The switch is already managed by a transplant specialist. The outdated request detail and early sample require clarification and annotation with the laboratory and transplant team before interpreting or changing treatment. The guide preserves specialist decision-making and supplies no urgent symptoms or critical laboratory values."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The revised record preserves the historical Prograf result, annotates the confirmed Advagraf XL formulation and actual sampling interval, and distinguishes sample timing from a formulation effect. A measured drug concentration is not a standalone renal function or treatment-outcome measure."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The laboratory question awards distinct marks for specimen matrix, including whole blood, and assay comparability. The remaining timing question credits recognising that the historical and new samples are not at equivalent positions relative to their intended pre-dose intervals. The future request question separately awards the exact updated product or identifiable prolonged-release formulation and the intended 24-hour pre-dose instruction or equivalent. The other questions and model answers align with their marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM3101 profile expressly covers immunosuppressant medicines and solid organ transplantation. This exercise applies those learning objectives as independent review practice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ course profile and the combined Australian Prograf and Advagraf XL product information. The stated sections support strength and release distinctions, specialist supervision of formulation changes, sample and assay comparability, 12-hour and 24-hour trough timing and separate renal monitoring."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "verify-assay-interpretation-source",
+    "separate-intent-and-conversion-safety",
+    "evaluate-old-comparison",
+    "do-not-attribute-from-formulation-alone",
+    "compute-formulation-specific-interval",
+    "revise-comparison-record",
+    "identify-remaining-interpretive-gap",
+    "record-reconciled-info"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-jordan-advanced",
+      "score": 9.8,
+      "reasoning": "Verified the combined Australian product information for formulation, sampling times, assays and separate renal monitoring."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-jordan-advanced",
+      "score": 9.2,
+      "reasoning": "Each form tests separate interpretive tasks and carries equal available marks."
+    }
+  }
+}

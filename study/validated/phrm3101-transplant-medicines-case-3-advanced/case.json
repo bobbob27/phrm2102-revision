@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-transplant-medicines-case-3-advanced",
+  "familyId": "phrm3101-transplant-medicines-case-3",
+  "topicId": "transplant-medicines",
+  "courseId": "phrm3101",
+  "difficulty": "advanced",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "A tacrolimus result from the wrong point in the day",
+  "sections": [
+    {
+      "scenario": "Jordan’s transplant specialist recently documented a supervised switch from twice-daily Prograf to once-daily Advagraf XL. Before the switch, the hospital laboratory collected a sample at 8 am before the next Prograf dose, with the last dose at 8 pm. The first sample after the switch was handled by a community laboratory. The medication chart used to request it still describes Prograf.",
+      "questions": [
+        {
+          "id": "verify-assay-interpretation-source",
+          "type": "written",
+          "marks": 2,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "Before comparing the two results, what should the team confirm about the specimens and about the methods the laboratories used?",
+          "modelAnswer": "Check that both results use the comparable whole-blood specimen type and that the methods or assays can reasonably be compared.",
+          "points": [
+            {
+              "description": "Identifies the type of specimen or whether both results concern whole blood.",
+              "marks": 1
+            },
+            {
+              "description": "Identifies laboratory method or assay comparability.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "separate-intent-and-conversion-safety",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "Why does the shared generic name fail to settle how Jordan’s new concentration should be interpreted?",
+          "modelAnswer": "The capsule formulations have different release and dosing intervals, so the expected timing and exposure profile are different.",
+          "points": [
+            {
+              "description": "Connects different release or schedule to interpretation of the concentration.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "evaluate-old-comparison",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "What makes the pre-switch 8 am result a meaningful example of the intended Prograf sampling interval?",
+            "modelAnswer": "It was twelve hours after the previous evening dose and was collected before the next dose.",
+            "points": [
+              {
+                "description": "Recognises the 12-hour pre-dose interval documented in the case.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "do-not-attribute-from-formulation-alone",
+            "type": "written",
+            "marks": 2,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "Why would it go too far to treat a changed concentration as proof of either worsening kidney function or an incorrect switch?",
+            "modelAnswer": "A concentration can change with dosing, sampling, formulation and other factors. The clinician needs separate renal and exposure information.",
+            "points": [
+              {
+                "description": "Identifies the different role of the drug concentration versus a renal or clinical outcome.",
+                "marks": 1
+              },
+              {
+                "description": "Names a concrete limitation such as timing, formulation, other drug exposure or dose history.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The transplant nurse confirms that Jordan took Advagraf XL at 8 am on Monday and no capsule before the 6 am Tuesday collection. The next planned dose was at 8 am Tuesday. The request record used the outdated product name. There is no transplant-team instruction to change the current dose.",
+      "questions": [
+        {
+          "id": "compute-formulation-specific-interval",
+          "type": "written",
+          "marks": 2,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "Calculate the sampling interval and explain how it differs from the intended interval for this formulation.",
+          "modelAnswer": "The sample was collected 22 hours after the last dose, two hours earlier than the standard 24-hour trough timing for Advagraf XL.",
+          "points": [
+            {
+              "description": "Identifies 22 hours.",
+              "marks": 1
+            },
+            {
+              "description": "Compares the timing with the intended 24-hour pre-dose measurement for Advagraf XL.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "revise-comparison-record",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "How should the team preserve the historical comparison while correcting the report?",
+          "modelAnswer": "Keep the old Prograf trough and annotate the new result as an Advagraf XL result with its actual timing. Ask the transplant team how to interpret the difference.",
+          "points": [
+            {
+              "description": "Distinguishes the original and new formulations and does not relabel the old sample or treat both as equivalent troughs.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "identify-remaining-interpretive-gap",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "What limitation about when the samples were collected prevents the team from attributing the difference to formulation alone?",
+            "modelAnswer": "The old and new results were not collected at equivalent points in their intended dosing intervals, so timing and the change in formulation cannot be separated using just these results.",
+            "points": [
+              {
+                "description": "Explains that different sampling positions in the dosing intervals prevent attributing the difference to formulation alone.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "record-reconciled-info",
+            "type": "written",
+            "marks": 2,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "Which product and which intended sampling instruction should be recorded on future pathology requests if the plan stays the same?",
+            "modelAnswer": "Record Advagraf XL prolonged-release and the intended pre-dose sample 24 hours after the previous dose, as directed by the transplant team.",
+            "points": [
+              {
+                "description": "Identifies the updated product name or prolonged-release formulation.",
+                "marks": 1
+              },
+              {
+                "description": "Identifies the intended 24-hour pre-dose sampling or an equivalent instruction for this regimen.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}
