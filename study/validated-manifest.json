@@ -182,6 +182,13 @@
     "reportSha256": "74f02f82d8d1976591bfd90dd49c1ae0289e0753c24dc989e2254f4bfbf81368"
   },
   {
+    "id": "phrm3101-transplant-medicines-case-3-advanced",
+    "revision": 1,
+    "caseSha256": "7c07a57bc0a2ff3b5cd161001416b71426566dea832e38f350e6e894ec015619",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "reportSha256": "74aeaea8c66c3b6b62689a2bc9c4b08cd29427566dc7a2a0ed4dde4548b351e9"
+  },
+  {
     "id": "phrm3101-transplant-medicines-case-3-intermediate",
     "revision": 1,
     "caseSha256": "6ad695fde763470efd5e1eab3a860d873ffcd9a485263247f554d6471458207f",
