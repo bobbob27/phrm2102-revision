@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "1ded052fd2c0b62b236923fd00989ee03487f873e76901e279a878fc5e919fd3",
+  "evidenceSha256": "12692c7ee58d24a9fd7fb9a94be5fdbdce40219cc6dc8a6e752c6ceb899121eb",
+  "verifierId": "codex-second-pilots-fixed-blind",
+  "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-taylor-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "1ded052fd2c0b62b236923fd00989ee03487f873e76901e279a878fc5e919fd3",
+    "evidenceSha256": "12692c7ee58d24a9fd7fb9a94be5fdbdce40219cc6dc8a6e752c6ceb899121eb",
+    "verifierId": "codex-second-pilots-fixed-blind",
+    "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-taylor-introductory",
+    "answers": [
+      {
+        "questionId": "assess-label-documentation",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "An incomplete historical label is a reported possible allergy. Keeping it visible while checking the person’s account and original documentation avoids both declaring it confirmed and removing it without assessment."
+      },
+      {
+        "questionId": "distinguish-identity-source",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "The dispensing or administration record from the actual earlier encounter can directly identify what was supplied or given. Information from an unrelated prescription or patient cannot do that."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The national stewardship standard supports preserving a reported allergy while checking exact medicine, symptoms and timing. An original dispensing or administration record can identify the specific medicine for that previous encounter."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise takes a history before a planned procedure and does not select or prescribe an antimicrobial."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The allergy entry remains visible as unverified while assessed. The case appropriately avoids independently concluding that the reaction is a confirmed allergy, intolerance, or safe basis for removing the alert."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The written and fixed questions concern a historic adverse reaction rather than an interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The procedural team should verify and communicate the incomplete history so it can consider antibiotic choice safely. This initial account does not support assigning a risk category or removing the label. Subsequent moderate or high-risk findings can require assessment by a clinician trained in drug allergy. No acute reaction calls for an emergency referral in the scenario."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates what was recorded, Taylor’s account and the original source of exact medicine information. The narrow replay prompt elicits when symptoms began relative to the antibiotic, an appropriate next part of initial assessment."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both coded answers match. The first-person prompt awards a neutral, open history question. The narrowed timing prompt and its rubric agree on symptom onset relative to the medicine. Both an interval after a dose and the day in the antibiotic course answer the requested history question."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "I reopened UQ PHRM3101. The learning activities expressly include antimicrobial prescribing and allergies and support this initial assessment exercise."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the national Antimicrobial Stewardship Clinical Care Standard and the ASCIA adult penicillin allergy guideline. They support confirming and documenting the agent and reaction details, structured risk assessment, and escalation for relevant risk categories."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "assess-label-documentation",
+    "ask-first-person-description",
+    "distinguish-identity-source",
+    "test-timing-history"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-taylor-introductory-followup",
+      "score": 9.6,
+      "reasoning": "Checked the Australian stewardship standard for history and documenting an unverified label."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-taylor-introductory-followup",
+      "score": 9.2,
+      "reasoning": "Chart actions and the original supply record test separate tasks, with equivalent written responses credited."
+    }
+  }
+}

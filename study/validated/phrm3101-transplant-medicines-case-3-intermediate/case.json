@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-transplant-medicines-case-3-intermediate",
+  "familyId": "phrm3101-transplant-medicines-case-3",
+  "topicId": "transplant-medicines",
+  "courseId": "phrm3101",
+  "difficulty": "intermediate",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "A tacrolimus result from the wrong point in the day",
+  "sections": [
+    {
+      "scenario": "The transplant clinic lists Jordan’s current Prograf capsules as a twice-daily regimen. Jordan’s usual dose times are 8 am and 8 pm. The previous evening dose was taken at the usual time. On the morning of the blood test Jordan took the next capsule at 7 am and the sample was collected at 8 am.",
+      "questions": [
+        {
+          "id": "interpret-actual-interval",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "How long after the most recent actual administration was the sample collected?",
+          "modelAnswer": "The sample was taken one hour after the 7 am dose.",
+          "points": [
+            {
+              "description": "Identifies a one-hour interval using the actual morning administration.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "check-representativeness-of-dose",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "Besides the timing of this morning’s sample, name one actual-use detail from the days before the test that would inform whether it represents Jordan’s usual regimen.",
+          "modelAnswer": "Ask about recent missed doses or changes in the amount Jordan actually took.",
+          "points": [
+            {
+              "description": "Identifies a concrete actual-use history from preceding days, such as missed doses, extra doses, or a recent change in strength or quantity.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "distinguish-label-and-observed-dose",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "If Jordan’s printed schedule and reported actual time differ, which belongs in the interpretation note and why?",
+            "modelAnswer": "Record the 7 am time Jordan actually took the capsule because the sample’s meaning depends on real exposure.",
+            "points": [
+              {
+                "description": "Identifies 7 am as the relevant actual dose time and distinguishes it from the scheduled label time.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "identify-function-measure",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "The trainee proposes using only tacrolimus concentration to assess how the transplanted kidney is functioning. Name one other laboratory result relevant to that question.",
+            "modelAnswer": "Serum creatinine or an estimate of filtration is relevant to assessing kidney function.",
+            "points": [
+              {
+                "description": "Names serum creatinine, eGFR, or another defensible laboratory measure of kidney function.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The lab now sends a second copy marked “trough” because that was the order type. The sample’s original collection time and Jordan’s reported dose time are unchanged.",
+      "questions": [
+        {
+          "id": "document-correct-labelling",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "Write a brief note that corrects what the “trough” label could imply to the transplant clinician.",
+          "modelAnswer": "This was ordered as a trough but collected after the morning dose, so it should be interpreted as a post-dose sample.",
+          "points": [
+            {
+              "description": "Distinguishes the intended trough order from the actual post-dose sample.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "specify-next-evidence",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "What timing information should accompany a future sample so the transplant team can tell whether it was collected as intended?",
+            "modelAnswer": "Record the last actual dose and the actual collection date and time.",
+            "points": [
+              {
+                "description": "Identifies both the previous actual administration and specimen collection times, or an explicitly verified pre-dose timing relative to that administration.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

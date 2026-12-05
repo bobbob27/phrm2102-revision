@@ -2,29 +2,49 @@
   "schemaVersion": 1,
   "courseId": "phrm2102",
   "topicId": "hypertension-heart-failure",
-  "checkedBy": "codex-study-sources",
-  "courseExpectation": "The public course profile places this exercise under cardiovascular physiology and pharmacology. These are independent practice marking points.",
-  "clinicalPractice": "The questions assess vocabulary and pharmacology for a fictional chart. Treatment selection and monitoring depend on the person and the current clinical context.",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
   "sources": [
     {
       "id": "course-profile",
       "type": "course",
       "title": "UQ PHRM2102 course profile",
       "edition": "Semester 2, 2026",
-      "locator": "Learning outcome 1 and cardiovascular learning activities",
+      "locator": "Learning outcomes and learning activities",
       "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660",
       "verifiedOn": "2026-12-04",
-      "notes": "The course profile includes applying physiology, pharmacology and clinical knowledge to cardiovascular conditions. It does not specify the answers or scoring for this exercise."
+      "notes": "Public course context for this independent study exercise."
     },
     {
-      "id": "tritace-pi",
-      "type": "clinical",
       "title": "Tritace Australian Product Information",
-      "edition": "19 June 2026",
-      "locator": "Sections 1 and 5.1",
       "url": "https://www.safetyandquality.gov.au/medicine-finder/tritace",
-      "verifiedOn": "2026-12-04",
-      "notes": "Ramipril is an ACE inhibitor and is converted to ramiprilat. ACE produces angiotensin II from angiotensin I. Lower angiotensin II reduces its stimulus for aldosterone secretion. ACE also breaks down bradykinin, which is broken down less rapidly when ACE is inhibited."
+      "locator": "Sections 1, 2, 4.4 and 5.1",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "title": "Healthdirect – cough",
+      "url": "https://www.healthdirect.gov.au/symptoms/cough",
+      "locator": "Causes and assessment",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
+    },
+    {
+      "title": "National Medication Management Plan User Guide",
+      "url": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/national_medication_management_plan_user_guide_2021_1.pdf",
+      "locator": "Pages 10 and 13, sources and corroboration for the medication history",
+      "edition": "2021",
+      "type": "clinical",
+      "id": "reference-3",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-04"
     }
   ]
 }

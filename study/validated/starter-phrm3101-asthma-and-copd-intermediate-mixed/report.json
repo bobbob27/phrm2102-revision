@@ -1,80 +1,106 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "c28f8bab0706ab888f36c7c8c581312b51893877d54a3db5fc9ff54b3aa08965",
-  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
-  "model": "Codex",
+  "caseSha256": "1284214923191b6e8edbe9c586564e8d1a32c6bb2eff952e3f826b190133c42f",
+  "evidenceSha256": "1ceb55672d11b8cd35e1265df8e3af837264cc1225094a7cf0468db6e8c49a75",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-jesse-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
   "reviewedOn": "2026-12-04",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "c28f8bab0706ab888f36c7c8c581312b51893877d54a3db5fc9ff54b3aa08965",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "1284214923191b6e8edbe9c586564e8d1a32c6bb2eff952e3f826b190133c42f",
+    "evidenceSha256": "1ceb55672d11b8cd35e1265df8e3af837264cc1225094a7cf0468db6e8c49a75",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-jesse-intermediate",
     "answers": [
       {
-        "questionId": "which-lama",
+        "questionId": "maintenance-ingredient",
         "choices": [
           [
             "tiotropium"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI sections 1 and 5.1 identify tiotropium as a long-acting antimuscarinic. The COPD Clinical Care Standard Quality Statement 6, printed page 36, lists ipratropium as a short-acting antimuscarinic and salbutamol as a short-acting beta₂ agonist. Budesonide is an inhaled corticosteroid in the catalogue."
+        "reasoning": "The Australian Spiriva Respimat product information identifies tiotropium, supplied as tiotropium bromide monohydrate. The course catalogue entry is tiotropium."
       },
       {
-        "questionId": "which-process",
+        "questionId": "compare-role-evidence",
         "choices": [
           [
-            "airway-tone"
+            "b"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI section 5.1 links muscarinic M3 blockade by tiotropium to relaxation of airway smooth muscle. The catalogue card Airway smooth muscle and bronchodilation matches this direct effect."
+        "reasoning": "Rest and the reliever occurred alongside the maintenance inhaler. The episode cannot distinguish how much any one of these contributed to the reported improvement."
+      },
+      {
+        "questionId": "what-can-observation-establish",
+        "choices": [
+          [
+            "a"
+          ]
+        ],
+        "reasoning": "The device releases mist after actuation. If Jesse has finished breathing in before releasing it, that breath cannot carry the mist to the lungs."
       }
     ]
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Tiotropium is the sole long-acting muscarinic antagonist among the options. The guide credits airway muscarinic receptor blockade and reduced smooth-muscle contraction leading to bronchodilation. The airway smooth muscle and bronchodilation card reflects the direct effect of airway muscarinic blockade."
+      "reasoning": "Spiriva Respimat contains tiotropium, acting through airway muscarinic blockade including M3. Actuation releases mist that must be drawn in during inhalation. A corrected demonstration is evidence for that occasion only."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
+      "reasoning": "The case distinguishes existing prescribed tiotropium maintenance from rapid relief as described in the Australian product information."
     },
     "contraindications": {
       "verdict": "not-applicable",
-      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
     },
     "interactions": {
       "verdict": "not-applicable",
-      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+      "reasoning": "The case does not ask about concomitant medicine interactions."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+      "reasoning": "The short-lived exertional symptoms resolved and the existing care plan and scheduled review include checking adherence, technique and function. That supports clinician follow-up without a new acute referral on the supplied facts. The marking guide does not treat tiotropium as rescue therapy or justify escalation from one episode."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The exercise asks learners to identify drug classes or explain the inhaler’s role and mechanism. It distinguishes direct bronchodilation from airway inflammation where applicable and keeps treatment decisions with the prescriber."
+      "reasoning": "Distinguishes prescribed use from actual doses and joint effects of rest, reliever and maintenance treatment from a single attributable effect. It tests comparable walking ability independently of device technique."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set. Muscarinic blockade or M3 blockade is accepted, with a correct explanation of smooth-muscle relaxation."
+      "reasoning": "The intended-versus-taken distinction now earns the actual-use mark without requiring the missed-dose example. Muscarinic and M3 responses are accepted. The follow-up point permits any relevant functional measure on the same walk, such as distance before a pause or numbers of pauses."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+      "reasoning": "Reopened the public UQ PHRM3101 profile. Its coverage of COPD, respiratory pharmacology and respiratory delivery devices supports the independent practice topic without implying the case is a university assessment."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+      "reasoning": "Reopened the COPD Clinical Care Standard and Spiriva Respimat Australian product information and its directions. They support checking adherence, technique, function, ingredients, and the muscarinic mechanism."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-lama",
-    "how-bronchodilation",
-    "which-process"
-  ]
+    "maintenance-ingredient",
+    "actual-exposure",
+    "compare-role-evidence",
+    "distinguish-bronchodilation",
+    "what-can-observation-establish",
+    "follow-up-function"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-jesse-intermediate-recheck",
+      "score": 9.7,
+      "reasoning": "Verified Respimat technique, attribution limits and muscarinic action."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-jesse-intermediate-recheck",
+      "score": 9.2,
+      "reasoning": "Credits intended versus actual medicine use and includes substantive replay questions."
+    }
+  }
 }

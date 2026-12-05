@@ -1,64 +1,95 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-introductory-written",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-written",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "introductory",
   "format": "written",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "What happened between COPD reviews?",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Mika has spirometry-confirmed COPD and comes in for a routine review. The daily inhaler was collected at the last visit. Mika reports breathlessness when carrying shopping uphill and brings an inhaler and a written symptom plan.",
       "questions": [
         {
-          "id": "how-bronchodilation",
+          "id": "define-functional-comparison",
           "type": "written",
-          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
-          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies muscarinic or M3 receptor blockade.",
-              "marks": 1
-            },
-            {
-              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Give one question about an ordinary activity that could help the pharmacist tell whether Mika’s breathlessness has changed.",
+          "modelAnswer": "Ask what distance Mika can carry the shopping uphill before needing to pause, compared with the usual distance.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names an activity and a concrete comparison of breathlessness or limitation over time.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "maintenance-role",
+          "id": "identify-content-for-worsening-symptoms",
           "type": "written",
-          "prompt": "Explain the role of tiotropium in COPD and whether it is an acute rescue medicine.",
-          "modelAnswer": "It is a long-acting maintenance bronchodilator in COPD. It is not an acute rescue medicine.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies long-acting maintenance.",
-              "marks": 1
-            },
-            {
-              "description": "Separates maintenance from acute rescue.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Which kind of instruction should the written plan contain for a future episode of worsening symptoms?",
+          "modelAnswer": "It should tell Mika how to recognise worsening symptoms and when to seek help.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies recognition of deterioration, response to worsening symptoms, or when to seek help.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "differentiate-supply-from-use",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What can the collection date establish about the medicine, and what remains unknown?",
+            "modelAnswer": "It establishes supply on that date. It does not establish when or how often Mika used the inhaler.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes supply from administration, adherence or technique.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "ask-for-actual-demonstration",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What request during the review would let the pharmacist see how Mika normally uses the brought-in inhaler?",
+            "modelAnswer": "Ask Mika to show how they prepare and use the actual device, in their own usual way.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Requests an unaided demonstration using the exact device or a suitable demonstration device.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-introductory-written"
-  }
+  ]
 }

@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-antibacterials-case-1-advanced",
+  "familyId": "phrm3101-antibacterials-case-1",
+  "topicId": "antibacterials",
+  "courseId": "phrm3101",
+  "difficulty": "advanced",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "An antibiotic allergy entry with two conflicting histories",
+  "sections": [
+    {
+      "scenario": "Taylor is referred for a planned medication history review, away from any acute illness. An older record documents diarrhoea during a course of amoxicillin. A different record from years later says “antibiotic reaction, lip swelling” without a drug or timeline. Taylor’s medicines list groups both entries under “penicillin”. The clinician has not established whether the records describe the same event.",
+      "questions": [
+        {
+          "id": "compare-conflicting-histories",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation of the merged label is most defensible at this point?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Use the earlier detailed entry to classify both events as gastrointestinal intolerance."
+            },
+            {
+              "id": "option-2",
+              "label": "Treat both entries as confirmed reactions to amoxicillin because the current list groups them together."
+            },
+            {
+              "id": "option-3",
+              "label": "Preserve both accounts separately until the later event can be linked to a drug and onset timeline."
+            },
+            {
+              "id": "option-4",
+              "label": "Use the second entry as proof of severe allergy to every beta-lactam recorded in the health system."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "A merged label is not proof that two events have the same culprit drug or severity. The later symptoms warrant clarification before risk classification."
+        },
+        {
+          "id": "note-how-to-resolve-event-link",
+          "type": "written",
+          "marks": 1,
+          "prompt": "An old hospital medication order is found for the later encounter. Why would a signed administration record give stronger evidence of exposure than the order alone?",
+          "modelAnswer": "An order records what was intended. Administration documents that the medicine was actually given and usually when.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Distinguishes the order from a record of the medicine actually administered. Accept a reference to a confirmed administration time.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "interpret-no-reexposure-correctly",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Suppose Taylor has not taken a penicillin since either event. What does that add to the assessment?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "It establishes that avoiding the class prevented a recurrence and therefore confirms allergy."
+              },
+              {
+                "id": "option-2",
+                "label": "It means there is no evidence from later penicillin use to help assess tolerance."
+              },
+              {
+                "id": "option-3",
+                "label": "It makes the conflicting entries less important because the effects have worn off."
+              },
+              {
+                "id": "option-4",
+                "label": "It establishes that tolerance to unrelated antimicrobials applies to penicillin."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "A medication-free interval gives no evidence of tolerance on subsequent exposure. A reviewer considers other aspects of both histories."
+          },
+          {
+            "id": "make-time-link-usable",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What exact timing relationship would help the clinician judge whether an acute allergic mechanism could fit the later account?",
+            "modelAnswer": "Determine how long after a verified dose the lip swelling began.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies the interval between administration of the candidate medicine and onset of the swelling.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The hospital retrieves an original emergency note. It records lip swelling with wheeze and a marked blood-pressure fall shortly after a named penicillin was given. The earlier gastrointestinal event is separately dated and describes a different encounter. Neither event occurred today.",
+      "questions": [
+        {
+          "id": "use-new-severity-evidence",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "How does the emergency note affect assessment of the later event?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The event can be assessed as the same minimal-risk symptom as the earlier gastrointestinal history."
+            },
+            {
+              "id": "option-2",
+              "label": "The later report fits a high-risk immediate reaction and should be reviewed through the trained specialist pathway."
+            },
+            {
+              "id": "option-3",
+              "label": "The mark of low blood pressure means timing and prior product still do not matter to the history."
+            },
+            {
+              "id": "option-4",
+              "label": "Two separate reports make the later symptoms less important for current assessment."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "Respiratory and circulatory involvement after the verified exposure raises concern for anaphylaxis and needs appropriate specialist assessment."
+        },
+        {
+          "id": "avoid-relabel-on-handover",
+          "type": "written",
+          "marks": 1,
+          "prompt": "What information should travel with both entries so a future clinician does not conflate them again?",
+          "modelAnswer": "For each event record the specific product where known, date and symptom pattern. Identify the emergency episode as a distinct high-risk history.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Keeps both reports separate and gives a concrete discriminator such as date, implicated medicine or the symptoms specific to each episode.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "explain-why-intolerance-does-not-dismiss-risk",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why can the earlier mild gastrointestinal history not be used to classify the later emergency presentation as low risk?",
+            "modelAnswer": "They are separate exposures with different symptoms. The later respiratory and circulatory findings after penicillin cannot be downgraded using the earlier episode.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Explains that risk attaches to the distinct later history, including its serious immediate features.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "reject-unsupervised-test",
+            "type": "written",
+            "marks": 1,
+            "prompt": "A trainee suggests a test dose at home. What assessment pathway should the team use instead?",
+            "modelAnswer": "Refer for assessment in a specialist drug-allergy setting with clinicians trained to evaluate high-risk reactions.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies referral to a trained drug-allergy specialist or an appropriately equipped specialist service.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "courseId": "phrm2102",
+  "topicId": "hypertension-heart-failure",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
+  "sources": [
+    {
+      "id": "course-profile",
+      "type": "course",
+      "title": "UQ PHRM2102 course profile",
+      "edition": "Semester 2, 2026",
+      "locator": "Learning outcomes and learning activities",
+      "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660",
+      "verifiedOn": "2026-12-05",
+      "notes": "Public course context for this independent study exercise."
+    },
+    {
+      "title": "Australian heart failure pharmacological consensus",
+      "url": "https://www.mja.com.au/journal/2022/217/4/consensus-statement-current-pharmacological-prevention-and-management-heart",
+      "locator": "Boxes 3 and 4, HFrEF outcomes and individualised initiation",
+      "edition": "2022",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Australian heart failure clinical guideline",
+      "url": "https://www.mja.com.au/journal/2018/209/8/national-heart-foundation-australia-and-cardiac-society-australia-and-new-0",
+      "locator": "Boxes 3–5, clinical features, diuretics for congestion and disease-modifying treatment",
+      "edition": "2018",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Jardiance Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/jardiance",
+      "locator": "Sections 1, 2, 4.1, 4.4 and 5.1, composition, heart failure, volume effects and glucose excretion",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-3",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Aldactone Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/aldactone",
+      "locator": "Sections 4.4 and 5.1, renal function, potassium and spironolactone action",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-4",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Furosemide-WGR Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/furosemide-wgr",
+      "locator": "Section 5.1, renal mechanism and diuresis",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-5",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Entresto Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/entresto",
+      "locator": "Sections 4.3 and 4.5, ACE-inhibitor overlap and washout",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-6",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Heart Foundation – heart failure",
+      "url": "https://www.heartfoundation.org.au/your-heart/heart-failure",
+      "locator": "Definition of ejection fraction",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-7",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Healthdirect – low blood pressure",
+      "url": "https://www.healthdirect.gov.au/conditions/heart-diseases/low-blood-pressure-hypotension",
+      "locator": "Diagnosis, lying and standing blood pressure and pulse",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-8",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "NSW Agency for Clinical Innovation – treating acute symptoms of heart failure",
+      "url": "https://aci.health.nsw.gov.au/networks/cardiac/resources/heart-failure-standards/acute-symptoms-treatment",
+      "locator": "Monitoring weight and other findings during diuresis",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-9",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "863befaa0eb89ced721dd8b8cd6d8564e99c720d8dfe676b87b0c57a6769111f",
+  "evidenceSha256": "b490aa4decb1ccf1b7b0ae3b261520a6dbb2fbe182006db8618dc302014a10c5",
+  "verifierId": "codex-final-blind",
+  "runId": "written-pilot-blind-avery-advanced-f029baa9-3cd3-4533-b0bd-d76f74bc239a",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "863befaa0eb89ced721dd8b8cd6d8564e99c720d8dfe676b87b0c57a6769111f",
+    "evidenceSha256": "b490aa4decb1ccf1b7b0ae3b261520a6dbb2fbe182006db8618dc302014a10c5",
+    "verifierId": "codex-final-blind",
+    "runId": "written-pilot-blind-avery-advanced-f029baa9-3cd3-4533-b0bd-d76f74bc239a",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The stated facts yield a CHA₂DS₂-VA score of 4. Apixaban directly inhibits factor Xa and reduces thrombin generation. Brief monitoring after ablation cannot rule out intermittent or future AF."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Eliquis Australian Product Information supports stroke and systemic embolism prevention in nonvalvular AF with risk factors. The case distinguishes that indication from the later coronary antiplatelet plan."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No contraindication determination is asked or implied by the facts."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The Australian Eliquis Product Information describes increased bleeding risk with aspirin and NSAIDs. The explanation distinguishes platelet inhibition and anticoagulation and avoids claiming that one medicine caused Avery's bruising."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist and prescribing teams are already coordinating a review of bruising, the new NSAID exposure and coronary instructions. The answers request documented information and leave treatment decisions with those teams."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case separates the finite rhythm recording, established risk factors, medicine mechanisms, the timing of NSAID exposure and documented antiplatelet duration. The intent can be checked by a stop, duration or review date."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight marking guides align with the scenarios. The actual-use marks accept different informative dates and dose or frequency. The haemostasis marks credit platelet inhibition and the additive effect of impaired coagulation."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular pharmacology and medicines reconciliation. The public profile supports the course mapping."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "National Heart Foundation page 1 verifies the risk factors and modifiable bleeding risks. The Eliquis Product Information addresses the indication, mechanism and interactions. CSANZ ablation statement PDF page 23 supports risk-based long-term anticoagulation decisions after ablation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "limit-monitoring-inference",
+    "apply-risk-after-rhythm-treatment",
+    "compute-documented-risk",
+    "interpret-factor-xa-target",
+    "choose-what-to-escalate",
+    "separate-antiplatelet-intent",
+    "identify-modifiable-risk",
+    "why-bleed-risk-can-rise"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-avery-advanced",
+      "score": 9.8,
+      "reasoning": "Verified each scenario and marking guide against the cited Australian sources and found no material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-avery-advanced",
+      "score": 9.2,
+      "reasoning": "Independent content review confirmed comparable repeat papers, case-specific questions and coherent marking points."
+    }
+  }
+}

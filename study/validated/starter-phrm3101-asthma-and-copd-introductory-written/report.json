@@ -1,60 +1,76 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "e542ec02b811f4bb7bb122138e5ff749996e264219b7d9a0fefd6221d2936d1d",
-  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
-  "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "caseSha256": "1757867f4b0294ab2e293a47d34a2bf354675ed63148959b7c1c5bb9b8c18f0a",
+  "evidenceSha256": "57e1a7717cf025147997a57f2a3f7b0e67626caa0eeb4f9e36f33cbcbe460ffa",
+  "verifierId": "codex-final-blind",
+  "runId": "written-pilot-blind-mika-introductory-7246ede2-8b32-449c-952d-af95d8517185",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "e542ec02b811f4bb7bb122138e5ff749996e264219b7d9a0fefd6221d2936d1d",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "1757867f4b0294ab2e293a47d34a2bf354675ed63148959b7c1c5bb9b8c18f0a",
+    "evidenceSha256": "57e1a7717cf025147997a57f2a3f7b0e67626caa0eeb4f9e36f33cbcbe460ffa",
+    "verifierId": "codex-final-blind",
+    "runId": "written-pilot-blind-mika-introductory-7246ede2-8b32-449c-952d-af95d8517185",
     "answers": []
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "The guide credits airway muscarinic receptor blockade and reduced smooth-muscle contraction leading to bronchodilation. The guide distinguishes long-acting COPD maintenance bronchodilation from acute symptom relief."
+      "reasoning": "The COPD Clinical Care Standard supports activity-based symptom review, an up-to-date action plan and observation of inhaler use with the device actually used."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
+      "reasoning": "The case concerns maintenance inhaler use in spirometry-confirmed COPD and does not infer an indication for any specific product."
     },
     "contraindications": {
       "verdict": "not-applicable",
-      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
+      "reasoning": "No contraindication determination is asked or implied by the facts."
     },
     "interactions": {
       "verdict": "not-applicable",
-      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+      "reasoning": "The prompts do not require assessment of concurrent medicine effects."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+      "reasoning": "The routine review includes checking that the action plan tells Mika when to seek help during deterioration. The scenario does not describe acute distress or another immediate reason to escalate."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The exercise asks learners to identify drug classes or explain the inhaler’s role and mechanism. It distinguishes direct bronchodilation from airway inflammation where applicable and keeps treatment decisions with the prescriber."
+      "reasoning": "A change in ability to do a customary task is usable symptom evidence. Collection establishes supply and a demonstration informs technique. Neither establishes day-to-day adherence alone."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Muscarinic blockade or M3 blockade is accepted, with a correct explanation of smooth-muscle relaxation. Equivalent descriptions of regular prevention or control and unsuitability for acute relief satisfy the two distinct points."
+      "reasoning": "The four marking guides accept varied concrete activity measures, different appropriate action-plan instructions, distinctions between supply and use, and an unaided demonstration using the actual or corresponding device."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+      "reasoning": "PHRM3101 week 8 covers COPD and its respiratory-device tutorial supports the technique and consultation tasks."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+      "reasoning": "Quality Statements 2, 3 and 6 of the Australian COPD Clinical Care Standard directly address symptom burden, action plans and observation of technique."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "how-bronchodilation",
-    "maintenance-role"
-  ]
+    "define-functional-comparison",
+    "identify-content-for-worsening-symptoms",
+    "differentiate-supply-from-use",
+    "ask-for-actual-demonstration"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-mika-introductory",
+      "score": 9.7,
+      "reasoning": "Verified each scenario and marking guide against the cited Australian sources and found no material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-mika-introductory",
+      "score": 9.2,
+      "reasoning": "Independent content review confirmed comparable repeat papers, case-specific questions and coherent marking points."
+    }
+  }
 }

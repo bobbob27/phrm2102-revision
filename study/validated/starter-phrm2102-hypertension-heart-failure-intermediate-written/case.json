@@ -1,90 +1,146 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-intermediate-written",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-written",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "intermediate",
   "format": "written",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "The old tablet is still in the pack",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Parker is to switch from prescribed ramipril to sacubitril/valsartan. Both names appear in the community pharmacy’s record. Parker can identify the old tablet but initially remembers only that it was taken “recently”. The team is reviewing the medicines before proceeding.",
       "questions": [
         {
-          "id": "what-conversion",
+          "id": "determine-identified-tablet",
           "type": "written",
-          "prompt": "In the renin–angiotensin pathway, name the peptide substrate and peptide product of the ACE reaction.",
-          "modelAnswer": "ACE converts angiotensin I to angiotensin II. Inhibition reduces that conversion.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies angiotensin I as the substrate.",
-              "marks": 1
-            },
-            {
-              "description": "Identifies angiotensin II as the product.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "What information besides the appearance of the old tablet would help verify that it is ramipril?",
+          "modelAnswer": "Check the labelled dose compartment or original dispensing and packing record for the specific tablet.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies an independent product identification record, such as the original label or recorded pack contents.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "active-form",
+          "id": "why-plan-date-is-not-dose-date",
           "type": "written",
-          "prompt": "Name the active metabolite formed from ramipril and the enzyme it inhibits.",
-          "modelAnswer": "The active metabolite is ramiprilat. It inhibits angiotensin-converting enzyme (ACE).",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Names ramiprilat.",
-              "marks": 1
-            },
-            {
-              "description": "Names ACE as the inhibited enzyme.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "The trainee starts counting from the date the new prescription was issued. Why is that an unreliable starting point for this safety check?",
+          "modelAnswer": "The date of issue says when the plan was written. It does not say when Parker last took the old medicine.",
           "sources": [
             "course-profile",
-            "tritace-pi"
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Distinguishes the prescribing date from the actual previous medicine exposure.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "reconcile-active-repeat",
+            "type": "written",
+            "marks": 1,
+            "prompt": "The community record still marks ramipril as enabled for refills. Who should verify the intended regimen before that entry is changed?",
+            "modelAnswer": "The prescribing team can confirm the switch and the community pharmacy can reconcile the active record against the verified instructions.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Names the prescriber or responsible treating team as the party who can verify intent.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "two-pathways-one-safety-concern",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why would different trade names do little to reduce the risk if both medicines were accidentally taken?",
+            "modelAnswer": "Risk comes from overlap of the active ingredients and their pharmacological effects, regardless of trade names.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes medication identity or mechanism from brand naming, with the relevant ACE inhibitor and sacubitril/valsartan overlap.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "scenario": "Parker and the medication administrator then verify the last ramipril dose was Monday at 8 am. The new plan labels the first sacubitril/valsartan dose for Tuesday at 8 am.",
       "questions": [
         {
-          "id": "lower-aldosterone",
+          "id": "calculate-documented-gap",
           "type": "written",
-          "prompt": "Explain why inhibiting ACE can lower aldosterone secretion.",
-          "modelAnswer": "ACE inhibition reduces angiotensin II formation. With less angiotensin II, there is less stimulation of aldosterone secretion.",
           "marks": 2,
+          "prompt": "Calculate the gap this plan would leave, and say whether it meets the minimum separation in the Australian Product Information.",
+          "modelAnswer": "It leaves 24 hours. That is shorter than the 36-hour minimum in the Product Information.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
           "points": [
             {
-              "description": "Links ACE inhibition to reduced angiotensin II.",
+              "description": "Identifies a 24-hour gap.",
               "marks": 1
             },
             {
-              "description": "Links reduced angiotensin II to lower stimulation of aldosterone secretion.",
+              "description": "States that it is insufficient or compares it to the 36-hour minimum.",
               "marks": 1
             }
-          ],
-          "sources": [
-            "course-profile",
-            "tritace-pi"
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "write-neutral-escalation",
+            "type": "written",
+            "marks": 2,
+            "prompt": "What should the treating team confirm or update before the next blister pack is prepared after this timing discrepancy?",
+            "modelAnswer": "Confirm the revised start instruction with the prescriber and have the pharmacy reconcile packing instructions so the new pack reflects the verified timing.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Seeks confirmation of the intended amended start instruction.",
+                "marks": 1
+              },
+              {
+                "description": "Connects the verified instruction to updating or checking the packing record.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-intermediate-written"
-  }
+  ]
 }

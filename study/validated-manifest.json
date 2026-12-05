@@ -1,128 +1,324 @@
 [
   {
+    "id": "phrm2102-anaemia-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "38959c0e08b09412931b190b9f5799b815d072aeab590087dd787a7de9914e46",
+    "evidenceSha256": "ac9756c48c219efda600982798d72dd18ff2f31828e2c21d7f2a89859a63944e",
+    "reportSha256": "cc26b426952d4b3f3741337e5552cddb3bfae6db0a06674d0a9eec17965954d1"
+  },
+  {
+    "id": "phrm2102-anaemia-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "d5b9776a1040def62736325e7396308e82e72bd8bcd74ed8ceaafc5bc4cf9246",
+    "evidenceSha256": "eb145ebbba7536a5bf7ebf3367055a4ee661215df4ca5b84e5e2489640062d69",
+    "reportSha256": "b466e359ba5e9fd88dbaf8b9d33c9c7cb18c5ec1dbf30f1b76036e0b4b50c2cb"
+  },
+  {
+    "id": "phrm2102-anaemia-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "091e6c36503ddcad7867c155f5c5c4d9ccc0029652093e26b9c4bba2a80e77d9",
+    "evidenceSha256": "eb145ebbba7536a5bf7ebf3367055a4ee661215df4ca5b84e5e2489640062d69",
+    "reportSha256": "c8b4bace372f241e628a4d1c4bd0f3ccdc4a578d86db916eeb390de0bd1ccf43"
+  },
+  {
+    "id": "phrm2102-arrhythmias-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "863befaa0eb89ced721dd8b8cd6d8564e99c720d8dfe676b87b0c57a6769111f",
+    "evidenceSha256": "b490aa4decb1ccf1b7b0ae3b261520a6dbb2fbe182006db8618dc302014a10c5",
+    "reportSha256": "44fd37f8fb9bfcf161eba6076f70dacdabdbb977792f366e07bc8df54b533c88"
+  },
+  {
+    "id": "phrm2102-arrhythmias-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "4eca28eec00bf787c6ed49341a9d8abdeb53fce838a96a5fdf58ceb4efe3df84",
+    "evidenceSha256": "65996af7baa970abe3f249bbd26a0c2dc7405a706ce1306dc8ef21738eeef8fc",
+    "reportSha256": "d6df20a20b77866850c1103e00e59a53631d1581d2c7d9b16904caf4886078bf"
+  },
+  {
+    "id": "phrm2102-arrhythmias-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "267513ecc3091bd87d87ab25d706700e7a82e84a42b3fca85bced88d161f8dbd",
+    "evidenceSha256": "65996af7baa970abe3f249bbd26a0c2dc7405a706ce1306dc8ef21738eeef8fc",
+    "reportSha256": "cbfe919cbd1807a45217dc8289848594197721ed86d66819c7a78568f4e338b9"
+  },
+  {
+    "id": "phrm2102-dermatology-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "5960dc5cf75d5bf865c955b0c6d6c157ff79f85b0bbeddcc4862a41b787ce629",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "reportSha256": "21527c87df52525613cf574e96c32ecd04e2b1841ddf2066a2c7247b3d76d56f"
+  },
+  {
+    "id": "phrm2102-dermatology-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "0cc978a55c4d915671363f80991335a024eb9da28d1a39c7ed5828312a7d2d63",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "reportSha256": "078c10f9538fdc60ff110bfadb344d03e34777c7b076c8e29902dbcea293e003"
+  },
+  {
+    "id": "phrm2102-hypertension-heart-failure-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "0c419a4fc410e60e484b3a0c2bdb5d0dda7983fea2912d589e0fde9536a7c260",
+    "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+    "reportSha256": "8655a6dd31da55f3cf7c058c605639f08a7453a4e8c64e1c70927cd5b763470a"
+  },
+  {
+    "id": "phrm2102-hypertension-heart-failure-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "16367377fb88a70ce14e8c9bde45c28f943afeb54b95316df73c73c1fbcaa586",
+    "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+    "reportSha256": "5104a38353693d3ddf8a8273e3ff5b488fc587e6048227ff97565be0bf3d8d19"
+  },
+  {
+    "id": "phrm2102-hypertension-heart-failure-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "efd4796ebe3b7c279009b29168c1906589e240a4c08487f10c0e3f7325a58090",
+    "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+    "reportSha256": "86b7820e4c4ccdde8500d1014f6292ad64553719b0bb251bc8679b98af0cb5d7"
+  },
+  {
+    "id": "phrm2102-parkinsons-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "600a27ae5ed5c183d19ba6739010d2815c4fdf14837f18a2565a3338fad2febf",
+    "evidenceSha256": "04ca0c57bb96d2882604fc94f703884bad90a0339bf16d2c94d666044bd510af",
+    "reportSha256": "310d6ae494fd21b3e402071f1ce5d22cbeb7bf7b6ac7c289a5711d8cfa4546eb"
+  },
+  {
+    "id": "phrm2102-parkinsons-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "ed32b865dbf86da610f8a3356e57705e175b9926595bb441dcc3c1341e10ac7c",
+    "evidenceSha256": "52a645927799dad0daee0b6728d3f3cfb79cb50ffea4cc3fbefd127414377b1a",
+    "reportSha256": "fbfdcff9dfdf68e8b132eb780ec1e3e16c50bae78c6f379b60e95e7436775d33"
+  },
+  {
+    "id": "phrm2102-parkinsons-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "b34a538be4fc0fb5f2b7bbe42955f4cf3e85661509a75e0f28ec2889a16d569e",
+    "evidenceSha256": "52a645927799dad0daee0b6728d3f3cfb79cb50ffea4cc3fbefd127414377b1a",
+    "reportSha256": "507083b77c0d4f70dd2fc977bfa4275a682402df878e5c6c1df68a2ce0ddc308"
+  },
+  {
+    "id": "phrm2102-renal-disease-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "9a349a8f2700933faf4eaae48395b6181c53b0881ba8785b19246027dc174bc7",
+    "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+    "reportSha256": "0eccae798bb749a412db5e622fb601079d410fc51f92c9e65ffb6d8c8a325004"
+  },
+  {
+    "id": "phrm2102-renal-disease-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "4e1fa0499e71806226afbccc8e4b58900e8b5ac4903e416797a66a41da38252e",
+    "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+    "reportSha256": "707bc6ad457f221e2ba07804f18e59c6d01678af620fa108bc828f46a60b24ea"
+  },
+  {
+    "id": "phrm2102-renal-disease-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "90e343ab40cec88276ed0d6fcf3c22e0fd23f68bacd1a89fc40ea7bb3c5be048",
+    "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+    "reportSha256": "df0237572eb744301a97ff79a297e104005d09c094ee67ebbf4f77d15dcd390a"
+  },
+  {
+    "id": "phrm3101-antibacterials-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "af225bc295ca5f274b45d61ee853be1114d33bc5808baeeb490884c37559b908",
+    "evidenceSha256": "9ddd69ade062ba2b3ef94017497afa2f1b91b07cac157b6a5ae558cca8796d2a",
+    "reportSha256": "406b88d811b6465663db9ccabe9a3632cc77c08a68ff42e24a86858094425ca3"
+  },
+  {
+    "id": "phrm3101-antibacterials-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "5dddd393a6d20a779d678f4afc7e03ccb550abba480369a5ddb574a7934ab757",
+    "evidenceSha256": "9ddd69ade062ba2b3ef94017497afa2f1b91b07cac157b6a5ae558cca8796d2a",
+    "reportSha256": "6ddc846de235e916b507702fcc7b302ba7a988d4f40f878b1c2e2dca8462b30f"
+  },
+  {
+    "id": "phrm3101-antibacterials-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "1ded052fd2c0b62b236923fd00989ee03487f873e76901e279a878fc5e919fd3",
+    "evidenceSha256": "12692c7ee58d24a9fd7fb9a94be5fdbdce40219cc6dc8a6e752c6ceb899121eb",
+    "reportSha256": "4b4f61d9fc3761081a6de7b7ea9dbddbe1fe19f04cd65010fcfa780ed3eae2c8"
+  },
+  {
+    "id": "phrm3101-asthma-and-copd-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "de0a48c63df63c7ae0b7d6f4f732d73e743257fc18e5e212bd5482482540a2bb",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "reportSha256": "70abb0d51abfed7dd6382f47cb6c17278e8af16745329bf83bedab143ea300ec"
+  },
+  {
+    "id": "phrm3101-asthma-and-copd-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "90f815ae339a76abf8df1194f9d46abc9ce28ec473edf3b0c1e4eed171c0dd9e",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "reportSha256": "fc6d6f4d58838f9b7af95fa2d62637512fa691d2d9400397b3be0d69cd0f312e"
+  },
+  {
+    "id": "phrm3101-asthma-and-copd-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "711d398013975c7bf8904739d2c483ca9a6155b2c853a51ac810e79f386e1512",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "reportSha256": "24e085f093292e956afcf1bab33b0485211410c322072a440f2404ef3820313b"
+  },
+  {
+    "id": "phrm3101-tb-malaria-and-hiv-case-3-advanced",
+    "revision": 1,
+    "caseSha256": "2d5851405ab2421da51f200638bf96ab160df542f67dc12ad19df8bff1e0fa0a",
+    "evidenceSha256": "fd60b44fd214b646cbf00f9788fa90a07a9b3f9eb8d45d9ad68c10beb0ec97e7",
+    "reportSha256": "b8802e8211a49d348a29e934d62c3e5563ed1983cad16407ef2b1e2bdfa04b3d"
+  },
+  {
+    "id": "phrm3101-tb-malaria-and-hiv-case-3-intermediate",
+    "revision": 1,
+    "caseSha256": "e7fa37617f6a19cf3e83570817ba1cac1ce0fe1daeb8df2b3c0bfd10521728a9",
+    "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
+    "reportSha256": "74f7efa377a015cd24d94c8faf3958f996d91f3c2984195c9008b2fbd72265ed"
+  },
+  {
+    "id": "phrm3101-tb-malaria-and-hiv-case-3-introductory",
+    "revision": 1,
+    "caseSha256": "12c2005a82ff50c754198f0754fa80f7a98a76c6a1b15411b5aa6957bfb8b6b2",
+    "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
+    "reportSha256": "74f02f82d8d1976591bfd90dd49c1ae0289e0753c24dc989e2254f4bfbf81368"
+  },
+  {
+    "id": "phrm3101-transplant-medicines-case-3-intermediate",
+    "revision": 1,
+    "caseSha256": "6ad695fde763470efd5e1eab3a860d873ffcd9a485263247f554d6471458207f",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "reportSha256": "7162552dbc2a4ae0db73cf9d2db4602dcfc9f13c3aa2c70bb736da4d0d859612"
+  },
+  {
+    "id": "phrm3101-transplant-medicines-case-3-introductory",
+    "revision": 1,
+    "caseSha256": "494282576e71870f0992e1922d278f03c518aca641b867a7ee0b25efc92d09e4",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "reportSha256": "248be9e5195725afe46da119f98707a6ee8613d1fdacb5bab4e3cb08bfe7462b"
+  },
+  {
     "id": "starter-phrm2102-hypertension-heart-failure-advanced-mixed",
-    "revision": 2,
-    "caseSha256": "7ceb15e775b115e5f114afc6dad3374973248c596469d74efab06b81cd54599f",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "237adf243e4df7975be1ac922580b3efc00dd8813a7bc42068539d79ee62d3a2"
+    "revision": 3,
+    "caseSha256": "b67d72e254ba5edd0d8590aa708a0e344f8b7a07a35ed2477347eeb97fbcbc19",
+    "evidenceSha256": "84787913f9153a59dbad83eb8d130993412521cff451ba6ebec801d20f3f5da2",
+    "reportSha256": "2a930fd675f0c2d259c2ff1c4f15bc52f8b4588651c5c6a202d34404fe6e4dae"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-advanced-selection",
-    "revision": 2,
-    "caseSha256": "0c3be4cb4c36c0cac32d43fc8feb305e94d2b74c5acc3be3d615f6b7daf1bf72",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "0a1cc2957e55d2208f2d44da3ce7ede2d16e94b45ef617c96aefc063aa319954"
+    "revision": 3,
+    "caseSha256": "cdf5321a61a03e2bdb445e33ce12adfd684f3102750285c10f70dfe99ffdf731",
+    "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+    "reportSha256": "6fe0673b005bd18ac34b65aead0bcd553ee0603566b8f53fb49154dccc6665bb"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-advanced-written",
-    "revision": 2,
-    "caseSha256": "8a49e5ff20ece6421bca7dcedfa66031effd2d1f618df2662214f8091a737925",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "32e08312b663f3da379c73f2fc0bee6f1034cf45ad810ebb23fcd85b9a725ea7"
+    "revision": 3,
+    "caseSha256": "68960431875b4d495de57f099231fa2659c0849d3dab5351fd7a6b407b6fcd54",
+    "evidenceSha256": "870f9cefd0683c0b01cbd914df633d422e0b73a86ba51a050a5f8f7f97b94168",
+    "reportSha256": "97ed8f79cd3d6ab741802fd63984e5fefa36fc49529d8fd045b8a5992a937ac8"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-intermediate-mixed",
-    "revision": 2,
-    "caseSha256": "c45ed927fab0ffd585de0de60b0d3eefa1914ce5288978dfed3e3b52112e1953",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "bec41261c25bd161ca2935af042a1efdcc2213313c413c5f0d1a71fa5fc89674"
+    "revision": 3,
+    "caseSha256": "87012e835b5d27831c5ef202ebffd5c000a11fdc65288df2b60110550e1ff27a",
+    "evidenceSha256": "47167b649fe5b81a77788f548ad9d7bee1ea2d1b07b2151545e0a5d144e084d3",
+    "reportSha256": "b0931f49f0e01b99ae9beece565bb2225c304cb806ccfbefb83fa81e5be6379e"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-intermediate-selection",
-    "revision": 2,
-    "caseSha256": "23d49cce140af5816f2830d9eaa9c0fb2c0c1d8ceaeb3cf6b42af9290f7d4709",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "7dc0e91b0a2536592b347b4224aeafdcf72d8c6cca2e727ea281b59928afdd64"
+    "revision": 3,
+    "caseSha256": "d4880645be05dab0a767e1e3949fc86508fc3bb7fdad50503b919aa3d6912e1e",
+    "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+    "reportSha256": "c573ada37f816d0a90d061e56626af4ff4ed12ff467fa4a13376d787d63e64de"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-intermediate-written",
-    "revision": 2,
-    "caseSha256": "9a2cc945a368b16401594702f71b92eea3ac73b1209bbc9d8a8fb73c6eeb8d94",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "48e1a59a3a98f90e530b091b7e3b57cda5f7216490f878ba4c37f0f3155189d8"
+    "revision": 3,
+    "caseSha256": "e56579fcdca70853ab4133f01ddd55c2d17fd435bf96f97e3a25711bed47123f",
+    "evidenceSha256": "870f9cefd0683c0b01cbd914df633d422e0b73a86ba51a050a5f8f7f97b94168",
+    "reportSha256": "f565ee4d397596a63d17d5c977aab2e2e1c2489e6d4cf524175c8d743f320ce3"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-introductory-mixed",
-    "revision": 2,
-    "caseSha256": "cec244e685a6ba60e5dd403d7f317de6fe04f7939c271e615f99d1beac13cca0",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "1471ad4082a8422592ae86926a0e5b6eb55dd18b30644d81fdcb491bf8885b52"
+    "revision": 3,
+    "caseSha256": "58670d085261cb82e6cdc7fd0d22be4206c7866370564aceb22f40cc8e30bdc8",
+    "evidenceSha256": "c65a9a8cc5ab25973dc440687e7da4a7e0b3da33e4b2f16e9e6513b1cda0546e",
+    "reportSha256": "9a791bfba2ac1cc6d73dc95dca687da21fa8860465bcef0617fc78b208521bb1"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-introductory-selection",
-    "revision": 2,
-    "caseSha256": "cebdc23dbe54f1e61b3d2e6fffa42a4d05088db5b9b83a0cc9531bc075274339",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "18dcf39becd3c5deb808e2d1044d83fe126a78fa11000c3d8836dacde7c9785a"
+    "revision": 3,
+    "caseSha256": "e74b1e8ec97bb75d4c30a2c64794e8c648a8b6a0f6b42abb756c4daf7c579157",
+    "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+    "reportSha256": "7ebb710a36ae17495d235d69e0f7a751aebbc7bb6435be8ac6339f97c4d07609"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-introductory-written",
-    "revision": 2,
-    "caseSha256": "255ab68353f9df717ad9e66a69a19afe327054da19884dc04a0b46b2f5ca7954",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "reportSha256": "f761f666dfdcb888dab2d3ac0cd732fda98598ea4782248ee1df774f3a3d5b78"
+    "revision": 3,
+    "caseSha256": "f8f70d80a1bda1bfdcbc72f078dd1ac1fc6661a055b592e1fec32c5a68621e63",
+    "evidenceSha256": "870f9cefd0683c0b01cbd914df633d422e0b73a86ba51a050a5f8f7f97b94168",
+    "reportSha256": "5cdfa746a3b097b0547462dc1f8e1ee54b38d43f5875ff0f9b378f9e5d53bc92"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-advanced-mixed",
-    "revision": 2,
-    "caseSha256": "5540b5cfd4bdd459600696010130546fd55a1ea2420fd73129ddf95cc5b31868",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "5ad44d3870b718800abfcbbc5daf397396ee59aa102875a528257740ea53a85f"
+    "revision": 3,
+    "caseSha256": "6c3aa1d5709410de7573ee68d52205c5025d01b63f1b1b9712da29c5a3a1c0e7",
+    "evidenceSha256": "916337323d38ea1a200f5beb599c4af49bc1e01f4e7c9fba80871c699cb35de0",
+    "reportSha256": "fa6f2b307813265db1345c06a608059686cafb057bf045036ff5120b8f1273ad"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-advanced-selection",
-    "revision": 2,
-    "caseSha256": "b011bdf4e84e0daf57c8c76ff21510cbe877c87d79b87dbad5386e72e2255b6d",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "b13f5e3fb04765dbc7a1f2cc912fe5e6a3cd8d8a95efd6caa52e53c98742f622"
+    "revision": 3,
+    "caseSha256": "9fe1d681f1cca1ab755d535de40b7786ad4af93aa773a8b30ac61d3de10838be",
+    "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+    "reportSha256": "2d4eb26446d660f663e0d05b907b680f14b48ff2fc79200855970a8c4301f82a"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-advanced-written",
-    "revision": 2,
-    "caseSha256": "761c3fe9123c6d50385a989d67299109889cf8760afe988337d6eec530738a82",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "072a2c518811cf661a67deac7fb9e0b1bf7fe19120900b4d6b7d1b71b7f1e8b4"
+    "revision": 3,
+    "caseSha256": "4906ed5bad797fde00138f7ca2c84f381d01d29ad2f9bd05bdc8171b186fa5a2",
+    "evidenceSha256": "57e1a7717cf025147997a57f2a3f7b0e67626caa0eeb4f9e36f33cbcbe460ffa",
+    "reportSha256": "931789910a68b91bf22a76ea03c02aeb6951b12e91325470938e54385b10acdf"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-intermediate-mixed",
-    "revision": 2,
-    "caseSha256": "c28f8bab0706ab888f36c7c8c581312b51893877d54a3db5fc9ff54b3aa08965",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "80194ed85d8e9c2db45955222ce965e391009ccbee9fdb5d52a8f0603d3969a2"
+    "revision": 3,
+    "caseSha256": "1284214923191b6e8edbe9c586564e8d1a32c6bb2eff952e3f826b190133c42f",
+    "evidenceSha256": "1ceb55672d11b8cd35e1265df8e3af837264cc1225094a7cf0468db6e8c49a75",
+    "reportSha256": "0349f6dee7f2a3feb1d2f02efd8d656a17ff3a0b465ce0427b66790405414547"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-intermediate-selection",
-    "revision": 2,
-    "caseSha256": "562086a5e9b4581b4b277ab87011947924f9f865256c09cc9ce04481af2032c5",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "2b987399534053fe48f0e7707db2f83f5e31c6ddfbf7f43c02884061a65fb77e"
+    "revision": 3,
+    "caseSha256": "e94f0b868ed6aea168fb279f5a26083ddfbd8d7adaad13e4fac1e94e07463d0b",
+    "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+    "reportSha256": "fca7bbb68a4dc1541ab00bd208ccfef47ee16a494620f1a2853aaf1404f6ded6"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-intermediate-written",
-    "revision": 2,
-    "caseSha256": "9a956e9b765e740aa37e496954bf2939b794bd292c3d18b7cd42dcf007107c4f",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "6f2a1a03450ec07905be613f0333543aa81957d6ecdb9f498b9092316383e7af"
+    "revision": 3,
+    "caseSha256": "8ebbaa855504a9bc1652cae7b2e51c3bbda070cb1f5a40d226ff910c911484a4",
+    "evidenceSha256": "57e1a7717cf025147997a57f2a3f7b0e67626caa0eeb4f9e36f33cbcbe460ffa",
+    "reportSha256": "b90e474a8acbe5599802afadffc28a44c0b3bdf9e4d3fcba6f2e4a34826b308f"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-introductory-mixed",
-    "revision": 2,
-    "caseSha256": "36edbe17f0809b9d1c1c13f1b434b28d3c493b85fdee5124427a0b18c95feda1",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "b7b75fa0b2aa515805ba944e3715cf7cfa745193dc0b1e338e981ee6231b9870"
+    "revision": 3,
+    "caseSha256": "1f5cff3d0b8a1ccdb82aaf6070d2ad707a81f9248b4ccdf7ce2dd595b02ca7c6",
+    "evidenceSha256": "1ceb55672d11b8cd35e1265df8e3af837264cc1225094a7cf0468db6e8c49a75",
+    "reportSha256": "0ca1ba6868ec3e9a69a4b58152dea0519854a8638f22918a3195b2baf2b6553c"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-introductory-selection",
-    "revision": 2,
-    "caseSha256": "b5ac4325250525c334f27d383007359f9e7fab8339d606f92ceebebabb4d7b82",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "7868f7e562b475d53f6c91f18a3c68765b19df58f41ae521a6a441d3f2d127f4"
+    "revision": 3,
+    "caseSha256": "e8b4ec4546330bb88b8104e41e002a1a64a8cc54ff1b276f069f2081fdbeb381",
+    "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+    "reportSha256": "d3ea9fa4532dc3732e916107136795e3b4faa9fcacebb3ee10147cf2ada1a9f7"
   },
   {
     "id": "starter-phrm3101-asthma-and-copd-introductory-written",
-    "revision": 2,
-    "caseSha256": "e542ec02b811f4bb7bb122138e5ff749996e264219b7d9a0fefd6221d2936d1d",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "reportSha256": "4764e8cf48e4054c335890708c0f61c33e244df440a2c3e5b39867fdb30eece9"
+    "revision": 3,
+    "caseSha256": "1757867f4b0294ab2e293a47d34a2bf354675ed63148959b7c1c5bb9b8c18f0a",
+    "evidenceSha256": "57e1a7717cf025147997a57f2a3f7b0e67626caa0eeb4f9e36f33cbcbe460ffa",
+    "reportSha256": "b93a4e1edfd3bdfe11d26589efcd04b3088e12020718eef1bfb9e26620de0ff3"
   }
 ]

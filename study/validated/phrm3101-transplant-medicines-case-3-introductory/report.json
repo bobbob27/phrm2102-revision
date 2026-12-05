@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "494282576e71870f0992e1922d278f03c518aca641b867a7ee0b25efc92d09e4",
+  "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+  "verifierId": "codex-additional-topics-blind-verifier",
+  "runId": "codex-additional-topics-blind-verifier/2026-12-05/jordan-introductory/421f1dd3-8632-4488-8010-d72e661390a2",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "494282576e71870f0992e1922d278f03c518aca641b867a7ee0b25efc92d09e4",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "verifierId": "codex-additional-topics-blind-verifier",
+    "runId": "codex-additional-topics-blind-verifier/2026-12-05/jordan-introductory/421f1dd3-8632-4488-8010-d72e661390a2",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-jordan-introductory",
+      "score": 9.7,
+      "reasoning": "Verified the combined Australian product information for formulation, sampling times, assays and separate renal monitoring."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-jordan-introductory",
+      "score": 9.2,
+      "reasoning": "Each form tests separate interpretive tasks and carries equal available marks."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Trough collection is normally just before the next scheduled dose. Therapeutic drug monitoring supports adequate immunosuppression or detection of excessive exposure in a patient who feels well. The sign-off time differs from collection time. Capsule strength is needed for total milligrams."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Prograf PI supports tacrolimus for immunosuppression after kidney transplant and therapeutic drug monitoring. The questions concern a clinician-arranged test rather than treatment selection."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Jordan is in scheduled post-transplant follow-up. No result or acute symptom requiring separate referral is given. The question of timing belongs to the existing transplant clinic."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The two forms distinguish requested timing, purpose of monitoring, the collection timestamp and dose information needed to interpret exposure."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The four guides credit pre-dose or end-of-interval wording, either adequate immunosuppression or avoiding toxicity with an explanation, collection versus reporting, and strength per capsule. If strengths are mixed, strength and number for each remain within the criterion."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case interprets an existing clinician-led plan or examines how treatment is used, without asking the learner to make a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interacting combination is presented or required by the questions. Medication reconciliation and follow-up remain supervised."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 week 11 includes immunosuppressant medicines and solid organ transplants. The items practise transplant monitoring and medication-history reasoning."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked UQ PHRM3101 and the original combined Australian Prograf/Advagraf XL PI. Sections 2 and 4.2 establish capsule strengths, formulation and supervised conversion. Sections 4.2, 4.4 and 5.2 support formulation-specific collection, interpretation in context of assay and specimen, and use of additional renal monitoring."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-trough-in-relation-to-dose",
+    "connect-monitoring-with-exposure",
+    "choose-record-for-collection-time",
+    "verify-total-capsule-dose"
+  ]
+}

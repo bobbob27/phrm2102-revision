@@ -10,7 +10,7 @@ import { validateStudyCase } from '../study/schema.mjs';
 import { studyRecord, validatedStudy } from '../study/evidence.mjs';
 import { generateStudyDraft } from '../study/generate.mjs';
 import { previewCases } from '../study/preview-cases.mjs';
-import { filterOptions, selectionMarks } from '../study/scoring.mjs';
+import { allQuestions, paperCount, questionOptions, selectionMarks, takePaper } from '../study/scoring.mjs';
 
 const catalog = createStudyCatalog();
 const cases = previewCases(catalog);
@@ -20,7 +20,15 @@ const draft = {
   ...structuredClone(preview), id: 'synthetic-case-test', kind: 'draft',
   generation: { authorId: 'test-author', runId: 'author-run' },
 };
-for (const question of draft.sections.flatMap(({ questions }) => questions)) question.sources = ['course-source', 'clinical-source'];
+for (const [index, set] of [draft.sections[0].questions, ...draft.sections[0].alternatives].entries()) {
+  const [selection, , lookup] = set;
+  set[0] = { id: selection.id, type: 'choice', count: 1, marks: 1, accepted: [['a']],
+    prompt: 'Choose the first test label for set ' + (index + 1) + '.',
+    options: [{ id: 'a', label: index === 0 ? 'Alpha' : 'Delta' }, { id: 'b', label: 'Beta' }, { id: 'c', label: 'Gamma' }],
+    explanation: 'Synthetic review fixture.' };
+  lookup.prompt = 'Look up the synthetic reference in set ' + (index + 1) + '.';
+}
+for (const question of allQuestions(draft)) question.sources = ['course-source', 'clinical-source'];
 
 const evidence = {
   schemaVersion: 1, courseId: draft.courseId, topicId: draft.topicId, checkedBy: 'independent-source-checker',
@@ -35,7 +43,8 @@ const evidence = {
 const bytes = (object) => Buffer.from(JSON.stringify(object));
 const record = studyRecord(bytes(draft), bytes(evidence), catalog, '2026-01-03');
 
-function makeReport() {
+function makeReport(recordUnderTest = record) {
+  const record = recordUnderTest;
   const { caseSha256, evidenceSha256 } = record;
   const identity = { schemaVersion: 1, caseSha256, evidenceSha256, verifierId: 'test-verifier', runId: 'test-review-run' };
   return {
@@ -46,6 +55,10 @@ function makeReport() {
     checks: Object.fromEntries(checkNames.map((name) => [name, { verdict: 'pass', reasoning: 'Synthetic review' }])),
     reviewedQuestions: record.questions.map(({ id }) => id),
     findings: [],
+    quality: {
+      clinical: { reviewerId: 'test-clinical-reviewer', runId: 'test-clinical-run', score: 9, reasoning: 'Synthetic clinical review.' },
+      questions: { reviewerId: 'test-question-reviewer', runId: 'test-question-run', score: 9, reasoning: 'Synthetic question review.' },
+    },
   };
 }
 
@@ -58,12 +71,28 @@ test('each format is validated against the actual question types and exercise di
   expect(() => validateStudyCase({ ...preview, topicId: 'asthma-and-copd' }, catalog)).toThrow(/selected course/);
 });
 
-test('filters medication and process choices by the existing therapeutic classes and search', () => {
-  const { medicine, process } = catalog.phrm2102;
-  const className = 'ACE inhibitors';
-  expect(filterOptions(medicine, className, 'ram')).toEqual([{ id: 'ramipril', label: 'Ramipril', classes: [className] }]);
-  expect(filterOptions(process, className, 'RENIN').map(({ id }) => id)).toContain('renin-angiotensin-aldosterone-system');
-  expect(filterOptions(process, className, 'entirely-missing')).toEqual([]);
+test('fixed choices are authored lists and lookup questions use the full course catalogue', () => {
+  const course = catalog.phrm2102;
+  const set = { type: 'medicine', choices: ['ramipril', 'candesartan'] };
+  expect(questionOptions(set, course).map(({ id }) => id)).toEqual(['candesartan', 'ramipril']);
+  expect(questionOptions({ type: 'medicine-lookup' }, course)).toBe(course.medicine);
+  expect(paperCount(preview)).toBe(2);
+  expect(allQuestions(takePaper(preview, 0)).map(({ id }) => id)).not.toEqual(allQuestions(takePaper(preview, 1)).map(({ id }) => id));
+});
+
+test('retry papers stay aligned across follow-ups and receive equal marks', () => {
+  const caseData = {
+    sections: [
+      { scenario: 'Initial scenario', questions: [{ id: 'first-a' }], alternatives: [[{ id: 'first-b' }]] },
+      { scenario: 'Later finding', questions: [{ id: 'later-a' }], alternatives: [[{ id: 'later-b' }]] },
+    ],
+  };
+  expect(paperCount(caseData)).toBe(2);
+  expect(allQuestions(takePaper(caseData, 1)).map(({ id }) => id)).toEqual(['first-b', 'later-b']);
+  expect(allQuestions(takePaper(caseData, 2)).map(({ id }) => id)).toEqual(['first-a', 'later-a']);
+  const uneven = structuredClone(preview);
+  uneven.sections[0].alternatives[0][0].marks += 1;
+  expect(() => validateStudyCase(uneven, catalog)).toThrow(/same total marks/);
 });
 
 test('selection marking accepts complete alternative sets in either order and rejects partial answers', () => {
@@ -93,9 +122,37 @@ test('review rejects stale evidence, reviewer self-approval and unresolved disag
   const disagreement = makeReport();
   disagreement.blind.answers[0].choices = [];
   expect(() => validatedStudy(record, disagreement, '2026-01-03')).toThrow(/acceptable answers/);
+  const lacksScores = makeReport();
+  delete lacksScores.quality;
+  expect(() => validatedStudy(record, lacksScores, '2026-01-03')).toThrow(/9\/10/);
+  const lowScore = makeReport();
+  lowScore.quality.questions.score = 8.9;
+  expect(() => validatedStudy(record, lowScore, '2026-01-03')).toThrow(/schema/);
   const written = structuredClone(draft);
   written.sections[0].questions.find(({ type }) => type === 'written').points[0].marks = 2;
   expect(() => studyRecord(bytes(written), bytes(evidence), catalog)).toThrow(/Written marking points/);
+});
+
+test('release rejects answers exposed in another item or spelled out for a medicine lookup', () => {
+  function verify(alter) {
+    const changed = structuredClone(draft);
+    alter(changed.sections[0], changed);
+    const changedRecord = studyRecord(bytes(changed), bytes(evidence), catalog, '2026-01-03');
+    return validatedStudy(changedRecord, makeReport(changedRecord), '2026-01-03');
+  }
+  expect(() => verify(({ questions }) => {
+    questions[0].options[1].label = questions[1].modelAnswer;
+  })).toThrow(/exposes an answer/);
+  expect(() => verify(({ questions }, caseData) => {
+    const key = questions[2].accepted[0][0];
+    caseData.title = catalog.phrm2102.medicine.find(({ id }) => id === key).label + ' revision';
+  })).toThrow(/names the answer/);
+  expect(() => verify(({ questions, alternatives }) => {
+    alternatives[0][2].prompt = questions[2].prompt;
+  })).toThrow(/repeat a question/);
+  expect(() => verify(({ questions, alternatives }) => {
+    alternatives[0][1].modelAnswer = questions[1].modelAnswer;
+  })).toThrow(/repeat an exact/);
 });
 
 test('release requires exact case, evidence and report bytes and excludes fixtures from Pages', () => {

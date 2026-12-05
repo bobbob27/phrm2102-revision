@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "courseId": "phrm2102",
+  "topicId": "arrhythmias",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
+  "sources": [
+    {
+      "id": "course-profile",
+      "type": "course",
+      "title": "UQ PHRM2102 course profile",
+      "edition": "Semester 2, 2026",
+      "locator": "Learning outcomes and learning activities",
+      "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM2102-60343-7660",
+      "verifiedOn": "2026-12-05",
+      "notes": "Public course context for this independent study exercise."
+    },
+    {
+      "title": "Stroke prevention in atrial fibrillation",
+      "url": "https://www.heartfoundation.org.au/getmedia/eb9cefa4-c201-478b-a787-5402beaccc0a/Clinical_Fact_Sheet_-_Stroke_AF.pdf#page=1",
+      "locator": "Page 1, CHA₂DS₂-VA factors, stroke prevention and modifiable bleeding risk",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Eliquis Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/eliquis",
+      "locator": "Sections 4.1, 4.4, 4.5 and 5.1, atrial fibrillation, bleeding and factor Xa",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "CSANZ expert position statement on AF ablation",
+      "url": "https://ctsurg.com.au/wp-content/uploads/2025/05/2023-CSANZ-guidelines-on-catheter-and-surgical-ablation.pdf#page=23",
+      "locator": "Page 23, selection of long-term anticoagulation after ablation",
+      "edition": "2023",
+      "type": "clinical",
+      "id": "reference-3",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    }
+  ]
+}

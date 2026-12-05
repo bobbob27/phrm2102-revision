@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-hypertension-heart-failure-case-2-advanced",
+  "familyId": "phrm2102-hypertension-heart-failure-case-2",
+  "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
+  "difficulty": "advanced",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "The purpose of each medicine after a heart failure admission",
+  "sections": [
+    {
+      "scenario": "Clare is clinically stable after a heart-failure admission. The discharge echo records ejection fraction 32%. The current regimen includes sacubitril/valsartan, an established evidence-based beta blocker and empagliflozin. A mineralocorticoid receptor antagonist is being considered by the treating team. The loop diuretic remains separately listed for the congestion plan.",
+      "questions": [
+        {
+          "id": "judge-additive-therapy",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Clare asks if the proposed new medicine means the beta blocker has failed. How should the regimen be interpreted?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The new class replaces an evidence-based beta blocker when symptom control has improved."
+            },
+            {
+              "id": "option-2",
+              "label": "The new class performs the same role as a beta blocker but is selected using a different blood test."
+            },
+            {
+              "id": "option-3",
+              "label": "The two can address different pathways, so reviewing the addition does not establish failure of the prescribed beta blocker."
+            },
+            {
+              "id": "option-4",
+              "label": "Four classes should be treated as a sequential series, with one stopped whenever the next is considered."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "HFrEF treatment can combine therapies with distinct mechanisms. A review for an MRA is not evidence that a beta blocker has failed."
+        },
+        {
+          "id": "avoid-inference-from-plan",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which information would be needed to decide whether the current beta blocker has actually been used long enough to assess its effects?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The medicine and dose Clare actually took, and the timing of its initiation or changes."
+            },
+            {
+              "id": "option-2",
+              "label": "The original prescribed beta-blocker dose and date of the transfer record."
+            },
+            {
+              "id": "option-3",
+              "label": "The beta-blocker dispensing dates and nominal days of supply without confirming actual use."
+            },
+            {
+              "id": "option-4",
+              "label": "The latest beta-blocker dose and the date Clare first noticed cardiac symptoms."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "A treatment plan describes intent. Interpreting effects requires the actual medicine exposure and timing."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "distinguish-regimen-class",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "An older repeat lists ramipril. Which detail becomes important when checking this entry against Clare’s current medicines?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-6"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Whether Clare has used ramipril recently and whether the prescriber intended sacubitril/valsartan to replace it."
+              },
+              {
+                "id": "option-2",
+                "label": "Whether the newer issue date is enough to confirm that use of ramipril ceased."
+              },
+              {
+                "id": "option-3",
+                "label": "Whether both names should be retained as current medicines because both are present on a record."
+              },
+              {
+                "id": "option-4",
+                "label": "Whether both are active repeats, leaving their purpose and actual use to the next annual review."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "The ACE inhibitor and sacubitril/valsartan must not overlap. Verify actual use and current intent with the treating team."
+          },
+          {
+            "id": "check-washout-rationale",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "If the old ACE inhibitor was actually taken, which known risk explains why the prescribing team must clarify its last administration before continuing the switch?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-6"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A direct increase in risk of bradycardia due to dual beta blockade."
+              },
+              {
+                "id": "option-2",
+                "label": "Angioedema from overlapping effects of ACE inhibition and neprilysin inhibition."
+              },
+              {
+                "id": "option-3",
+                "label": "Worsening congestion caused by combining two medications that inhibit renal water excretion."
+              },
+              {
+                "id": "option-4",
+                "label": "Hypoglycaemia from the overlap increasing insulin secretion."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "The Australian consensus recommends a washout of at least 36 hours between an ACE inhibitor and sacubitril/valsartan to reduce angioedema risk."
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "At review the potassium is 5.4 mmol/L, above the lab’s range. The creatinine result has also risen since discharge. Clare reports using a potassium-containing salt substitute. The prescriber asks for a reconciliation summary before any new prescription is issued.",
+      "questions": [
+        {
+          "id": "apply-mra-safety-to-new-results",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "How should the newly available information change the discussion of the proposed addition?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-4"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The raised potassium and change in renal function need prescriber review before assuming the proposed medicine can be started."
+            },
+            {
+              "id": "option-2",
+              "label": "The proposed medicine can be started as originally considered because it addresses risk rather than congestion."
+            },
+            {
+              "id": "option-3",
+              "label": "The creatinine change matters only if the repeat ejection fraction has fallen."
+            },
+            {
+              "id": "option-4",
+              "label": "Stopping the salt substitute would establish eligibility immediately without checking the existing results."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Hyperkalaemia and renal function matter to MRA initiation. The clinician reviews the new results and contributors before revising the plan."
+        },
+        {
+          "id": "reconcile-potassium-exposure",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What should appear alongside the current prescriptions in the handover about possible potassium contributors?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-4"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Only the brand name of the table salt Clare previously chose."
+            },
+            {
+              "id": "option-2",
+              "label": "A note that non-prescription products were present but no details about their contents."
+            },
+            {
+              "id": "option-3",
+              "label": "The specific potassium-containing substitute and how often Clare uses it."
+            },
+            {
+              "id": "option-4",
+              "label": "The plan to add an MRA treated as confirmed exposure already."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "Potassium-containing substitutes can add to potassium exposure. Actual use is separate from a planned medicine that was not issued."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "explain-combined-potassium-risk",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which effect of mineralocorticoid receptor blockade explains why the treating team must pay attention to the already elevated potassium?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-4"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Reduced renal sodium reabsorption necessarily forces increased potassium loss."
+              },
+              {
+                "id": "option-2",
+                "label": "Reduced aldosterone action increases cellular uptake of all circulating potassium."
+              },
+              {
+                "id": "option-3",
+                "label": "Increased potassium secretion into the distal nephron can rapidly remove excess potassium."
+              },
+              {
+                "id": "option-4",
+                "label": "Reduced aldosterone-mediated potassium secretion can promote potassium retention."
+              }
+            ],
+            "accepted": [
+              [
+                "option-4"
+              ]
+            ],
+            "explanation": "Blocking the action of aldosterone can reduce renal potassium excretion. Current potassium and other factors influence the safety assessment."
+          },
+          {
+            "id": "separate-current-from-proposed-exposure",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which statement best captures what is known about the raised potassium and the new proposal?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-4"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The creatinine rise establishes reduced clearance as the sole cause of the potassium change."
+              },
+              {
+                "id": "option-2",
+                "label": "The recent history shows the salt substitute alone explains both laboratory findings."
+              },
+              {
+                "id": "option-3",
+                "label": "The report shows an existing abnormality that can affect future prescribing. It cannot be attributed to a medicine that has not been issued."
+              },
+              {
+                "id": "option-4",
+                "label": "The two values are unchanged from the discharge baseline and only need review after initiation."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "The potassium result matters now, but an unstarted medicine has not contributed to it. Confirm the full current history and discuss the new information with the prescriber."
+          }
+        ]
+      ]
+    }
+  ]
+}

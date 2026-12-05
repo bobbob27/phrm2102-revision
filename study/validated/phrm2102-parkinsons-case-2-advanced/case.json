@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-parkinsons-case-2-advanced",
+  "familyId": "phrm2102-parkinsons-case-2",
+  "topicId": "parkinsons",
+  "courseId": "phrm2102",
+  "difficulty": "advanced",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Resolving an incomplete Parkinson’s medicine record",
+  "sections": [
+    {
+      "scenario": "Ari’s hospital list records a standard Madopar capsule labelled 100 mg levodopa and 25 mg benserazide. The community list records Madopar HBS 125 but does not show the number of capsules taken per dose or when the entry took effect. A trainee wants to use that list to explain an apparent change in how soon symptoms respond after a dose.",
+      "questions": [
+        {
+          "id": "assess-time-to-effect-evidence",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which additional comparison is most informative for judging whether the symptoms changed after a formulation switch?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Compare time to relief using the instructed dose times on each list and assume those are the times Ari took the doses."
+            },
+            {
+              "id": "option-2",
+              "label": "Compare time from doses actually taken to symptom changes before and after the confirmed switch."
+            },
+            {
+              "id": "option-3",
+              "label": "Compare relief after known dose times without confirming the formulation used on those days."
+            },
+            {
+              "id": "option-4",
+              "label": "Compare any changes in symptoms on two dispensing dates without checking when the new formulation was first taken."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "The exposure and symptom times must refer to actual doses. A document date does not establish when any change took effect."
+        },
+        {
+          "id": "separate-medicine-identifiers",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What is needed to isolate a possible effect of the different release form from a change in dose?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Whether the two printed brand names share the term Madopar."
+            },
+            {
+              "id": "option-2",
+              "label": "Whether the number of capsules per dose and schedule stayed the same after the verified switch."
+            },
+            {
+              "id": "option-3",
+              "label": "Whether the old pack describes the first ingredient before the second."
+            },
+            {
+              "id": "option-4",
+              "label": "Whether a later symptom note uses the word “modified”."
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ],
+          "explanation": "Identical strength per capsule does not establish the total dose or timing actually used. Both can affect the comparison."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "evaluate-edited-note",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "The trainee claims that a later response proves less precursor reached the brain. What is the most defensible interpretation?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A change in time to response proves a reduction in the amount reaching the brain."
+              },
+              {
+                "id": "option-2",
+                "label": "The recorded response fixes the duration of benefit even without a later observation."
+              },
+              {
+                "id": "option-3",
+                "label": "Release can change the timing of exposure. These observations cannot quantify total central exposure."
+              },
+              {
+                "id": "option-4",
+                "label": "A changed time to effect establishes that the precursor was replaced by a direct receptor agonist."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "The release profile can change the timing of effect. The patient reports and incomplete product history provide no measurement of total central exposure."
+          },
+          {
+            "id": "contrast-hbs-claims",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which statement about the HBS formulation is supported by its Australian product information?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The formulation prolongs release without relying on a different active-ingredient pair."
+              },
+              {
+                "id": "option-2",
+                "label": "HBS refers to an increased benserazide ratio that delays central conversion."
+              },
+              {
+                "id": "option-3",
+                "label": "HBS describes a separate indication, with no change in the dose delivery pattern."
+              },
+              {
+                "id": "option-4",
+                "label": "The term describes a capsule that is dissolved in water to obtain a rapid effect."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "HBS is a prolonged-release formulation of the same medicine combination."
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "An original pack and a current prescriber letter confirm the intended switch to Madopar HBS. The old bottle is still at home. Ari explains that some diary entries refer to the old bottle and some to the new pack, without identifying which was taken on which day.",
+      "questions": [
+        {
+          "id": "interpret-diary-evidence",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What is the most defensible way to use this diary while the team verifies the medicines taken?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Report symptom patterns while keeping formulation-specific estimates provisional."
+            },
+            {
+              "id": "option-2",
+              "label": "Classify every entry after the prescription date as HBS if the date is legible."
+            },
+            {
+              "id": "option-3",
+              "label": "Compare every entry labelled morning with every entry labelled evening as if these were formulation groups."
+            },
+            {
+              "id": "option-4",
+              "label": "Use the amount remaining in each pack at this visit to assign a formulation to each diary day."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "The diary can describe symptoms without supporting a formulation comparison until exposure is reconciled."
+        },
+        {
+          "id": "assess-partially-reconciled-record",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Ari can now link three dated entries to known products and dose times, but cannot verify the others. Which data can contribute to an initial product-specific comparison?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "All entries after the documented prescription change, including those without a recorded product."
+            },
+            {
+              "id": "option-2",
+              "label": "Only entries with less severe symptoms, since those show likely medication benefit."
+            },
+            {
+              "id": "option-3",
+              "label": "The three verified entries, with the remainder kept as observations of uncertain exposure."
+            },
+            {
+              "id": "option-4",
+              "label": "Any entries at consistent times of day, regardless of the product used."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "A product-specific comparison requires the product and dose time to be linked to the observation. A small set of verified entries can guide further discussion without treating uncertainty as resolved."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "select-use-history",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which recording method would let the team compare future symptom timing with known exposure?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Record each daily product and actual dosing time alongside onset and duration of the observed effect."
+              },
+              {
+                "id": "option-2",
+                "label": "Record symptom times and dispensing dates without identifying which capsule was taken each time."
+              },
+              {
+                "id": "option-3",
+                "label": "Record symptom intensity and intended directions with no field for actual dose times."
+              },
+              {
+                "id": "option-4",
+                "label": "Record symptom onset and the total capsule count without indicating which formulation preceded each episode."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "A timed product-specific dose and symptom log permits interpretation of individual observations."
+          },
+          {
+            "id": "separate-regimen-from-management",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which conclusion about the two containers is supported at this point?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "They establish that both products are part of the current intended regimen."
+              },
+              {
+                "id": "option-2",
+                "label": "They show both products are available to Ari. The current letter establishes the prescriber’s intent."
+              },
+              {
+                "id": "option-3",
+                "label": "They show the patient is taking both products at the same time."
+              },
+              {
+                "id": "option-4",
+                "label": "They establish that the old label is no longer relevant when accounting for actual recent use."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "Possession, instructions, and actual use are separate evidence types."
+          }
+        ]
+      ]
+    }
+  ]
+}

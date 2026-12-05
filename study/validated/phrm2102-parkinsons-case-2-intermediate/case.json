@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-parkinsons-case-2-intermediate",
+  "familyId": "phrm2102-parkinsons-case-2",
+  "topicId": "parkinsons",
+  "courseId": "phrm2102",
+  "difficulty": "intermediate",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Resolving an incomplete Parkinson’s medicine record",
+  "sections": [
+    {
+      "scenario": "Ari’s transfer record lists “levodopa 125 mg” for the current capsule. The pack says Madopar 125 standard capsules. A trainee suggests that the omitted ingredient must be a second dopamine precursor.",
+      "questions": [
+        {
+          "id": "revise-companion-role",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "How should the trainee revise the explanation of the companion ingredient?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "It limits peripheral conversion of the precursor to dopamine."
+            },
+            {
+              "id": "option-2",
+              "label": "It is converted to dopamine once it passes into the brain."
+            },
+            {
+              "id": "option-3",
+              "label": "It is a separate replacement source of dopamine that acts mainly outside the brain."
+            },
+            {
+              "id": "option-4",
+              "label": "It promotes conversion of the precursor to dopamine before it enters the brain."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Benserazide inhibits peripheral dopa decarboxylase. Levodopa supplies the precursor."
+        },
+        {
+          "id": "interpret-combination-record",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which entry accurately reconciles the strength indicated by the Madopar 125 standard capsule?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Levodopa 100 mg with benserazide 25 mg, standard capsule."
+            },
+            {
+              "id": "option-2",
+              "label": "Levodopa 125 mg with benserazide 25 mg, standard capsule."
+            },
+            {
+              "id": "option-3",
+              "label": "Levodopa 100 mg with benserazide 25 mg, HBS capsule."
+            },
+            {
+              "id": "option-4",
+              "label": "Levodopa 125 mg with no companion ingredient, standard capsule."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "The combined product name does not indicate 125 mg of levodopa. The standard capsule contains 100 mg levodopa and the equivalent of 25 mg benserazide."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "identify-which-record-to-check",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which evidence should the team use to resolve the incomplete description?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The previous dispensing label, even if a product change occurred afterwards."
+              },
+              {
+                "id": "option-2",
+                "label": "The brand and formulation on the actual pack, checked against the prescribing record."
+              },
+              {
+                "id": "option-3",
+                "label": "The incomplete transfer line together with an undated older medication list."
+              },
+              {
+                "id": "option-4",
+                "label": "A product information entry for Madopar without checking which formulation Ari brought."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "Check the concrete product and cross-check the intended prescription. Symptoms and dosing frequency are insufficient for identification."
+          },
+          {
+            "id": "explain-peripheral-site",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Why does the companion ingredient have to work mostly outside the brain in this combination?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Peripheral blockade preserves the conversion required in the brain."
+              },
+              {
+                "id": "option-2",
+                "label": "Peripheral blockade switches central dopamine receptors to a different neurotransmitter."
+              },
+              {
+                "id": "option-3",
+                "label": "Peripheral blockade allows the companion ingredient to replace dopamine centrally."
+              },
+              {
+                "id": "option-4",
+                "label": "Peripheral blockade makes brain conversion unnecessary by providing dopamine from the liver."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "The aim is to inhibit early conversion while preserving levodopa conversion into dopamine in the brain."
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The original product is a standard Madopar capsule. A revised transfer line now says only “Madopar HBS” and does not show whether a change was intended.",
+      "questions": [
+        {
+          "id": "resolve-intended-formulation",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which clarification would resolve how the HBS entry relates to the existing standard capsule?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Ask whether the HBS entry was intended to replace, supplement or simply correct the record of the standard capsule."
+            },
+            {
+              "id": "option-2",
+              "label": "Ask if the shared brand means the original and revised entries can be merged before the intended regimen is verified."
+            },
+            {
+              "id": "option-3",
+              "label": "Ask whether the HBS label indicates a different dopamine disorder."
+            },
+            {
+              "id": "option-4",
+              "label": "Ask whether a change in the capsule count would let the team substitute either formulation without checking intent."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "HBS identifies a prolonged-release form. A transfer line alone cannot establish whether it was intended to replace or supplement the standard product."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "limits-of-shared-composition",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What can the shared ingredients establish about the two documented products?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "They support comparable dose delivery at the same times."
+              },
+              {
+                "id": "option-2",
+                "label": "They identify the same active components without settling how the formulations release them."
+              },
+              {
+                "id": "option-3",
+                "label": "They establish that the HBS description is a duplicate entry."
+              },
+              {
+                "id": "option-4",
+                "label": "They establish that the strength must be the same across the packs."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "Ingredient identity does not establish release characteristics or strength."
+          }
+        ]
+      ]
+    }
+  ]
+}

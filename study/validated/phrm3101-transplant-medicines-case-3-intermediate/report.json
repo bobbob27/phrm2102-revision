@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "6ad695fde763470efd5e1eab3a860d873ffcd9a485263247f554d6471458207f",
+  "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+  "verifierId": "codex-additional-topics-blind-verifier",
+  "runId": "codex-additional-topics-blind-verifier/2026-12-05/jordan-intermediate/59ae20de-ba71-43ee-ad47-880a6c6c4ee4",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "6ad695fde763470efd5e1eab3a860d873ffcd9a485263247f554d6471458207f",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "verifierId": "codex-additional-topics-blind-verifier",
+    "runId": "codex-additional-topics-blind-verifier/2026-12-05/jordan-intermediate/59ae20de-ba71-43ee-ad47-880a6c6c4ee4",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-jordan-intermediate",
+      "score": 9.7,
+      "reasoning": "Verified the combined Australian product information for formulation, sampling times, assays and separate renal monitoring."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-jordan-intermediate",
+      "score": 9.2,
+      "reasoning": "Each form tests separate interpretive tasks and carries equal available marks."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The 8 am specimen follows the actual 7 am dose by one hour despite the order label. Actual previous use and administered timing matter. Serum creatinine, eGFR or another defensible renal function measure informs graft assessment separately from tacrolimus concentration."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Twice-daily Prograf and formulation-specific therapeutic monitoring are supported by the PI. The scenario interprets a post-dose result rather than making a dosage recommendation."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The transplant team is already reviewing an incorrectly labelled sample. The learner supplies the time discrepancy and future collection information to that team without advising a medication change."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The forms distinguish an order label from actual exposure and drug level from renal function. A future confirmed timed sample helps the specialist check the intended interval."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "An earlier actual timing pattern, missed or extra doses, and strength or quantity changes fit the open use-history guide. Blood urea or a cystatin C filtration estimate can fit the defensible renal-measure criterion. Actual administration and collection times or equivalent verified elapsed timing satisfy the final guide."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case interprets an existing clinician-led plan or examines how treatment is used, without asking the learner to make a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interacting combination is presented or required by the questions. Medication reconciliation and follow-up remain supervised."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 week 11 includes immunosuppressant medicines and solid organ transplants. The items practise transplant monitoring and medication-history reasoning."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked UQ PHRM3101 and the original combined Australian Prograf/Advagraf XL PI. Sections 2 and 4.2 establish capsule strengths, formulation and supervised conversion. Sections 4.2, 4.4 and 5.2 support formulation-specific collection, interpretation in context of assay and specimen, and use of additional renal monitoring."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-actual-interval",
+    "check-representativeness-of-dose",
+    "distinguish-label-and-observed-dose",
+    "identify-function-measure",
+    "document-correct-labelling",
+    "specify-next-evidence"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-asthma-and-copd-case-2-intermediate",
+  "familyId": "phrm3101-asthma-and-copd-case-2",
+  "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
+  "difficulty": "intermediate",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Which asthma plan is Casey using?",
+  "sections": [
+    {
+      "scenario": "Casey’s updated asthma plan now sets out regular maintenance and as-needed use of Symbicort Turbuhaler 200/6. Casey reports fewer symptoms after using a puff, but has sometimes followed an older plan that records a different maintenance inhaler. The review is scheduled and Casey has no acute symptoms.",
+      "questions": [
+        {
+          "id": "reconcile-outdated-maintenance-inhaler",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Casey brings a still-active refill for the older maintenance inhaler. What should the pharmacist clarify before entering it as additional regular therapy?",
+          "explanation": "An active refill and old plan do not establish current prescribing intent. Verify the intended regimen with the asthma team.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "label": "Whether the prescriber intended the older inhaler to continue alongside the plan for the new combination, or whether that refill should be reconciled as superseded.",
+              "id": "option-1"
+            },
+            {
+              "label": "Whether Casey can fill both, since supply establishes the two were intended to continue.",
+              "id": "option-2"
+            },
+            {
+              "label": "Whether the old product should be reassigned to symptom relief solely because the new plan mentions maintenance.",
+              "id": "option-3"
+            },
+            {
+              "label": "Whether each plan is dated, since two dated plans establish that the maintenance medicines serve separate current purposes.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ]
+        },
+        {
+          "id": "identify-separate-use-histories",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What would help the pharmacist check how closely Casey followed that plan?",
+          "explanation": "Separate the two patterns of use and match Casey’s account to the prescribed regimen.",
+          "sources": [
+            "course-profile",
+            "reference-3"
+          ],
+          "options": [
+            {
+              "label": "Total doses dispensed, recorded as taken regardless of purpose.",
+              "id": "option-1"
+            },
+            {
+              "label": "A history separating the scheduled doses actually taken from the doses used for symptoms.",
+              "id": "option-2"
+            },
+            {
+              "label": "The relative colour of both devices and the year they were prescribed.",
+              "id": "option-3"
+            },
+            {
+              "label": "The prescribed maximum number of doses entered as actual daily use.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "use-current-symptom-pattern",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which symptom history would add information beyond immediate relief after individual puffs?",
+            "explanation": "Night waking and activity limitation help describe symptom burden between relief doses.",
+            "sources": [
+              "course-profile",
+              "reference-3"
+            ],
+            "options": [
+              {
+                "label": "Whether the colour of the inhaler changed over the month.",
+                "id": "option-1"
+              },
+              {
+                "label": "Whether the dose counter moved on a single day.",
+                "id": "option-2"
+              },
+              {
+                "label": "Whether Casey likes the taste after inhaling the powder.",
+                "id": "option-3"
+              },
+              {
+                "label": "How often Casey wakes with symptoms or limits ordinary activities, and on which days.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-4"
+              ]
+            ]
+          },
+          {
+            "id": "identify-active-role-for-effect",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What explains the rapid bronchodilation Casey describes after taking the combination?",
+            "explanation": "Formoterol is the rapid-onset beta-2 agonist in this combination. Budesonide provides anti-inflammatory treatment.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "label": "The corticosteroid immediately changes airway calibre by acting directly on beta-2 receptors.",
+                "id": "option-1"
+              },
+              {
+                "label": "The corticosteroid is released as a separate capsule that Casey swallows.",
+                "id": "option-2"
+              },
+              {
+                "label": "The bronchodilator component activates beta-2 receptors and relaxes airway smooth muscle.",
+                "id": "option-3"
+              },
+              {
+                "label": "The two ingredients compete for a muscarinic receptor before the inhalation enters the lungs.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "An observed demonstration shows Casey exhaling into the dry-powder device after loading it. The pharmacist corrects that step and informs the asthma team that the current plan had also been followed inconsistently.",
+      "questions": [
+        {
+          "id": "consider-delivery-before-treatment-failure",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which inference is best supported before considering escalation?",
+          "explanation": "Review technique and use before treating poor symptom control as lack of response to the prescribed regimen.",
+          "sources": [
+            "course-profile",
+            "reference-3",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "label": "Incorrect technique and inconsistent use can limit effective exposure, so poor control alone cannot establish pharmacological failure.",
+              "id": "option-1"
+            },
+            {
+              "label": "If symptoms improve after any puff, technique can be ruled out as a contributor to poor control.",
+              "id": "option-2"
+            },
+            {
+              "label": "One successful correction now establishes correct delivery during prior weeks.",
+              "id": "option-3"
+            },
+            {
+              "label": "The observed error determines the degree of airway inflammation without further assessment.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "verify-device-step-after-teaching",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What would directly test whether Casey retained the correction at a later visit?",
+            "explanation": "An unaided demonstration of the actual device can verify the specific step during that visit.",
+            "sources": [
+              "course-profile",
+              "reference-3",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "label": "Ask whether the device feels more familiar, without seeing it used.",
+                "id": "option-1"
+              },
+              {
+                "label": "Observe Casey preparing and inhaling a dose without cueing the corrected step.",
+                "id": "option-2"
+              },
+              {
+                "label": "Use the next symptom count as direct evidence of the exhalation step.",
+                "id": "option-3"
+              },
+              {
+                "label": "Use dispensing frequency to determine which direction Casey exhaled.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,89 +1,133 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "23d49cce140af5816f2830d9eaa9c0fb2c0c1d8ceaeb3cf6b42af9290f7d4709",
-  "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "d4880645be05dab0a767e1e3949fc86508fc3bb7fdad50503b919aa3d6912e1e",
+  "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+  "verifierId": "codex-selection-pilot-blind-verifier",
+  "runId": "codex-selection-pilot-blind-verifier/2026-12-05/ben-intermediate/8213bd9e-384b-4df5-a67f-553956bf8756",
   "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "23d49cce140af5816f2830d9eaa9c0fb2c0c1d8ceaeb3cf6b42af9290f7d4709",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "d4880645be05dab0a767e1e3949fc86508fc3bb7fdad50503b919aa3d6912e1e",
+    "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+    "verifierId": "codex-selection-pilot-blind-verifier",
+    "runId": "codex-selection-pilot-blind-verifier/2026-12-05/ben-intermediate/8213bd9e-384b-4df5-a67f-553956bf8756",
     "answers": [
       {
-        "questionId": "which-ace",
+        "questionId": "choose-objective-tolerability-evidence",
         "choices": [
           [
-            "ramipril"
+            "option-2"
           ]
         ],
-        "reasoning": "Tritace PI sections 1 and 5.1 identify ramipril as the active ingredient and describe ACE inhibition via its active metabolite ramiprilat. The catalogue lists atenolol as a beta blocker, candesartan as an angiotensin receptor blocker and spironolactone as a mineralocorticoid receptor antagonist."
+        "reasoning": "Bicor Australian Product Information section 4.2 recommends monitoring pulse and blood pressure during titration. Timing of fatigue relative to actual use helps the team interpret that information."
       },
       {
-        "questionId": "which-system",
+        "questionId": "clarify-past-medicine-change",
         "choices": [
           [
-            "renin-angiotensin-aldosterone-system"
+            "option-2"
           ]
         ],
-        "reasoning": "The catalogue names this pathway for the components in the prompt. Tritace PI section 5.1 explains how ACE-generated angiotensin II stimulates aldosterone secretion in this system. The receptor, reflex and natriuretic peptide cards are different processes."
+        "reasoning": "The current clinic titration plan directly records the intended beta-blocker adjustment dates. Tablet counts and dates attached to unrelated clinical or administrative records cannot establish prescriber intent."
       },
       {
-        "questionId": "which-product",
+        "questionId": "interpret-symptoms-without-attribution",
         "choices": [
           [
-            "angiotensin-ii"
+            "option-1"
           ]
         ],
-        "reasoning": "Tritace PI section 5.1 identifies angiotensin II as the peptide that ACE produces from angiotensin I. Aldosterone is a downstream adrenal steroid hormone and the other cards represent distinct physiological processes."
+        "reasoning": "Fatigue is a recognised possible effect of bisoprolol, and timing is relevant, but temporal sequence alone cannot identify the cause or distinguish low pulse from low pressure without evaluation."
+      },
+      {
+        "questionId": "describe-beta-selectivity",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Bisoprolol has beta-1 adrenergic blocking activity. In the heart this can slow heart rate, making pulse relevant to tolerability monitoring."
+      },
+      {
+        "questionId": "interpret-paired-observations",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A lower resting pulse can be consistent with beta blockade. Similar seated pressure and a lower pulse do not identify the cause of exertional fatigue or establish a change in ejection fraction."
+      },
+      {
+        "questionId": "verify-plan-before-automatic-change",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The prescribing team plans to review tolerability first. The current prescriber instruction, not a previous schedule or the last supplied dose, determines whether the next adjustment is confirmed."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-ben-intermediate",
+      "score": 9.8,
+      "reasoning": "Verified the medicine and clinical claims against the cited Australian guideline and product information. No material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-ben-intermediate",
+      "score": 9.1,
+      "reasoning": "Reviewed both forms for equal marks, distinct decisions, supported keys and answer cues. No material blocker."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Ramipril is the sole ACE inhibitor among the four options. The renin–angiotensin–aldosterone system is the specific pathway covering renin, angiotensin II and aldosterone. Angiotensin II is the named peptide produced from angiotensin I by ACE."
+      "reasoning": "Pulse and pressure matter in bisoprolol titration, and fatigue is a recognised possible effect. A lower resting pulse fits beta blockade; the seated blood pressure and symptom timing are insufficient to identify the cause of exertional fatigue. The current clinic plan is the best source for intended dose dates."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Tritace PI section 4.1 supports ramipril’s hypertension indication in the adult fictional scenario. The prescriber has already selected the drug class and the exercise asks for identification or pharmacology."
-    },
-    "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The fictional chart asks for class identification and mechanism. There is no new-treatment decision or contraindication claim to assess."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "The medicines shown are class-identification choices. The scenario gives no concurrent medicine regimen or interaction claim."
+      "reasoning": "Bicor PI supports gradual clinician-led titration for stable chronic HFrEF. The case concerns an already initiated treatment and follow-up of its tolerability."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "This is an adult revision tutorial about a GP’s existing treatment plan. There are no symptoms, examination findings or referral decisions in the supplied chart."
+      "reasoning": "The treating team is already reviewing Ben’s fatigue and measurements before making the next decision. The prompts support that review by checking objective data and current prescriber instructions."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case keeps medicine identification grounded in the prescriber’s chosen class. The ACE pathway prompts distinguish the direct angiotensin I conversion from downstream aldosterone secretion and the separate bradykinin breakdown pathway where relevant."
+      "reasoning": "The items distinguish intent from measured response, symptoms from proven causation, and an earlier schedule from a confirmed next step. Follow-up of symptoms and repeat vital signs fit the PI."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set."
+      "reasoning": "All six independent sets match. Original measures help establish baseline; they cannot substitute for current pulse, pressure and timing when assessing new fatigue. No listed alternative can explain fatigue conclusively."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This record assesses an existing regimen or its evaluation without presenting a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The assessed concept is the medicine role, tolerability, device or documentation rather than a drug–drug interaction."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM2102 learning outcome 1 and cardiovascular learning activities cover the physiology and pharmacology used here. The exercise uses its own marking points."
+      "reasoning": "UQ PHRM2102 Semester 2, 2026 covers cardiovascular pharmacology and related medication review. The case uses its own practice key."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 2, 2026 UQ PHRM2102 profile and Tritace Australian Product Information revised 19 June 2026. The profile’s LO1 and cardiovascular learning activities establish scope. The PI’s sections 1 and 5.1 support the drug and mechanism claims. Section 4.1 corroborates the hypertension indication in the scenario."
+      "reasoning": "The UQ PHRM2102 profile supports cardiovascular pharmacology and medicine review. The Australian HFrEF pharmacological consensus supports outcome-proven beta blockers. Bicor PI sections 1, 2, 4.1, 4.2, 4.4, 4.8 and 5.1 corroborate the product, indication, planned titration, monitoring, possible fatigue and beta-1 mechanism."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-ace",
-    "which-system",
-    "which-product"
+    "choose-objective-tolerability-evidence",
+    "clarify-past-medicine-change",
+    "interpret-symptoms-without-attribution",
+    "describe-beta-selectivity",
+    "interpret-paired-observations",
+    "verify-plan-before-automatic-change"
   ]
 }

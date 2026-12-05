@@ -1,93 +1,175 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-intermediate-mixed",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-mixed",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "intermediate",
   "format": "mixed",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Which inhaler was actually used?",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Jesse attends a scheduled review for spirometry-confirmed COPD. The current plan lists Spiriva Respimat as the regular maintenance inhaler and a separate inhaler for rapid relief. Jesse often misses maintenance doses on other days. After pausing to catch a breath halfway to the bus stop, Jesse used both inhalers together and felt better within a few minutes.",
       "questions": [
         {
-          "id": "which-lama",
-          "type": "medicine",
-          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
-          "choices": [
-            "salbutamol",
-            "ipratropium",
-            "tiotropium",
-            "budesonide"
-          ],
+          "id": "maintenance-ingredient",
+          "type": "medicine-lookup",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Find the active ingredient of the regular inhaler so it can be reconciled against the dispensing history.",
           "accepted": [
             [
               "tiotropium"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
+          "explanation": "Spiriva Respimat contains tiotropium. The brand and device identify the product whose active ingredient is being reconciled.",
           "sources": [
             "course-profile",
-            "spiriva-pi",
-            "copd-standard"
+            "reference-2"
           ]
         },
         {
-          "id": "how-bronchodilation",
+          "id": "actual-exposure",
           "type": "written",
-          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
-          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies muscarinic or M3 receptor blockade.",
-              "marks": 1
-            },
-            {
-              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Explain why the presence of the prescription alone is insufficient to conclude that the maintenance regimen has been tried as intended.",
+          "modelAnswer": "A prescription records intended use. Jesse describes one episode of using both inhalers and says some maintenance doses were missed. That leaves the overall pattern of use uncertain.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Distinguishes intended use from the doses actually taken. Accept the reported missed doses or an equivalent explanation that a prescription cannot verify use.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "compare-role-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What can be concluded about the effect of the maintenance medicine from this single episode?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "a",
+                "label": "The fast improvement shows that both medicines contributed to the same extent."
+              },
+              {
+                "id": "b",
+                "label": "The effect of the maintenance medicine cannot be isolated from the use of the reliever and the rest break."
+              },
+              {
+                "id": "c",
+                "label": "The improvement identifies the maintenance medicine as the main contributor because the two devices were used together."
+              },
+              {
+                "id": "d",
+                "label": "The time to improvement measures how well the maintenance medicine controls Jesse’s breathlessness throughout the day."
+              }
+            ],
+            "accepted": [
+              [
+                "b"
+              ]
+            ],
+            "explanation": "Several things happened together, so the episode cannot isolate their individual effects. Tiotropium remains the maintenance medicine in this case."
+          },
+          {
+            "id": "distinguish-bronchodilation",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which receptor does the maintenance medicine block to promote bronchodilation?",
+            "modelAnswer": "Tiotropium blocks muscarinic receptors in airway smooth muscle, reducing muscarinic-mediated contraction and promoting bronchodilation.",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies the muscarinic receptor. Accept M3 muscarinic or M3 receptor.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "scenario": "Jesse now brings both inhalers. During the maintenance-inhaler demonstration, Jesse starts breathing in and stops before pressing the release button. After coaching, Jesse presses the button while breathing in slowly. The next symptom review has not yet occurred.",
       "questions": [
         {
-          "id": "which-process",
-          "type": "process",
-          "prompt": "Which card describes the direct effect on airway smooth muscle when the long-acting antimuscarinic in this case blocks muscarinic receptors?",
-          "choices": [
-            "airway-inflammation",
-            "airway-tone"
+          "id": "what-can-observation-establish",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which interpretation best explains why Jesse’s first demonstration could lead to poor delivery?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Pressing after the inhalation releases mist when it cannot be drawn into the lungs during that breath."
+            },
+            {
+              "id": "b",
+              "label": "Starting to breathe before pressing the button causes the device to release mist before the dose is ready."
+            },
+            {
+              "id": "c",
+              "label": "The pause before pressing substantially changes the medicine concentration in the solution."
+            },
+            {
+              "id": "d",
+              "label": "The length of the breath before pressing is what determines the amount the device releases."
+            }
           ],
           "accepted": [
             [
-              "airway-tone"
+              "a"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium limits muscarinic-mediated airway smooth-muscle contraction and promotes bronchodilation.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi"
-          ]
+          "explanation": "For this device the mist is released by the button and needs to be inhaled. The return demonstration confirms the corrected coordination on that occasion."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "follow-up-function",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What practical measure could Jesse compare at the next review to judge whether breathlessness now interferes less with the same walk?",
+            "modelAnswer": "Record whether Jesse can walk farther towards the bus stop before having to pause for breath.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Names a measure tied to the same walk. Accept distance to the first breathlessness-related stop or the number of those stops on that route.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-intermediate-mixed"
-  }
+  ]
 }

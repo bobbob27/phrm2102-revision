@@ -1,67 +1,149 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-introductory-selection",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-selection",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "introductory",
   "format": "selection",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "When a COPD inhaler changes",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Arden has stable COPD and a maintenance inhaler labelled Anoro Ellipta. The same patient has a separately documented short-acting reliever. The pharmacist is adding both products to the medicines list.",
       "questions": [
         {
-          "id": "which-lama",
-          "type": "medicine",
-          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
-          "choices": [
-            "salbutamol",
-            "ipratropium",
-            "tiotropium",
-            "budesonide"
-          ],
-          "accepted": [
-            [
-              "tiotropium"
-            ]
-          ],
+          "id": "recognise-active-pair",
+          "type": "medicine-lookup",
           "count": 1,
           "marks": 1,
-          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
+          "prompt": "Find the exact pair of active medicines in Arden’s maintenance product.",
+          "accepted": [
+            [
+              "umeclidinium-vilanterol"
+            ]
+          ],
+          "explanation": "Anoro Ellipta contains umeclidinium and vilanterol.",
           "sources": [
             "course-profile",
-            "spiriva-pi",
-            "copd-standard"
+            "reference-2"
           ]
         },
         {
-          "id": "which-process",
-          "type": "process",
-          "prompt": "Which card describes the direct effect on airway smooth muscle when the long-acting antimuscarinic in this case blocks muscarinic receptors?",
-          "choices": [
-            "airway-inflammation",
-            "airway-tone"
+          "id": "describe-labelled-device",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which detail should remain with the medicine record to allow a later check of how Arden prepares the actual device?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Specific brand and device name."
+            },
+            {
+              "id": "option-2",
+              "label": "Colour of the outer bag from the pharmacy."
+            },
+            {
+              "id": "option-3",
+              "label": "The month the pharmacy acquired the dispenser."
+            },
+            {
+              "id": "option-4",
+              "label": "The order in which the products appear on the list."
+            }
           ],
           "accepted": [
             [
-              "airway-tone"
+              "option-1"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium limits muscarinic-mediated airway smooth-muscle contraction and promotes bronchodilation.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi"
-          ]
+          "explanation": "The type of device affects the preparation and inhalation steps used in coaching."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "recognise-maintenance-role",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What does the maintenance label tell Arden about the intended role of this inhaler in the documented plan?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "It is used only after the separate reliever has failed."
+              },
+              {
+                "id": "option-2",
+                "label": "It is for regular COPD management on the planned regimen."
+              },
+              {
+                "id": "option-3",
+                "label": "It is intended only for monitoring how often sudden symptoms occur."
+              },
+              {
+                "id": "option-4",
+                "label": "It replaces the short-acting reliever for every episode."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "The Australian Product Information describes regular COPD maintenance use."
+          },
+          {
+            "id": "choose-confirmation-of-use",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which action would show how Arden actually prepares the inhaler today?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Check the clinician’s previously printed directions."
+              },
+              {
+                "id": "option-2",
+                "label": "Read the product brand aloud and ask for confirmation."
+              },
+              {
+                "id": "option-3",
+                "label": "Ask Arden to demonstrate preparation of the device."
+              },
+              {
+                "id": "option-4",
+                "label": "Ask if Arden thinks it resembles the old device."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "An observed demonstration can show the steps used in practice."
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-introductory-selection"
-  }
+  ]
 }

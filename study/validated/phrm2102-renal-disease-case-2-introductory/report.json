@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "90e343ab40cec88276ed0d6fcf3c22e0fd23f68bacd1a89fc40ea7bb3c5be048",
+  "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-kai-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "90e343ab40cec88276ed0d6fcf3c22e0fd23f68bacd1a89fc40ea7bb3c5be048",
+    "evidenceSha256": "c26578c4660077a82ba23f982ff8272f62cf01c9ac23b2dbcdc0bfd7bf40f536",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-kai-introductory",
+    "answers": [
+      {
+        "questionId": "name-filtration-measure",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "eGFR is an estimate of the kidneys’ glomerular filtration rate."
+      },
+      {
+        "questionId": "recognise-abnormality",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Elevated urine albumin relative to urine creatinine is a possible marker of kidney damage and merits confirmation even with eGFR above 60."
+      },
+      {
+        "questionId": "identify-specimen",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The flagged test is a ratio of albumin to creatinine measured in urine."
+      },
+      {
+        "questionId": "identify-persistence-question",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "One elevated value does not establish persistence. Further urine measurements are needed to see whether the elevation continues."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The eGFR estimates filtration. uACR compares albumin with creatinine in urine and can provide separate evidence of kidney damage. A raised ratio with eGFR above 60 still warrants confirmation over time."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case concerns interpretation of tests rather than selection of a medicine or a treatment indication."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The flagged result is already being reviewed by the GP and may warrant longitudinal confirmation. A single raised uACR alongside the stated eGFR and no acute symptoms does not establish a specialist or emergency referral threshold."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The first form interprets separate results and the replay examines the specimen and what remains unknown after a single measurement."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The common scenario does not expand eGFR or uACR. The replay urine-specimen item is not presented alongside a choice that spells out the full urine test name. Introductory framing of the flag still requires distinguishing two measurements."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of kidney injury and disease supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Kidney Health Australia’s fifth-edition CKD handbook, including the diagnostic algorithm and description of urine ACR and repeat confirmation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "name-filtration-measure",
+    "recognise-abnormality",
+    "identify-specimen",
+    "identify-persistence-question"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-kai-introductory-recheck",
+      "score": 9.7,
+      "reasoning": "Verified filtration estimation, albumin measurement and the limits of a single above-range result."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-kai-introductory-recheck",
+      "score": 9.1,
+      "reasoning": "Removes stem expansions and cross-item cues and distinguishes both forms."
+    }
+  }
+}

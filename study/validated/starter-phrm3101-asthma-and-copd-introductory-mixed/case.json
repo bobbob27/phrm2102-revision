@@ -1,67 +1,131 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-introductory-mixed",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-mixed",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "introductory",
   "format": "mixed",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Which inhaler was actually used?",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Jesse has COPD. The written plan lists Spiriva Respimat for maintenance and a different inhaler for episodes of breathlessness. The two inhalers have both been dispensed. Jesse brings the maintenance inhaler alone and cannot remember which label matches which direction.",
       "questions": [
         {
-          "id": "which-lama",
-          "type": "medicine",
-          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
-          "choices": [
-            "salbutamol",
-            "ipratropium",
-            "tiotropium",
-            "budesonide"
+          "id": "read-inhaler-plan",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What is the best way to identify which of Jesse’s inhalers was intended for episodes of breathlessness?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "label": "Compare the medicine and device names against the written directions for each."
+            },
+            {
+              "id": "b",
+              "label": "Use the inhaler that was dispensed most recently."
+            },
+            {
+              "id": "c",
+              "label": "Use the date on the maintenance prescription to choose between the devices."
+            },
+            {
+              "id": "d",
+              "label": "Use the remaining dose count to decide which is the reliever."
+            }
           ],
           "accepted": [
             [
-              "tiotropium"
+              "a"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi",
-            "copd-standard"
-          ]
+          "explanation": "The individual directions in the plan should be matched to the exact devices. Date and dose count do not establish a medicine’s intended role."
         },
         {
-          "id": "how-bronchodilation",
+          "id": "request-device-confirmation",
           "type": "written",
-          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
-          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies muscarinic or M3 receptor blockade.",
-              "marks": 1
-            },
-            {
-              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "What should Jesse bring next time so the pharmacist can demonstrate the technique for each actual device?",
+          "modelAnswer": "Bring both inhalers, including the one that was not brought today.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Asks for both inhaler devices or explicitly asks for the missing device in addition to the one available.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "maintain-between-episodes",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "According to Jesse’s plan, when is the maintenance inhaler intended to be used?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "a",
+                "label": "When an episode starts, before trying the separate reliever."
+              },
+              {
+                "id": "b",
+                "label": "On the regular schedule even on days without breathlessness."
+              },
+              {
+                "id": "c",
+                "label": "Only on days with activities that usually trigger symptoms."
+              },
+              {
+                "id": "d",
+                "label": "On the day after an episode if Jesse is still recovering."
+              }
+            ],
+            "accepted": [
+              [
+                "b"
+              ]
+            ],
+            "explanation": "The maintenance inhaler is used regularly according to the plan. The separate reliever has a different purpose."
+          },
+          {
+            "id": "document-what-was-observed",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Jesse demonstrates the inhaler that was brought. Which limitation of today’s check should appear in the technique note?",
+            "modelAnswer": "Only the maintenance device was seen. Technique for the separate reliever was not observed.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "States that technique of the absent reliever device was not observed or could not be verified.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-introductory-mixed"
-  }
+  ]
 }

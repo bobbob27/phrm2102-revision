@@ -16,7 +16,7 @@ function referenceQuestions(type, course, topic, multi) {
     return [{
       id: type + '-' + index, type, count, marks: count, sources: [],
       prompt: 'Select ' + (count === 1 ? 'a ' + label : 'two ' + label + 's') + ' listed with ' + group + ' in the revision cards.',
-      choices: [...shown, ...distractors].sort((a, b) => a.label.localeCompare(b.label, 'en-AU')).map(({ id }) => id),
+      choices: [...shown, ...distractors.slice(0, 8 - shown.length)].sort((a, b) => a.label.localeCompare(b.label, 'en-AU')).map(({ id }) => id),
       accepted,
       explanation: 'All credited selections are listed with ' + group + ' in the course revision cards.',
     }];
@@ -46,9 +46,16 @@ export function previewCases(catalog) {
         const medicines = referenceQuestions('medicine', course, topic, advanced);
         const processes = referenceQuestions('process', course, topic, advanced);
         const selections = [medicines[0], processes[0], ...medicines.slice(1), ...processes.slice(1)].filter(Boolean);
+        const lookup = medicines[0] && {
+          id: 'preview-medicine-lookup', type: 'medicine-lookup', count: 1, marks: 1, sources: [],
+          prompt: 'Practise the catalogue control by searching for ' +
+            course.medicine.find(({ id }) => id === medicines[0].accepted[0][0]).label + '.',
+          accepted: [medicines[0].accepted[0].slice(0, 1)],
+          explanation: 'This example practises finding a named medicine in the course catalogue.',
+        };
         for (const format of Object.keys(formats)) {
           const count = difficulty === 'introductory' ? 2 : advanced ? 4 : 3;
-          const mixed = [selections[0], writtenQuestions[0], ...selections.slice(1, 2), ...writtenQuestions.slice(1)];
+          const mixed = [selections[0], writtenQuestions[0], lookup, ...selections.slice(1, 2), ...writtenQuestions.slice(1)];
           const source = format === 'selection' ? selections : format === 'written' ? writtenQuestions : mixed;
           const questions = source.filter(Boolean).slice(0, format === 'mixed' && count === 2 && processes[0] ? 3 : count);
           if (questions.length < count || (format === 'mixed' && !selections.length)) continue;
@@ -57,6 +64,12 @@ export function previewCases(catalog) {
               '. The tutor asks the group to check the names and class links in the course revision cards.',
             questions: count === 2 ? questions : questions.slice(0, 2),
           }];
+          if (count === 2 && format === 'mixed' && questions.length === 3 && medicines[1]) {
+            sections[0].alternatives = [[medicines[1], writtenQuestions[1], {
+              ...lookup, id: 'preview-lookup-repeat',
+              prompt: 'Locate this catalogue entry: ' + course.medicine.find(({ id }) => id === lookup.accepted[0][0]).label + '.',
+            }]];
+          }
           if (count > 2) sections.push({
             scenario: 'At the next workshop, Morgan is asked to explain how the group checked the revision material.',
             questions: questions.slice(2),

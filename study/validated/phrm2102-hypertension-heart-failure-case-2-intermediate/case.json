@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-hypertension-heart-failure-case-2-intermediate",
+  "familyId": "phrm2102-hypertension-heart-failure-case-2",
+  "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
+  "difficulty": "intermediate",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "The purpose of each medicine after a heart failure admission",
+  "sections": [
+    {
+      "scenario": "After a heart-failure admission, Clare has less swelling on furosemide. The echo report records an ejection fraction of 32%. The discharge list also includes Jardiance as part of the long-term heart-failure regimen. Clare has no diabetes diagnosis.",
+      "questions": [
+        {
+          "id": "identify-heart-failure-product",
+          "type": "medicine-lookup",
+          "count": 1,
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-3"
+          ],
+          "prompt": "Find the exact active ingredient in the new brand-name medicine so both medicines can be recorded by generic name.",
+          "accepted": [
+            [
+              "empagliflozin"
+            ]
+          ],
+          "explanation": "Jardiance contains empagliflozin."
+        },
+        {
+          "id": "separate-sglt2-from-loop-role",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which longer-term evidence explains why the discharge team still considers the new medicine when the swelling improves?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Fewer fluid-related symptoms on the first day after discharge."
+            },
+            {
+              "id": "option-2",
+              "label": "A greater fall in daily weight while the person is being decongested."
+            },
+            {
+              "id": "option-3",
+              "label": "A lower rate of heart-failure hospitalisation in HFrEF outcome studies."
+            },
+            {
+              "id": "option-4",
+              "label": "A lower average blood glucose in people with established diabetes."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "The loop relieves congestion. Empagliflozin has evidence for reducing heart-failure hospitalisations, a separate treatment objective."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "explain-indication-without-diabetes",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which interpretation of the lack of a diabetes diagnosis fits the Australian Product Information?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-3"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The brand is appropriate only if a follow-up test confirms type 2 diabetes."
+              },
+              {
+                "id": "option-2",
+                "label": "The medicine has an adult symptomatic heart-failure indication even without a diabetes diagnosis."
+              },
+              {
+                "id": "option-3",
+                "label": "The heart-failure indication applies only if ejection fraction has since normalised."
+              },
+              {
+                "id": "option-4",
+                "label": "The indication can be inferred only from a fall in blood glucose after the first dose."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "Empagliflozin has an adult symptomatic heart-failure indication as an addition to standard care, independent of a diabetes diagnosis."
+          },
+          {
+            "id": "interpret-urine-glucose",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Suppose a routine urine test shows glucose after Clare starts Jardiance. Which interpretation of that finding is justified?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-3"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Urinary glucose alone confirms previously unrecognised diabetes."
+              },
+              {
+                "id": "option-2",
+                "label": "Urinary glucose is unexpected because the product has no effect on the kidneys at adult heart-failure doses."
+              },
+              {
+                "id": "option-3",
+                "label": "The finding establishes how much the risk of heart-failure admission has fallen."
+              },
+              {
+                "id": "option-4",
+                "label": "Increased urinary glucose can reflect the medicine’s action. This result alone cannot diagnose diabetes."
+              }
+            ],
+            "accepted": [
+              [
+                "option-4"
+              ]
+            ],
+            "explanation": "Empagliflozin can increase urinary glucose excretion. A urine finding in this context is not a standalone diagnosis."
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The treating team later reviews Clare for light-headedness on standing. Symptoms began after two days of poor oral intake during a gastrointestinal illness. The loop diuretic and the new long-term medicine are still on the home list.",
+      "questions": [
+        {
+          "id": "bring-volume-evidence-together",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which issue does the new history make most important to raise in the medicine review?",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-3"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Possible fluid depletion and the combined effect of poor intake and medicines affecting fluid balance."
+            },
+            {
+              "id": "option-2",
+              "label": "Possible recurrent congestion because any worsening after discharge confirms fluid accumulation."
+            },
+            {
+              "id": "option-3",
+              "label": "An isolated effect of the loop diuretic, since the new medicine is not prescribed to remove oedema."
+            },
+            {
+              "id": "option-4",
+              "label": "An expected response to reduced intake that can be assessed without reviewing the listed medicines."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Reduced intake and therapies that increase fluid loss can affect volume status and blood pressure. The clinical team assesses both."
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "identify-additional-safety-data",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which updated measurements would best help assess the reported problem alongside a clinical examination?",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-3",
+              "reference-8"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Supine and standing blood pressure and pulse, with recent renal function and electrolyte results."
+              },
+              {
+                "id": "option-2",
+                "label": "The admission ejection fraction, resting pulse, and left ventricular dimensions."
+              },
+              {
+                "id": "option-3",
+                "label": "Serial body weight, ankle measurements, and a list of recorded fluid intake."
+              },
+              {
+                "id": "option-4",
+                "label": "Resting oxygen saturation, respiratory rate, and prior chest imaging."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Postural blood pressure, volume assessment and laboratory data help investigate a potential volume-related medicine safety issue."
+          }
+        ]
+      ]
+    }
+  ]
+}

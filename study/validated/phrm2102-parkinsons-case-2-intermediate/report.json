@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "ed32b865dbf86da610f8a3356e57705e175b9926595bb441dcc3c1341e10ac7c",
+  "evidenceSha256": "52a645927799dad0daee0b6728d3f3cfb79cb50ffea4cc3fbefd127414377b1a",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-ari-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "ed32b865dbf86da610f8a3356e57705e175b9926595bb441dcc3c1341e10ac7c",
+    "evidenceSha256": "52a645927799dad0daee0b6728d3f3cfb79cb50ffea4cc3fbefd127414377b1a",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-ari-intermediate",
+    "answers": [
+      {
+        "questionId": "revise-companion-role",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Benserazide inhibits decarboxylation of levodopa largely outside the brain, which limits conversion to peripheral dopamine."
+      },
+      {
+        "questionId": "interpret-combination-record",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The Australian Madopar product information lists the standard 125 capsule as levodopa 100 mg with benserazide 25 mg. HBS is a separate formulation."
+      },
+      {
+        "questionId": "identify-which-record-to-check",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The actual pack identifies the formulation Ari brought. Checking it against the prescribing record resolves incomplete documentation and helps confirm intended treatment."
+      },
+      {
+        "questionId": "explain-peripheral-site",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Peripheral decarboxylase inhibition conserves levodopa while leaving the central conversion into dopamine available."
+      },
+      {
+        "questionId": "resolve-intended-formulation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The HBS line could reflect a replacement, an additional entry or a documentation correction. The team needs to determine what the author intended before reconciling the regimen."
+      },
+      {
+        "questionId": "limits-of-shared-composition",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Common active ingredients establish composition. The standard and controlled-release formulations differ in how they deliver those ingredients."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Standard Madopar 125 contains levodopa 100 mg and the equivalent of benserazide 25 mg. Benserazide primarily inhibits peripheral decarboxylation while leaving conversion of levodopa to dopamine in the brain available. Shared active components do not identify the release profile."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Australian product information identifies the Parkinson’s indication and the role of prolonged release. The case does not direct a regimen change."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The transfer strength and the HBS entry both need clarification with the prescriber or team responsible for reconciliation before changing or dispensing a regimen from the list. The keyed pack check and question about prescriber intent support that escalation. The stem gives no acute symptoms requiring emergency assessment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Uses the actual pack and prescribing record for different aspects of identification. Identifying HBS does not determine what change to the standard product was intended."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Replacement, supplementation and record correction are consolidated into one clarification. An old dispensing record, an undated record and a product reference without pack confirmation are now plausible but weaker evidence than the keyed comparison."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of neurodegenerative disorders supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Madopar Australian product information sections 2, 4.2 and 5. These verify strength, formulation, use of standard and controlled-release products and role of the companion ingredient."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "revise-companion-role",
+    "interpret-combination-record",
+    "identify-which-record-to-check",
+    "explain-peripheral-site",
+    "resolve-intended-formulation",
+    "limits-of-shared-composition"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-ari-intermediate-recheck",
+      "score": 9.7,
+      "reasoning": "Verified ingredient doses, PI-described use of HBS with or instead of standard, and formulation terms."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-ari-intermediate-recheck",
+      "score": 9.2,
+      "reasoning": "Current record reconciliation provides one defensible best response for each task."
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-dermatology-case-1-introductory",
+  "familyId": "phrm2102-dermatology-case-1",
+  "topicId": "dermatology",
+  "courseId": "phrm2102",
+  "difficulty": "introductory",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Two tubes and a changing eczema history",
+  "sections": [
+    {
+      "scenario": "Robin, an adult with previously diagnosed eczema, brings the plain moisturiser and a prescribed topical corticosteroid used at the last flare. The skin is currently comfortable. Robin asks why the written plan lists both tubes.",
+      "questions": [
+        {
+          "id": "identify-between-flares-role",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which instruction fits the role of the plain moisturiser when the skin is comfortable?",
+          "explanation": "Regular moisturising is part of maintaining the skin barrier even when symptoms are controlled.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "label": "Reserve it for a fresh flare and follow the same directions as the other prescribed tube.",
+              "id": "option-1"
+            },
+            {
+              "label": "Use it routinely to help maintain the skin barrier between flares.",
+              "id": "option-2"
+            },
+            {
+              "label": "Use it only once a flare wakes Robin at night.",
+              "id": "option-3"
+            },
+            {
+              "label": "Replace each application with a scented wash to remove residual product.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ]
+        },
+        {
+          "id": "identify-corticosteroid-objective",
+          "type": "written",
+          "marks": 1,
+          "prompt": "What effect is the prescribed topical corticosteroid intended to have at a previously assessed flare site?",
+          "modelAnswer": "It reduces local skin inflammation and helps relieve symptoms such as itch.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies local anti-inflammatory treatment. Accept improvement of flare symptoms when clearly linked to the treated site.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-bland-routine-moisturiser",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "A replacement moisturiser is being discussed. Which property best fits its ongoing role for Robin?",
+            "explanation": "A plain, fragrance-free moisturiser is suitable if it is acceptable for regular use.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "label": "A fragranced product to help Robin recognise when to apply it.",
+                "id": "option-1"
+              },
+              {
+                "label": "A cleansing scrub to remove the visibly dry area.",
+                "id": "option-2"
+              },
+              {
+                "label": "A bland product without added fragrance that Robin can comfortably use.",
+                "id": "option-3"
+              },
+              {
+                "label": "A product selected only because its packaging resembles the steroid tube.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ]
+          },
+          {
+            "id": "test-understanding-with-teachback",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Give one teach-back prompt to check that Robin can distinguish the two labelled tubes.",
+            "modelAnswer": "Ask Robin to show which tube they use for the written flare instructions and identify the tube for their everyday skin routine.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Asks Robin to explain or demonstrate which product is used in each situation, using the actual labels.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

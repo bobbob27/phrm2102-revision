@@ -1,80 +1,106 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "c45ed927fab0ffd585de0de60b0d3eefa1914ce5288978dfed3e3b52112e1953",
-  "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
-  "model": "Codex",
+  "caseSha256": "87012e835b5d27831c5ef202ebffd5c000a11fdc65288df2b60110550e1ff27a",
+  "evidenceSha256": "47167b649fe5b81a77788f548ad9d7bee1ea2d1b07b2151545e0a5d144e084d3",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-sasha-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
   "reviewedOn": "2026-12-04",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "c45ed927fab0ffd585de0de60b0d3eefa1914ce5288978dfed3e3b52112e1953",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "87012e835b5d27831c5ef202ebffd5c000a11fdc65288df2b60110550e1ff27a",
+    "evidenceSha256": "47167b649fe5b81a77788f548ad9d7bee1ea2d1b07b2151545e0a5d144e084d3",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-sasha-intermediate",
     "answers": [
       {
-        "questionId": "which-ace",
+        "questionId": "brand-reconcile",
         "choices": [
           [
             "ramipril"
           ]
         ],
-        "reasoning": "Tritace PI sections 1 and 5.1 identify ramipril as the active ingredient and describe ACE inhibition via its active metabolite ramiprilat. The catalogue lists atenolol as a beta blocker, candesartan as an angiotensin receptor blocker and spironolactone as a mineralocorticoid receptor antagonist."
+        "reasoning": "The Australian Tritace product information identifies ramipril as the active ingredient."
       },
       {
-        "questionId": "which-system",
+        "questionId": "separate-possible-causes",
         "choices": [
           [
-            "renin-angiotensin-aldosterone-system"
+            "b"
           ]
         ],
-        "reasoning": "The catalogue names this pathway for the components in the prompt. Tritace PI section 5.1 explains how ACE-generated angiotensin II stimulates aldosterone secretion in this system. The receptor, reflex and natriuretic peptide cards are different processes."
+        "reasoning": "Associated respiratory symptoms around the household illness would directly support the competing infectious explanation. A history of similar cough before Tritace could also inform assessment but does not specifically distinguish the present household-illness hypothesis."
+      },
+      {
+        "questionId": "reconcile-potassium-risk",
+        "choices": [
+          [
+            "c"
+          ]
+        ],
+        "reasoning": "Ramipril can increase serum potassium and the supplement contributes potassium exposure. The single rise cannot attribute the change to either exposure on its own."
       }
     ]
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Ramipril is the sole ACE inhibitor among the four options. The renin–angiotensin pathway prompt and guide correctly identify angiotensin I as substrate and angiotensin II as the pathway product. The renin–angiotensin–aldosterone system is the specific pathway covering renin, angiotensin II and aldosterone."
+      "reasoning": "Tritace contains ramipril. ACE inhibition can reduce bradykinin breakdown and reduce angiotensin II. Ramipril can raise serum potassium, and potassium supplementation is a separate exposure. Viral respiratory symptoms support a potentially competing explanation for cough."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Tritace PI section 4.1 supports ramipril’s hypertension indication in the adult fictional scenario. The prescriber has already selected the drug class and the exercise asks for identification or pharmacology."
+      "reasoning": "The case correctly uses ramipril as an existing antihypertensive and asks about its mechanism, not prescribing."
     },
     "contraindications": {
       "verdict": "not-applicable",
-      "reasoning": "The fictional chart asks for class identification and mechanism. There is no new-treatment decision or contraindication claim to assess."
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
     },
     "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "The medicines shown are class-identification choices. The scenario gives no concurrent medicine regimen or interaction claim."
+      "verdict": "pass",
+      "reasoning": "ACE inhibition and added potassium exposure both contribute to the risk of elevated serum potassium. Neither can be assigned as the sole cause from the record."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "This is an adult revision tutorial about a GP’s existing treatment plan. There are no symptoms, examination findings or referral decisions in the supplied chart."
+      "reasoning": "The question frames possible contributors for discussion with the existing treating team."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case keeps medicine identification grounded in the prescriber’s chosen class. The ACE pathway prompts distinguish the direct angiotensin I conversion from downstream aldosterone secretion and the separate bradykinin breakdown pathway where relevant."
+      "reasoning": "Seeks evidence about the named household illness before attributing the cough and considers both potassium exposures. The timing of actual use is separate from documenting the supplement or finding the changed laboratory value."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set. Ang I and Ang II are equivalent names in context."
+      "reasoning": "A prior similar cough is useful generally, but new respiratory symptoms directly test the named competing infection. The revised blood pressure mark credits vascular resistance and the aldosterone-mediated sodium and water pathway. The supplement criterion credits asking whether use predated the earlier medication history."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM2102 learning outcome 1 and cardiovascular learning activities cover the physiology and pharmacology used here. The exercise uses its own marking points."
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of cardiovascular disease and medication review supports the independent practice topic without implying the case is a university assessment."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 2, 2026 UQ PHRM2102 profile and Tritace Australian Product Information revised 19 June 2026. The profile’s LO1 and cardiovascular learning activities establish scope. The PI’s sections 1 and 5.1 support the drug and mechanism claims. Section 4.1 corroborates the hypertension indication in the scenario."
+      "reasoning": "Reopened Australian Tritace product information and Healthdirect cough guidance. The PI supports ingredient, bradykinin and angiotensin II mechanisms, and risk with potassium supplements. Healthdirect supports the respiratory-infection differential."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-ace",
-    "what-conversion",
-    "which-system"
-  ]
+    "brand-reconcile",
+    "explain-kinin-role",
+    "separate-possible-causes",
+    "angiotensin-conversion",
+    "reconcile-potassium-risk",
+    "time-supplement-exposure"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-sasha-intermediate-recheck",
+      "score": 9.6,
+      "reasoning": "Verified both blood pressure mechanisms, cough and combined potassium assessment."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-sasha-intermediate-recheck",
+      "score": 9.2,
+      "reasoning": "Credits the separate valid mechanism and correctly anchors supplement exposure in the earlier history."
+    }
+  }
 }

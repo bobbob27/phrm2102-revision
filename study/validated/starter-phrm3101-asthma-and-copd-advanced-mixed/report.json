@@ -1,81 +1,108 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "5540b5cfd4bdd459600696010130546fd55a1ea2420fd73129ddf95cc5b31868",
-  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
-  "model": "Codex",
+  "caseSha256": "6c3aa1d5709410de7573ee68d52205c5025d01b63f1b1b9712da29c5a3a1c0e7",
+  "evidenceSha256": "916337323d38ea1a200f5beb599c4af49bc1e01f4e7c9fba80871c699cb35de0",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-jesse-advanced",
+  "model": "OpenAI Codex (GPT-6)",
   "reviewedOn": "2026-12-04",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "5540b5cfd4bdd459600696010130546fd55a1ea2420fd73129ddf95cc5b31868",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "6c3aa1d5709410de7573ee68d52205c5025d01b63f1b1b9712da29c5a3a1c0e7",
+    "evidenceSha256": "916337323d38ea1a200f5beb599c4af49bc1e01f4e7c9fba80871c699cb35de0",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-jesse-advanced",
     "answers": [
       {
-        "questionId": "which-lama",
+        "questionId": "interpret-fewer-reliever-uses",
         "choices": [
           [
-            "tiotropium"
+            "b"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI sections 1 and 5.1 identify tiotropium as a long-acting antimuscarinic. The COPD Clinical Care Standard Quality Statement 6, printed page 36, lists ipratropium as a short-acting antimuscarinic and salbutamol as a short-acting beta₂ agonist. Budesonide is an inhaled corticosteroid in the catalogue."
+        "reasoning": "Taking the lift changes exposure to an exertion that may trigger breathlessness. The lower number of uses does not compare symptoms at the same level of activity."
       },
       {
-        "questionId": "which-process",
+        "questionId": "choose-comparable-follow-up",
         "choices": [
           [
-            "airway-tone"
+            "a"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI section 5.1 links muscarinic M3 blockade by tiotropium to relaxation of airway smooth muscle. The catalogue card Airway smooth muscle and bronchodilation matches this direct effect."
+        "reasoning": "Comparing the same activity before and after the route change makes symptom observations more comparable and reduces the influence of activity intensity."
+      },
+      {
+        "questionId": "judge-device-evidence",
+        "choices": [
+          [
+            "a"
+          ]
+        ],
+        "reasoning": "Watching Jesse prepare and inhale using the actual new device tests its specific steps and gives direct evidence about likely delivery technique."
       }
     ]
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Tiotropium is the sole long-acting muscarinic antagonist among the options. The guide credits airway muscarinic receptor blockade and reduced smooth-muscle contraction leading to bronchodilation. The airway smooth muscle and bronchodilation card reflects the direct effect of airway muscarinic blockade. The guide credits observing a show-back on the actual or equivalent device and checking the specific steps with corrections as needed."
+      "reasoning": "Late collection alone does not establish missed doses. Taking the lift changes exertion. Respiratory delivery depends on using the HandiHaler dry powder by inhalation, and neither capsule counts nor a label can establish correct use."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
+      "reasoning": "The case distinguishes existing prescribed tiotropium maintenance from rapid relief as described in the Australian product information."
     },
     "contraindications": {
       "verdict": "not-applicable",
-      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
     },
     "interactions": {
       "verdict": "not-applicable",
-      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+      "reasoning": "The case does not ask about concomitant medicine interactions."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+      "reasoning": "The existing team is reviewing access, actual doses and technique. If Jesse cannot handle the capsule independently, the barrier should be brought back to that team for a supported device review rather than assuming correct delivery. A fall in reliever use after changed activity does not establish an acute exacerbation or support treatment escalation on its own."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case distinguishes the inhaler’s maintenance role from short-acting relief. The pharmacist checks technique through an observed device-specific demonstration and addresses errors if needed."
+      "reasoning": "Distinguishes like-for-like activity, supply history, actual doses, direct observation of device technique and independent follow-up performance. Each written marking point supports the inference requested."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set. Muscarinic blockade or M3 blockade is accepted, with a correct explanation of smooth-muscle relaxation. The guide allows an equivalent training device and leaves corrections conditional on observed need."
+      "reasoning": "The updated access rubric accepts a focused open question and specific barriers. The dexterity mark accepts observed intact removal from the blister without requiring loading. The other written points appropriately credit actual supply use, why counts do not establish inhalation, and an unaided technique check."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+      "reasoning": "Reopened the public UQ PHRM3101 profile. Its coverage of COPD, respiratory pharmacology and respiratory delivery devices supports the independent practice topic without implying the case is a university assessment."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+      "reasoning": "Reopened the COPD Clinical Care Standard quality statements 2 and 6, both Australian Spiriva product-information pages, and Australian Prescriber’s article on inhaler device selection. These support activity comparisons, adherence, device-specific use and checking dexterity."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-lama",
-    "how-bronchodilation",
-    "which-process",
-    "feedback-technique"
-  ]
+    "interpret-fewer-reliever-uses",
+    "address-access-barrier",
+    "choose-comparable-follow-up",
+    "what-supply-data-prove",
+    "judge-device-evidence",
+    "device-feature-assessment",
+    "explain-capsule-route",
+    "separate-consistency-from-technique"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-jesse-advanced-recheck",
+      "score": 9.7,
+      "reasoning": "Verified switch to the specific capsule device and distinction between late dispensing and actual use."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-jesse-advanced-recheck",
+      "score": 9.2,
+      "reasoning": "Credits a focused open access question and specific blister-handling evidence."
+    }
+  }
 }

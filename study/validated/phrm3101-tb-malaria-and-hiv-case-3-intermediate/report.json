@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "e7fa37617f6a19cf3e83570817ba1cac1ce0fe1daeb8df2b3c0bfd10521728a9",
+  "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
+  "verifierId": "codex-final-blind",
+  "runId": "final-blind-noor-intermediate-4f1a8b03-0a34-446b-8ee1-79eba78cd0c8",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "e7fa37617f6a19cf3e83570817ba1cac1ce0fe1daeb8df2b3c0bfd10521728a9",
+    "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
+    "verifierId": "codex-final-blind",
+    "runId": "final-blind-noor-intermediate-4f1a8b03-0a34-446b-8ee1-79eba78cd0c8",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Malarone PI sections 4.4 and 4.5 document lowered atovaquone concentration with rifampicin and rifabutin and advise against concomitant use."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The medicine is planned for malaria prophylaxis. The exercise asks whether the plan needs assessment and avoids assuming an alternative or patient eligibility."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case contains no contraindication decision or eligibility claim."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes rifamycin class from verified medication identity, requires review for overlap and avoids treating lower exposure as complete failure."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The written rubric appropriately accepts the travel prescriber or treating specialist who can coordinate before departure."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The written items distinguish planned from actual dosing, separate clinic lists, concurrent exposure and patient-specific selection of an alternative."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six marks reflect the questions. Acceptable equivalents include lower plasma atovaquone, generic or identifiable active ingredient in use, dates or concurrent use, either treating team able to coordinate, and patient or destination factors for replacement."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 week 5 explicitly covers malaria and the published profile includes medication review."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The UQ course workshop covers malaria. Malarone PI sections 4.4 and 4.5 directly support the concentration direction and concurrent-use recommendation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "name-affected-active",
+    "explain-reconciliation-need",
+    "explain-separate-list-failure",
+    "check-temporal-overlap",
+    "alert-teams-to-confirmed-interaction",
+    "distinguish-reference-claim-from-decision"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-noor-intermediate-final-review",
+      "score": 9.5,
+      "reasoning": "Checked decreased atovaquone exposure and that review should consider the confirmed actual overlap and treating teams."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-noor-intermediate-final-review",
+      "score": 9.2,
+      "reasoning": "Removes the direction clue and uses a distinct escalation or alternative reasoning task at follow-up."
+    }
+  }
+}

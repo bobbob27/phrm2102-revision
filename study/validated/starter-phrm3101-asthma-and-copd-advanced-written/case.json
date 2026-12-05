@@ -1,111 +1,172 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-advanced-written",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-written",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "advanced",
   "format": "written",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "What happened between COPD reviews?",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Mika was discharged after treatment for a COPD exacerbation. At the scheduled follow-up, Mika feels more breathless than before the admission and has reduced daily walking since discharge. The latest hospital list and the former written action plan do not match. Mika has brought both documents.",
       "questions": [
         {
-          "id": "how-bronchodilation",
+          "id": "clarify-mismatched-action-plan",
           "type": "written",
-          "prompt": "Explain how the long-acting antimuscarinic in this case can promote bronchodilation.",
-          "modelAnswer": "Tiotropium blocks muscarinic M3 receptors in airway smooth muscle. This reduces muscarinic-mediated contraction and opens the airways.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies muscarinic or M3 receptor blockade.",
-              "marks": 1
-            },
-            {
-              "description": "Connects reduced airway smooth-muscle contraction to bronchodilation.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Which medication-plan details should be verified against the prescriber’s intended regimen before giving Mika an updated written plan?",
+          "modelAnswer": "Check the medicines and their doses, how and when to use each one, and which changes were intended at discharge.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies exact medicine or device and a relevant instruction such as dose, timing or the intended purpose in worsening symptoms.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "maintenance-role",
+          "id": "prioritise-current-and-baseline-function",
           "type": "written",
-          "prompt": "Explain the role of tiotropium in COPD and whether it is an acute rescue medicine.",
-          "modelAnswer": "It is a long-acting maintenance bronchodilator in COPD. It is not an acute rescue medicine.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Identifies long-acting maintenance.",
-              "marks": 1
-            },
-            {
-              "description": "Separates maintenance from acute rescue.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "How could changes to daily walking confound the interpretation of a diary showing fewer treated episodes of breathlessness?",
+          "modelAnswer": "Mika may now encounter fewer activities that provoke symptoms. Counting treated episodes alone may miss a worsening ability to do the same activity.",
           "sources": [
             "course-profile",
-            "spiriva-pi"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies reduced activity as a change in symptom opportunity and connects it to interpreting the count.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "define-useful-discharge-handoff",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which date from the hospital stay would you check, and what specific change from Mika’s usual symptoms or activity would you include in the handover?",
+            "modelAnswer": "Check the discharge date and record that Mika is more breathless and walks less than before admission. The admission date is another useful point in the hospital timeline.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies the admission or discharge timing and a concrete change from the person’s usual symptom or functional baseline.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "explain-rehabilitation-purpose",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Which structured COPD programme combines exercise and education, and what would it aim to improve for Mika?",
+            "modelAnswer": "Pulmonary rehabilitation can support exercise capacity and symptom management through supervised exercise and education.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies pulmonary rehabilitation and an appropriate goal such as exercise capacity, breathlessness or confidence in activity.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     },
     {
-      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "scenario": "The team is assessing the worsening breathlessness. The pharmacy separately confirms that the replacement maintenance inhaler was newly supplied on discharge. Mika has not been able to get further doses because the next refill could not be arranged. The team observes correct technique with the device and is preparing a medicines follow-up plan.",
       "questions": [
         {
-          "id": "feedback-technique",
+          "id": "target-right-implementation-barrier",
           "type": "written",
-          "prompt": "How could the pharmacist check whether Robin can use the inhaler correctly?",
-          "modelAnswer": "Ask Robin to show how they use the inhaler or an equivalent demonstration device. Check the technique for that device and demonstrate or correct any steps as needed.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Observes Robin demonstrate their technique.",
-              "marks": 1
-            },
-            {
-              "description": "Checks the device-specific steps and demonstrates or gives corrections as needed.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Which barrier to using the prescribed inhaler should the medicines follow-up address given the correct demonstration?",
+          "modelAnswer": "The demonstrated technique is satisfactory at this visit. The documented barrier is continuity of supply, so organise a way for the treatment team to resolve access.",
           "sources": [
             "course-profile",
-            "copd-standard"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Prioritises checking and resolving the specific access or supply barrier while recognising that the observed step was demonstrated correctly.",
+              "marks": 1
+            }
           ]
         },
         {
-          "id": "before-escalation",
+          "id": "bound-symptom-attribution",
           "type": "written",
-          "prompt": "Before considering escalation, name two checks focused on how Robin uses the current inhaled treatment.",
-          "modelAnswer": "Check adherence to the current treatment and observe inhaler technique.",
-          "marks": 2,
-          "points": [
-            {
-              "description": "Checks adherence.",
-              "marks": 1
-            },
-            {
-              "description": "Checks inhaler technique.",
-              "marks": 1
-            }
-          ],
+          "marks": 1,
+          "prompt": "Why would achieving continuous supply still leave uncertainty about whether the current regimen addresses Mika’s breathlessness?",
+          "modelAnswer": "Access is only one determinant of response. Recovery after the exacerbation, activity, actual regular use and other causes of breathlessness still matter.",
           "sources": [
             "course-profile",
-            "copd-standard"
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names a case-relevant remaining determinant of symptom response beyond supply. Accept recovery, comparable activity, actual use or assessment of another cause.",
+              "marks": 1
+            }
           ]
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "plan-verify-not-assume-improvement",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What follow-up evidence would support an improvement in actual exposure to the maintenance regimen after the refill barrier was addressed?",
+            "modelAnswer": "Check the doses actually taken since supply was restored and how the device was used.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies a concrete history or record of doses actually taken since access was restored. Accept documented observed administrations during that period.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "reconcile-action-plan-versions",
+            "type": "written",
+            "marks": 1,
+            "prompt": "How could the team prevent the old action plan from being used after the medicines have been reconciled?",
+            "modelAnswer": "Make the revised plan the agreed current version, identify the earlier version as superseded and share the current instructions with Mika and the treating teams.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies retiring the superseded plan, replacing it with the current version, or explicitly sharing and reconciling a single current version across the relevant team.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-advanced-written"
-  }
+  ]
 }

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-anaemia-case-1-introductory",
+  "familyId": "phrm2102-anaemia-case-1",
+  "topicId": "anaemia",
+  "courseId": "phrm2102",
+  "difficulty": "introductory",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "An iron panel during an inflammatory illness",
+  "sections": [
+    {
+      "scenario": "Morgan reports fatigue while recovering from an inflammatory illness. The GP orders a full blood examination and iron studies. The report lists low Hb, low MCV and ferritin still pending.",
+      "questions": [
+        {
+          "id": "locate-anaemia-measure",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which reported finding directly establishes that Morgan has anaemia?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Haemoglobin below the laboratory reference range."
+            },
+            {
+              "id": "option-2",
+              "label": "Mean cell volume below the laboratory reference range."
+            },
+            {
+              "id": "option-3",
+              "label": "A request for ferritin that has yet to be reported."
+            },
+            {
+              "id": "option-4",
+              "label": "The report of fatigue during recovery."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Anaemia is identified by a haemoglobin concentration below the relevant reference range. Other results may inform its cause."
+        },
+        {
+          "id": "interpret-mcv",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Can low MCV on its own establish iron deficiency as the cause of Morgan’s anaemia? Give a reason.",
+          "modelAnswer": "No. Small red cells can occur in more than one condition and low MCV does not measure iron stores.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies that microcytosis has more than one cause, or distinguishes cell size from a measure of iron stores.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-marker-for-stores",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which pending or additional result is generally most relevant when investigating whether stored iron is depleted?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A repeat haemoglobin on its own."
+              },
+              {
+                "id": "option-2",
+                "label": "A single serum iron result."
+              },
+              {
+                "id": "option-3",
+                "label": "The pending ferritin."
+              },
+              {
+                "id": "option-4",
+                "label": "The total white-cell count."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Ferritin is the usual first marker for iron stores. Interpret it in context because inflammation can elevate it."
+          },
+          {
+            "id": "separate-symptom-from-cause",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why is Morgan’s fatigue alone insufficient to identify the cause of the abnormal blood count?",
+            "modelAnswer": "Fatigue can arise from anaemia, the current illness, or other causes. The symptom does not distinguish those explanations.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Explains that fatigue is nonspecific or names competing plausible explanations for the symptom.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

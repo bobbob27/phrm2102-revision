@@ -1,95 +1,246 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm3101-asthma-and-copd-intermediate-selection",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm3101",
+  "familyId": "phrm3101-asthma-and-copd-rewritten-selection",
   "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
   "difficulty": "intermediate",
   "format": "selection",
-  "title": "Checking inhalers at a COPD follow-up",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "When a COPD inhaler changes",
   "sections": [
     {
-      "scenario": "For a respiratory practice case, the fictional patient Robin, 67, has spirometry-confirmed COPD and attends a scheduled inhaler review. The GP has already included a single-ingredient long-acting muscarinic antagonist. The tutor asks the group to identify the agent and explain what it does.",
+      "scenario": "Arden changed to Anoro Ellipta last month. The daily use record shows the dose counter falling as expected. Arden says at times the cover was opened fully until it clicked and then closed to inspect the mouthpiece, without taking an inhalation.",
       "questions": [
         {
-          "id": "which-lama",
-          "type": "medicine",
-          "prompt": "Which one of these single-ingredient options is a long-acting muscarinic antagonist?",
-          "choices": [
-            "salbutamol",
-            "ipratropium",
-            "tiotropium",
-            "budesonide"
+          "id": "separate-counter-from-admin",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Why can the counter suggest more use than Arden actually received?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "It counts the number of times the inhaler is picked up even if it stays closed."
+            },
+            {
+              "id": "option-2",
+              "label": "Opening and closing the cover after preparing a dose can lose the dose without an inhalation."
+            },
+            {
+              "id": "option-3",
+              "label": "The counter records only doses with sufficient inspiratory flow."
+            },
+            {
+              "id": "option-4",
+              "label": "The display increases one unit every time an inhalation is missed."
+            }
           ],
           "accepted": [
             [
-              "tiotropium"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium is a long-acting antimuscarinic bronchodilator. Ipratropium is a short-acting antimuscarinic.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi",
-            "copd-standard"
-          ]
+          "explanation": "Opening the cover prepares a dose. It can be lost if the cover is closed without breathing in the medicine."
         },
         {
-          "id": "which-process",
-          "type": "process",
-          "prompt": "Which card describes the direct effect on airway smooth muscle when the long-acting antimuscarinic in this case blocks muscarinic receptors?",
-          "choices": [
-            "airway-inflammation",
-            "airway-tone"
+          "id": "reconcile-dosing-history",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which new information would help estimate the periods when Arden actually inhaled the treatment?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Dates the inhaler tray was supplied and the approximate days Arden took an inhalation."
+            },
+            {
+              "id": "option-2",
+              "label": "The brand printed on the older reliever and number of cartons delivered to the pharmacy."
+            },
+            {
+              "id": "option-3",
+              "label": "Daily counter values alone, regardless of why the cover was opened."
+            },
+            {
+              "id": "option-4",
+              "label": "The number of expected doses from the directions, entered as verified administration."
+            }
           ],
           "accepted": [
             [
-              "airway-tone"
+              "option-1"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Tiotropium limits muscarinic-mediated airway smooth-muscle contraction and promotes bronchodilation.",
-          "sources": [
-            "course-profile",
-            "spiriva-pi"
-          ]
+          "explanation": "A history of actual inhalations provides evidence the counter alone cannot deliver."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "recognise-mechanism-pair",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which paired actions explain why the two components help relax airway smooth muscle by different pathways?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Both components directly inhibit beta-2 receptors."
+              },
+              {
+                "id": "option-2",
+                "label": "One component blocks muscarinic receptors and the other activates beta-2 receptors."
+              },
+              {
+                "id": "option-3",
+                "label": "Both reduce inflammation by binding glucocorticoid receptors."
+              },
+              {
+                "id": "option-4",
+                "label": "One activates muscarinic receptors and the other blocks beta-2 receptors."
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ],
+            "explanation": "The pair combines antimuscarinic activity with beta-2 agonism for bronchodilation."
+          },
+          {
+            "id": "test-role-for-new-use",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which question would best establish whether Arden is incorrectly relying on the maintenance inhaler during sudden symptoms?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Has the inhaler colour changed since the last visit?"
+              },
+              {
+                "id": "option-2",
+                "label": "At what time did the clinic first discuss COPD?"
+              },
+              {
+                "id": "option-3",
+                "label": "Which inhaler did you reach for at your last sudden episode?"
+              },
+              {
+                "id": "option-4",
+                "label": "What name did the dispensing record show before the new brand was prescribed?"
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Ask about the device actually used during a specific episode, then compare that with the plan."
+          }
+        ]
       ]
     },
     {
-      "scenario": "During the review Robin brings the inhaler and is unsure about its role and technique. The group compares maintenance and short-acting medicines and discusses what should be checked before any treatment escalation.",
+      "scenario": "At follow-up, the pharmacist coaches Arden on opening the mouthpiece only when ready. Arden then demonstrates correct preparation and inhalation. There is no symptom diary data since the coaching.",
       "questions": [
         {
-          "id": "which-saba",
-          "type": "medicine",
-          "prompt": "Which listed medicine is a short-acting beta₂ agonist?",
-          "choices": [
-            "ipratropium",
-            "tiotropium",
-            "salbutamol",
-            "budesonide"
+          "id": "assess-symptom-burden-after-coaching",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which comparison would help the team review symptom burden after this intervention?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Compare the number of cover openings without recording activities or symptoms."
+            },
+            {
+              "id": "option-2",
+              "label": "Compare breathlessness during the same usual activity before and after coaching, recording the timing of the observations."
+            },
+            {
+              "id": "option-3",
+              "label": "Compare today’s exercise tolerance with an unrelated person using the same inhaler."
+            },
+            {
+              "id": "option-4",
+              "label": "Compare symptom scores from different activities, treating differences as entirely due to technique."
+            }
           ],
           "accepted": [
             [
-              "salbutamol"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Salbutamol is the short-acting beta₂ agonist among these options.",
-          "sources": [
-            "course-profile",
-            "copd-standard"
-          ]
+          "explanation": "A comparable activity and dated symptom observations help evaluate change after coaching."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "confirm-use-after-education",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which later check directly assesses whether Arden retained the coached technique?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Review the number of pharmacy reminders sent during the week."
+              },
+              {
+                "id": "option-2",
+                "label": "Check the label date from the first inhaler supply."
+              },
+              {
+                "id": "option-3",
+                "label": "Use the next recorded symptom score alone as proof of correct preparation."
+              },
+              {
+                "id": "option-4",
+                "label": "Ask Arden to repeat normal preparation on the actual device without prompts."
+              }
+            ],
+            "accepted": [
+              [
+                "option-4"
+              ]
+            ],
+            "explanation": "A later independent return demonstration gives direct information about retained technique."
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm3101-asthma-and-copd-intermediate-selection"
-  }
+  ]
 }

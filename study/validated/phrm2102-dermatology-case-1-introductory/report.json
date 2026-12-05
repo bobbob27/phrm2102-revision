@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "0cc978a55c4d915671363f80991335a024eb9da28d1a39c7ed5828312a7d2d63",
+  "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+  "verifierId": "codex-robin-blind-verifier",
+  "runId": "codex-robin-blind-verifier/2026-12-05/final/introductory/491e699f-3915-4e45-9b00-ecbfbfa3ac34",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "0cc978a55c4d915671363f80991335a024eb9da28d1a39c7ed5828312a7d2d63",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "verifierId": "codex-robin-blind-verifier",
+    "runId": "codex-robin-blind-verifier/2026-12-05/final/introductory/491e699f-3915-4e45-9b00-ecbfbfa3ac34",
+    "answers": [
+      {
+        "questionId": "identify-between-flares-role",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "ASCIA eczema FAQs 5–6 describe ongoing moisturiser use for skin-barrier care. A person can continue the routine between flares even when the skin is comfortable."
+      },
+      {
+        "questionId": "choose-bland-routine-moisturiser",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "ASCIA recommends a non-fragranced moisturiser. A bland formulation that Robin can use comfortably suits routine barrier care. Fragrance, exfoliation and packaging similarity do not inform this choice."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-robin-introductory",
+      "score": 9.7,
+      "reasoning": "ASCIA and NSW clinical sources confirm the site-specific management and referral context."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-robin-introductory",
+      "score": 9.2,
+      "reasoning": "Different decisions in each set, fair written marking and no exact keyed reuse."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "ASCIA supports regular bland, non-fragranced moisturiser for skin barrier maintenance and prescribed topical anti-inflammatory treatment for a flare. Identifying the exact tubes and their use with teach-back checks that Robin can follow the plan."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The scenario uses a plain moisturiser for maintenance and a previously prescribed topical corticosteroid for a prior assessed flare. This matches ASCIA’s distinction between skin-barrier care and flare treatment."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The adult scenario presents a previously assessed condition, comfortable skin and a question about an existing written plan. No new symptom or complication requiring a separate medical referral is described."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The forms distinguish routine moisturising, treatment of inflammation at the assessed flare site, choice of tolerable product and confirmation of understanding."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both independently derived sets match. The written guides credit an anti-inflammatory effect or a site-specific improvement in symptoms, and a teach-back prompt that elicits explanation or demonstration with the actual tubes."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The learner is not selecting a product for the unassessed or acute findings. The case appropriately keeps those decisions with a clinician where applicable."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The reviewed question sets present no drug interaction claim or treatment combination decision."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "UQ PHRM2102 Semester 2, 2026 includes common skin conditions and primary care dermatology. The questions apply that content to independent practice and medication review."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked the exact UQ profile, the live ASCIA eczema FAQs 5–6 and NSW Health Atopic Dermatitis Practice Standards pages 5–8. They support non-fragranced emollients, topical anti-inflammatory use, review of complications and urgent ED referral with painful rash or fever in the advanced scenario."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-between-flares-role",
+    "identify-corticosteroid-objective",
+    "choose-bland-routine-moisturiser",
+    "test-understanding-with-teachback"
+  ]
+}

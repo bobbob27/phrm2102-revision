@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-tb-malaria-and-hiv-case-3-advanced",
+  "familyId": "phrm3101-tb-malaria-and-hiv-case-3",
+  "topicId": "tb-malaria-and-hiv",
+  "courseId": "phrm3101",
+  "difficulty": "advanced",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "A travel prescription intersects with an existing regimen",
+  "sections": [
+    {
+      "scenario": "Noor’s pharmacist checks a plan for atovaquone/proguanil malaria prophylaxis. The specialist record confirms a regular rifampicin prescription. A trainee finds a separate sentence in the Product Information saying that tetracycline lowered atovaquone concentrations but did not change the reported efficacy in curing acute falciparum malaria.",
+      "questions": [
+        {
+          "id": "avoid-transferring-study-finding",
+          "type": "written",
+          "marks": 2,
+          "prompt": "Give two reasons why the trainee cannot apply that finding to Noor’s plan.",
+          "modelAnswer": "The finding involved tetracycline rather than rifampicin, and acute treatment rather than prevention.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Distinguishes tetracycline from rifampicin.",
+              "marks": 1
+            },
+            {
+              "description": "Distinguishes acute treatment from prophylaxis.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "interpret-interaction-direction",
+          "type": "written",
+          "marks": 1,
+          "prompt": "The trainee says the rifampicin interaction proves Noor would get no protection. Why does the reported rifampicin-related reduction in atovaquone exposure fail to establish that outcome?",
+          "modelAnswer": "Lower atovaquone exposure raises a concern, but this does not establish the magnitude of any change to Noor’s clinical protection.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Distinguishes reduced medicine exposure from an unestablished individual outcome or complete loss of protection.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "differentiate-plasma-and-outcome",
+            "type": "written",
+            "marks": 2,
+            "prompt": "Why is a reported change in plasma concentration a different type of result from a measured change in prophylaxis outcomes?",
+            "modelAnswer": "Concentration measures medicine exposure. Prophylaxis outcomes measure whether infection is prevented under the evaluated conditions.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies concentration as a measure of exposure.",
+                "marks": 1
+              },
+              {
+                "description": "Identifies prevention of infection as a separate clinical outcome.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "concurrent-use-evidence",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What does the Australian Product Information recommend about using rifampicin concurrently with this travel product?",
+            "modelAnswer": "Concomitant use of rifampicin and Malarone is not recommended.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Correctly identifies the Product Information recommendation that concomitant use is not recommended.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The team later completes medication reconciliation and finds that Noor’s warfarin was absent from the initial travel list as well. Noor confirms never taking the travel medicine. The treating clinicians are coordinating the review.",
+      "questions": [
+        {
+          "id": "warfarin-flag",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Which component of the travel medicine is relevant to the separate warfarin interaction, and what effect is described?",
+          "modelAnswer": "Proguanil may potentiate the anticoagulant effect of warfarin.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Identifies proguanil and possible increased warfarin anticoagulant effect.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "distinguish-risk-from-observed-event",
+          "type": "written",
+          "marks": 1,
+          "prompt": "A new INR result is above Noor’s documented target. Can the proposed travel medication explain this result now? Explain briefly.",
+          "modelAnswer": "No. Noor has never taken the travel medicine, so the interaction is a prospective risk and cannot account for this observed result.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Uses the lack of exposure to distinguish a future interaction concern from the current result.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "identify-warfarin-monitoring-endpoint",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What laboratory measure captures anticoagulant response for the separate warfarin interaction?",
+            "modelAnswer": "INR is the laboratory measure of warfarin anticoagulant response used in this context.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-2"
+            ],
+            "points": [
+              {
+                "description": "Identifies INR. Accept prothrombin time expressed as INR.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "distinguish-information-from-effect-size",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why should a handover avoid stating by how much warfarin’s effect would change for Noor?",
+            "modelAnswer": "The interaction information describes possible potentiation, without quantifying the person’s expected response.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Distinguishes the known direction of possible effect from an unestablished patient-specific size of effect.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

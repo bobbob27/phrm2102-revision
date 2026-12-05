@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "091e6c36503ddcad7867c155f5c5c4d9ccc0029652093e26b9c4bba2a80e77d9",
+  "evidenceSha256": "eb145ebbba7536a5bf7ebf3367055a4ee661215df4ca5b84e5e2489640062d69",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-morgan-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "091e6c36503ddcad7867c155f5c5c4d9ccc0029652093e26b9c4bba2a80e77d9",
+    "evidenceSha256": "eb145ebbba7536a5bf7ebf3367055a4ee661215df4ca5b84e5e2489640062d69",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-morgan-introductory",
+    "answers": [
+      {
+        "questionId": "locate-anaemia-measure",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Anaemia is identified by low blood haemoglobin. Low MCV describes the size of red cells and does not independently define anaemia."
+      },
+      {
+        "questionId": "choose-marker-for-stores",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Serum ferritin is the preferred initial marker of iron stores. Interpretation should account for Morgan’s recent inflammation."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Low haemoglobin establishes anaemia in this vignette. Small average cell size can occur for several reasons. Ferritin is the preferred storage marker in the supplied options, with inflammatory context relevant to its interpretation."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case concerns interpretation of tests rather than selection of a medicine or a treatment indication."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The tasks do not ask the learner to initiate a medicine, change a regimen or judge a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about concomitant medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Fatigue and low haemoglobin are already under GP investigation, with iron studies pending. The guide distinguishes identifying anaemia from establishing its cause. The vignette provides no degree of severity or other features that establish an urgent-referral indication."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The primary form asks about the measured diagnosis and the limits of cell size. The replay asks about an appropriate storage marker and the limits of fatigue as a symptom."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The rubric credits either a plausible non-iron cause of microcytosis or the nonspecific nature of the result. The fatigue point credits nonspecific symptoms or competing plausible contributors."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile. Its coverage of haematology and blood disorders supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Lifeblood diagnosis and investigation, including full blood examination, ferritin and interpretation table."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "locate-anaemia-measure",
+    "interpret-mcv",
+    "choose-marker-for-stores",
+    "separate-symptom-from-cause"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-morgan-introductory-recheck",
+      "score": 9.7,
+      "reasoning": "Verified interpretation of haemoglobin and MCV, and what ferritin measures."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-morgan-introductory-recheck",
+      "score": 9.2,
+      "reasoning": "Distinguishes different easy tasks without cross-cues."
+    }
+  }
+}

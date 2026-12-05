@@ -1,96 +1,246 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-intermediate-selection",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-selection",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "intermediate",
   "format": "selection",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Reading the heart failure medicine plan",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Ben was stable when bisoprolol was initiated during heart-failure follow-up. After the first adjustment, Ben reports new fatigue. The clinic recorded blood pressure and pulse at initiation but has not yet repeated them.",
       "questions": [
         {
-          "id": "which-ace",
-          "type": "medicine",
-          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
-          "choices": [
-            "atenolol",
-            "ramipril",
-            "candesartan",
-            "spironolactone"
+          "id": "choose-objective-tolerability-evidence",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which new observations are most directly relevant to the safety review after this change?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Plasma glucose and lifestyle activity diary alone."
+            },
+            {
+              "id": "option-2",
+              "label": "Current pulse, blood pressure, and when symptoms began relative to the change."
+            },
+            {
+              "id": "option-3",
+              "label": "The historical echocardiogram and baseline swelling score alone."
+            },
+            {
+              "id": "option-4",
+              "label": "Heart rhythm at the original diagnosis and the date of the medicine approval."
+            }
           ],
           "accepted": [
             [
-              "ramipril"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Ramipril is the ACE inhibitor among the options.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "Bradycardia and hypotension are possible during titration. Reconcile measured observations and symptom timing with the clinical team."
         },
         {
-          "id": "which-system",
-          "type": "process",
-          "prompt": "Which process card covers the overall hormonal pathway linking renin, angiotensin II and aldosterone?",
-          "choices": [
-            "renin-angiotensin-aldosterone-system",
-            "cardiac-beta-receptors",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "clarify-past-medicine-change",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which source would establish the specialist’s intended adjustment dates more reliably than checking the amount left in the box?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Ben’s previous prescription for the loop diuretic."
+            },
+            {
+              "id": "option-2",
+              "label": "A clinic plan documenting the current beta blocker titration schedule."
+            },
+            {
+              "id": "option-3",
+              "label": "The date the pharmacy created the active dispensing profile."
+            },
+            {
+              "id": "option-4",
+              "label": "The original date of the heart-failure diagnosis."
+            }
           ],
           "accepted": [
             [
-              "renin-angiotensin-aldosterone-system"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "The renin–angiotensin–aldosterone system is the named pathway.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "The current titration plan records intended dates and can be compared with actual exposure."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "interpret-symptoms-without-attribution",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which conclusion is supported by fatigue appearing after the adjustment?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The timing makes a contribution plausible, but other causes and the objective review still matter."
+              },
+              {
+                "id": "option-2",
+                "label": "The timing establishes that the heart failure became worse independently of treatment."
+              },
+              {
+                "id": "option-3",
+                "label": "The timing distinguishes whether the cause is lower pulse or lower blood pressure without either measurement."
+              },
+              {
+                "id": "option-4",
+                "label": "The timing directly establishes that the long-term outcome benefit has disappeared."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Sequence is one clue. It does not isolate a cause or settle how the treatment should be revised."
+          },
+          {
+            "id": "describe-beta-selectivity",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which effect most directly explains why pulse is relevant to checking tolerance of bisoprolol?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "It blocks beta-1 adrenergic effects in the heart."
+              },
+              {
+                "id": "option-2",
+                "label": "It activates the renin receptor to increase sodium loss."
+              },
+              {
+                "id": "option-3",
+                "label": "It directly blocks the sodium-glucose cotransporter in the kidney."
+              },
+              {
+                "id": "option-4",
+                "label": "It stimulates beta-1 receptors to increase heart rate."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Bisoprolol preferentially blocks beta-1 receptors and can reduce heart rate."
+          }
+        ]
       ]
     },
     {
-      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "scenario": "The follow-up report records a lower resting pulse and a similar seated blood pressure compared with baseline. Ben describes fatigue on a familiar staircase after the dose change. The treating team will review tolerance before making the next change.",
       "questions": [
         {
-          "id": "which-product",
-          "type": "process",
-          "prompt": "Which named peptide is produced when ACE converts angiotensin I?",
-          "choices": [
-            "angiotensin-ii",
-            "aldosterone",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "interpret-paired-observations",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which statement would help the team interpret the new measurements alongside the symptoms?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Stable seated pressure proves the medicine cannot be related to the reported fatigue."
+            },
+            {
+              "id": "option-2",
+              "label": "The lower recorded pulse is consistent with a beta-blocker effect, but these results alone do not establish why Ben became fatigued."
+            },
+            {
+              "id": "option-3",
+              "label": "The lower resting pulse establishes that fatigue was caused by a fall in blood pressure while climbing."
+            },
+            {
+              "id": "option-4",
+              "label": "The findings establish that Ben’s ventricular function recovered after the dose change."
+            }
           ],
           "accepted": [
             [
-              "angiotensin-ii"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "ACE converts angiotensin I to angiotensin II. Aldosterone is a downstream hormone.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "A lower pulse can fit a beta-blocker effect. The measurements do not establish what caused exertional fatigue."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "verify-plan-before-automatic-change",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which action best reflects the treating team’s decision to review tolerability before the next change?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Use the date on the original printed schedule as authority to progress automatically."
+              },
+              {
+                "id": "option-2",
+                "label": "Remove the beta blocker from the record until the follow-up has been completed."
+              },
+              {
+                "id": "option-3",
+                "label": "Verify the updated prescriber instruction before interpreting the schedule as a confirmed increase."
+              },
+              {
+                "id": "option-4",
+                "label": "Replace the schedule with the dose last dispensed regardless of prescriber intent."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "A planned titration step is conditional on tolerability and the treating clinician’s current decision."
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-intermediate-selection"
-  }
+  ]
 }

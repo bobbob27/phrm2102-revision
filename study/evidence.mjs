@@ -1,10 +1,14 @@
 import { Validator } from '@cfworker/json-schema';
 import { checkNames, date, fingerprint, id, list, object, oneOf, parseRecord, text, validDate, validateShape } from './infra.mjs';
 import { validateStudyCase } from './schema.mjs';
+import { allQuestions, paperCount, questionOptions, takePaper } from './scoring.mjs';
 
 const australianHosts = [
   'tga.gov.au', 'health.gov.au', 'safetyandquality.gov.au', 'healthdirect.gov.au',
   'tg.org.au', 'amh.net.au', 'psa.org.au', 'racgp.org.au', 'health.qld.gov.au',
+  'heartfoundation.org.au', 'mja.com.au', 'cvdcheck.org.au', 'kidney.org.au', 'lifeblood.com.au',
+  'asthmahandbook.org.au', 'copdx.org.au', 'hepcguidelines.org.au', 'rch.org.au', 'health.nsw.gov.au', 'qld.gov.au', 'medsinfo.com.au',
+  'parkinsons.org.au', 'allergy.org.au', 'ctsurg.com.au',
 ];
 const version = { const: 1 };
 const hash = { type: 'string', pattern: '^[a-f0-9]{64}$' };
@@ -24,15 +28,20 @@ const identity = {
 };
 export const blindSchema = object({
   ...identity,
-  answers: list(object({ questionId: id, choices: list(list(id, 4, 1), 12), reasoning: text(850) }), 5),
+  answers: list(object({ questionId: id, choices: list(list(id, 4, 1), 12), reasoning: text(850) }), 32),
 });
 const result = object({ verdict: oneOf('pass', 'fail', 'not-applicable'), reasoning: text(1000) });
+const rubricReview = object({
+  reviewerId: text(160), runId: text(200), score: { type: 'number', minimum: 9, maximum: 10 }, reasoning: text(1200),
+});
 export const reportSchema = object({
   ...identity, model: text(160), reviewedOn: date, blind: blindSchema,
   checks: object(Object.fromEntries(checkNames.map((name) => [name, result]))),
   findings: list(object({ target: text(160), detail: text(1000) }), 30),
-  reviewedQuestions: list(id, 5, 2),
+  reviewedQuestions: list(id, 32, 2),
+  quality: object({ clinical: rubricReview, questions: rubricReview }),
 });
+reportSchema.required = reportSchema.required.filter((key) => key !== 'quality');
 
 const evidenceValidator = new Validator(evidenceSchema, '7', false);
 const blindValidator = new Validator(blindSchema, '7', false);
@@ -75,13 +84,14 @@ export function studyRecord(caseBytes, evidenceBytes, catalog, on = today()) {
     throw new Error('Source verification must be separate from case generation.');
   }
   const sources = new Map(evidence.sources.map((item) => [item.id, item]));
-  const questions = caseData.sections.flatMap(({ questions }) => questions);
+  const questions = allQuestions(caseData);
   for (const question of questions) {
     if (new Set(question.sources.map((id) => sources.get(id).type)).size !== 2) {
       throw new Error('Each marking guide needs course and clinical evidence: ' + question.id);
     }
   }
-  return { caseData, evidence, questions, caseSha256: fingerprint(caseBytes), evidenceSha256: fingerprint(evidenceBytes) };
+  return { caseData, evidence, questions, course: catalog[caseData.courseId],
+    caseSha256: fingerprint(caseBytes), evidenceSha256: fingerprint(evidenceBytes) };
 }
 
 function checkIdentity(record, review) {
@@ -102,7 +112,8 @@ export function validateBlind(record, blind) {
   if (entries.size !== blind.answers.length || entries.size !== selections.length) throw new Error('Blind review must cover all selection questions.');
   for (const question of selections) {
     const answers = entries.get(question.id);
-    if (!answers || answers.choices.some((set) => set.length !== question.count || set.some((id) => !question.choices.includes(id)))) {
+    const possible = new Set(questionOptions(question, record.course).map(({ id }) => id));
+    if (!answers || answers.choices.some((set) => set.length !== question.count || set.some((id) => !possible.has(id)))) {
       throw new Error('Invalid blind choices for ' + question.id);
     }
   }
@@ -110,6 +121,58 @@ export function validateBlind(record, blind) {
 }
 
 const answerSet = (sets) => sets.map((set) => [...set].sort().join(' ')).sort().join('|');
+
+const comparable = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+export function checkPaperIndependence(caseData, course) {
+  const seenPrompts = new Set();
+  const previousKeys = new Set();
+  for (let index = 0; index < paperCount(caseData); index++) {
+    const paper = takePaper(caseData, index);
+    const questions = allQuestions(paper);
+    const answers = new Map();
+    const printedOptions = [];
+    const paperKeys = new Set();
+    for (const question of questions) {
+      const prompt = comparable(question.prompt);
+      if (seenPrompts.has(prompt)) throw new Error('Alternate papers repeat a question: ' + question.id);
+      seenPrompts.add(prompt);
+      if (question.type === 'written') {
+        const answer = comparable(question.modelAnswer);
+        answers.set(question.id, [answer]);
+        paperKeys.add(answer);
+      } else {
+        const credited = new Set(question.accepted.flat());
+        const options = questionOptions(question, course);
+        answers.set(question.id, options.filter(({ id }) => credited.has(id)).map(({ label }) => comparable(label)));
+        if (question.type !== 'medicine-lookup') {
+          printedOptions.push([question.id, new Set(options.map(({ label }) => comparable(label)))]);
+        }
+        if (question.type === 'choice' && question.count === 1 && answers.get(question.id).length === 1) {
+          paperKeys.add(answers.get(question.id)[0]);
+        }
+      }
+    }
+    for (const [optionQuestion, options] of printedOptions) {
+      for (const [answerQuestion, labels] of answers) {
+        if (optionQuestion !== answerQuestion && labels.some((label) => options.has(label))) {
+          throw new Error('Question ' + optionQuestion + ' exposes an answer to ' + answerQuestion + ' in its options.');
+        }
+      }
+    }
+    const visible = [caseData.title, ...paper.sections.map(({ scenario }) => scenario), ...questions.map(({ prompt }) => prompt),
+      ...printedOptions.flatMap(([, labels]) => [...labels])].map((value) => ' ' + comparable(value) + ' ');
+    for (const question of questions.filter(({ type }) => type === 'medicine-lookup')) {
+      if (answers.get(question.id).some((label) => visible.some((value) => value.includes(' ' + label + ' ')))) {
+        throw new Error('The practice paper names the answer to medicine lookup ' + question.id + '.');
+      }
+    }
+    if ([...paperKeys].some((key) => previousKeys.has(key))) {
+      throw new Error('Alternate papers repeat an exact written or reasoning answer.');
+    }
+    for (const key of paperKeys) previousKeys.add(key);
+  }
+}
 
 export function validatedStudy(record, report, on = today()) {
   validateShape(reportValidator, report, 'Independent study report');
@@ -123,6 +186,16 @@ export function validatedStudy(record, report, on = today()) {
     throw new Error('Invalid independent review date.');
   }
   const blind = validateBlind(record, report.blind);
+  if (record.caseData.familyId || paperCount(record.caseData) > 1) {
+    if (!report.quality) throw new Error('Independent clinical and question-quality scores of at least 9/10 are required.');
+    const { clinical, questions } = report.quality;
+    const { authorId, runId } = record.caseData.generation;
+    if (new Set([clinical.reviewerId, questions.reviewerId, authorId].map(normalise)).size !== 3 ||
+        new Set([clinical.runId, questions.runId, runId].map(normalise)).size !== 3) {
+      throw new Error('The clinical and question-quality reviews must be independent.');
+    }
+    checkPaperIndependence(record.caseData, record.course);
+  }
   if (report.findings.length) throw new Error('Resolve all AI review findings before publishing.');
   if (record.questions.map(({ id }) => id).sort().join(' ') !== [...report.reviewedQuestions].sort().join(' ')) {
     throw new Error('Review every question and marking guide.');

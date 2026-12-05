@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "711d398013975c7bf8904739d2c483ca9a6155b2c853a51ac810e79f386e1512",
+  "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+  "verifierId": "codex-additional-topics-blind-verifier",
+  "runId": "codex-additional-topics-blind-verifier/2026-12-05/casey-introductory/ff0d2ba8-2bfb-4622-83fb-d5da8d7dcc85",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "711d398013975c7bf8904739d2c483ca9a6155b2c853a51ac810e79f386e1512",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "verifierId": "codex-additional-topics-blind-verifier",
+    "runId": "codex-additional-topics-blind-verifier/2026-12-05/casey-introductory/ff0d2ba8-2bfb-4622-83fb-d5da8d7dcc85",
+    "answers": [
+      {
+        "questionId": "identify-symbicort-combination",
+        "choices": [
+          [
+            "budesonide-formoterol"
+          ]
+        ],
+        "reasoning": "Symbicort Turbuhaler Australian PI section 2 identifies budesonide and formoterol. The catalogue represents that combination in a single entry."
+      },
+      {
+        "questionId": "connect-relief-with-plan",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The combination provides an inhaled corticosteroid and a rapidly acting beta-2 agonist. Salbutamol provides bronchodilation but does not supply an inhaled corticosteroid. A similar feeling of early relief does not make the two roles equivalent."
+      },
+      {
+        "questionId": "recognise-air-plan",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The documented current plan uses the approved 200/6 Turbuhaler for relief and specifies no regular maintenance dose. Australian PI sections 4.1 and 4.2 support an anti-inflammatory reliever-only regimen with the relevant presentation."
+      },
+      {
+        "questionId": "distinguish-records-with-old-supply",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The presence of older stock does not establish its intended role under the current plan. The clinician should reconcile the role of each actual inhaler with the current instructions."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-casey-introductory",
+      "score": 9.7,
+      "reasoning": "Verified both presentation-specific Australian product documents and the Asthma Handbook for ongoing review."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-casey-introductory",
+      "score": 9.2,
+      "reasoning": "Comparable options, case-specific judgements and different repeat questions, with equal marks across attempts."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Symbicort Turbuhaler contains budesonide and formoterol. The current written plan uses 200/6 for as-needed anti-inflammatory relief. Formoterol provides rapid bronchodilation and budesonide adds anti-inflammatory action. Older salbutamol stock alone does not establish an ongoing role."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Australian Turbuhaler PI and Asthma Handbook support anti-inflammatory reliever-only use of this presentation in an appropriate adult. The item interprets a clinician-written plan."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The case concerns a medication-plan review in an adult. There is no described acute flare, and the key calls for clarification of prescriber intent where needed."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The forms distinguish identifying the active pair, interpreting the rapid and anti-inflammatory effects, reading the prescribed role and reconciling older stock."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blind sets match. The fixed budesonide/formoterol combination is one catalogue entry. A separate maintenance dose or a salbutamol-only reliever does not match the plan given."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case interprets an existing clinician-led plan or examines how treatment is used, without asking the learner to make a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interacting combination is presented or required by the questions. Medication reconciliation and follow-up remain supervised."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 covers respiratory pharmacology, asthma and respiratory drug delivery devices. The items apply that content to independent practice scenarios."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked UQ PHRM3101, both cited Australian Asthma Handbook chapters and the exact Turbuhaler and Rapihaler Australian PIs. They support presentation-specific indications, composition, preparation, symptom and risk review. Rapihaler PI 4.1–4.2 supports the restricted reliever role for 200/6."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-symbicort-combination",
+    "connect-relief-with-plan",
+    "recognise-air-plan",
+    "distinguish-records-with-old-supply"
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-anaemia-case-1-advanced",
+  "familyId": "phrm2102-anaemia-case-1",
+  "topicId": "anaemia",
+  "courseId": "phrm2102",
+  "difficulty": "advanced",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "An iron panel during an inflammatory illness",
+  "sections": [
+    {
+      "scenario": "During an acute inflammatory flare, Morgan has low haemoglobin, ferritin 88 µg/L, transferrin saturation 12% and raised CRP. There is no earlier baseline. The trainee wants to label the anaemia as purely inflammatory once the ferritin has been compared with the lab’s lower limit.",
+      "questions": [
+        {
+          "id": "compare-competing-explanations",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which summary best reflects the evidence so far?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Ferritin above 30 shows iron availability is adequate despite low transferrin saturation."
+            },
+            {
+              "id": "option-2",
+              "label": "Low transferrin saturation shows depleted stores are the only possible explanation."
+            },
+            {
+              "id": "option-3",
+              "label": "Iron availability is reduced, and inflammation can conceal concurrent depletion of iron stores."
+            },
+            {
+              "id": "option-4",
+              "label": "A high inflammatory marker rules out any contribution from limited iron availability."
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ],
+          "explanation": "Inflammation can limit mobilisation and increase ferritin. These findings can coexist with absolute iron deficiency."
+        },
+        {
+          "id": "propose-comparable-observation",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Name one repeat measurement and the clinical context in which it could help reassess whether the initial ferritin was misleading.",
+          "modelAnswer": "Repeat ferritin when the inflammatory illness has settled, interpreting it with the new inflammatory markers and iron studies.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Specifies repeat ferritin in a lower-inflammatory context, for example after symptoms and CRP improve.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "evaluate-what-has-been-measured",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which distinction would prevent the trainee from treating low transferrin saturation as proof that stores are empty?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Transferrin saturation estimates iron availability. Ferritin reflects stores but is affected by inflammation."
+              },
+              {
+                "id": "option-2",
+                "label": "Transferrin saturation measures total stored iron. Ferritin instead measures circulating red-cell size."
+              },
+              {
+                "id": "option-3",
+                "label": "Both measures assess the same fraction of iron and differ only in their units."
+              },
+              {
+                "id": "option-4",
+                "label": "Transferrin saturation is an inflammation marker and therefore cannot provide information about iron availability."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Transferrin saturation can be low in both depleted stores and impaired mobilisation. Ferritin needs interpretation in context."
+          },
+          {
+            "id": "explain-why-withhold-single-label",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What alternative involving both mechanisms should remain on the differential before further results?",
+            "modelAnswer": "Absolute iron deficiency can coexist with inflammation-related restriction of iron availability.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Identifies that low stores and inflammatory sequestration can contribute at the same time.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "At the next scheduled review, the clinical flare has settled and CRP is within range. Ferritin is now 19 µg/L, transferrin saturation remains low and haemoglobin is still below the lab range. An oral iron prescription was entered a month ago. The pharmacy and patient histories have not yet been reconciled.",
+      "questions": [
+        {
+          "id": "identify-updated-diagnostic-weight",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which conclusion gains support from the new pattern?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Absolute iron deficiency contributes to the persistent anaemia."
+            },
+            {
+              "id": "option-2",
+              "label": "Resolution of the flare means the original CRP must have been inaccurate."
+            },
+            {
+              "id": "option-3",
+              "label": "Low transferrin saturation is now less relevant because ferritin has fallen."
+            },
+            {
+              "id": "option-4",
+              "label": "The first report retrospectively establishes that inflammation played no role."
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ],
+          "explanation": "Low ferritin when the acute inflammatory context has improved supports depleted iron stores. The initial contribution of inflammation remains uncertain."
+        },
+        {
+          "id": "separate-laboratory-cause-from-source",
+          "type": "written",
+          "marks": 1,
+          "prompt": "What clinically important question about Morgan’s iron deficiency remains unanswered by these results?",
+          "modelAnswer": "The lab pattern does not reveal why the person’s iron stores are low, such as ongoing losses, intake or absorption.",
+          "sources": [
+            "course-profile",
+            "reference-1",
+            "reference-2"
+          ],
+          "points": [
+            {
+              "description": "Identifies that the cause of the iron deficit, including possible losses or reduced absorption or intake, still requires assessment.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "interpret-timing-without-causal-overreach",
+            "type": "written",
+            "marks": 1,
+            "prompt": "Why is it reasonable that ferritin is lower in the new report even though the inflammatory flare improved?",
+            "modelAnswer": "Inflammation can elevate ferritin independently of iron stores. Removing that influence can reveal a lower ferritin level.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Separates reduced inflammatory elevation of ferritin from a conclusion about when storage iron was lost.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "identify-missing-treatment-evidence",
+            "type": "written",
+            "marks": 1,
+            "prompt": "A trainee calls unchanged low haemoglobin “failure of iron therapy”. What exposure history would allow the team to review that claim?",
+            "modelAnswer": "Check when Morgan started taking the prescribed iron, what was actually taken and whether there were gaps or adverse effects.",
+            "sources": [
+              "course-profile",
+              "reference-1",
+              "reference-3"
+            ],
+            "points": [
+              {
+                "description": "Identifies concrete evidence of actual use, such as time since first use or regularity of use. Accept asking about adherence or a history of missed doses.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

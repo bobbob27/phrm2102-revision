@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "5dddd393a6d20a779d678f4afc7e03ccb550abba480369a5ddb574a7934ab757",
+  "evidenceSha256": "9ddd69ade062ba2b3ef94017497afa2f1b91b07cac157b6a5ae558cca8796d2a",
+  "verifierId": "codex-second-pilot-blind-verifier",
+  "runId": "codex-second-pilot-blind-verifier/2026-12-05/13941da6-6e00-4bf7-937b-b58239d3f6ad",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "5dddd393a6d20a779d678f4afc7e03ccb550abba480369a5ddb574a7934ab757",
+    "evidenceSha256": "9ddd69ade062ba2b3ef94017497afa2f1b91b07cac157b6a5ae558cca8796d2a",
+    "verifierId": "codex-second-pilot-blind-verifier",
+    "runId": "codex-second-pilot-blind-verifier/2026-12-05/13941da6-6e00-4bf7-937b-b58239d3f6ad",
+    "answers": [
+      {
+        "questionId": "classify-recalled-symptoms",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "ASCIA categorises isolated diarrhoea as a history inconsistent with penicillin allergy. Because the exact drug and record are still unknown, the defensible interpretation records the symptom pattern and uncertainty without determining future tolerance."
+      },
+      {
+        "questionId": "prioritise-danger-history",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Rapid lip swelling and difficulty breathing after a dose are compatible with a high-risk immediate reaction. ASCIA distinguishes that pattern from isolated headache, taste changes and diarrhoea."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-taylor-intermediate-followup",
+      "score": 9.7,
+      "reasoning": "Verified isolated gastrointestinal symptoms, actual event history, and documentation from ASCIA and the stewardship standard."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-taylor-intermediate-followup",
+      "score": 9.2,
+      "reasoning": "Different questions distinguish history, risk signs and the limitations of documentation."
+    }
+  },
+  "checks": {
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case assesses antibiotic allergy histories and documentation. It does not determine the indication for prescribing a particular antimicrobial."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not make a specific new-treatment contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No drug combination or interaction claim is made."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "UQ PHRM3101 Semester 1, 2026 covers antimicrobial prescribing, allergies, antibiotic pharmacology and medication reviews. These are independent practice marking points."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked the UQ profile, the Antimicrobial Stewardship Clinical Care Standard Quality Statement 3, and the ASCIA Adult Penicillin Allergy Management 2026 update, including adult risk and specialist referral recommendations."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Isolated diarrhoea is less suggestive of immediate immune allergy. Subsequent exposure and response can inform tolerance. Rapid swelling and respiratory symptoms are important risk features. The keys capture original care as a severity measure and distinguish undocumented features from a confirmed negative history."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The hospital team is already assessing the record. The past reaction is not an active event. The responses appropriately call for trained assessment when warning features are described."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The forms assess outcomes on later exposure, the care required, and what can and cannot be inferred from an incomplete old note. They do not relabel on symptom pattern alone."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both blind sets match. Written answers may ask about actual subsequent exposure and outcome, emergency care, treatment or none, or another concrete consequence. Reconciliation should preserve amoxicillin, diarrhoea and uncertainty."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "classify-recalled-symptoms",
+    "check-subsequent-exposure",
+    "prioritise-danger-history",
+    "capture-severity-beyond-names",
+    "preserve-specific-history",
+    "explain-uncertainty-in-source"
+  ]
+}

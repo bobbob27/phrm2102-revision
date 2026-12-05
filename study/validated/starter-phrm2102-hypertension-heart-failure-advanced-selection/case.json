@@ -1,119 +1,316 @@
 {
   "schemaVersion": 1,
   "id": "starter-phrm2102-hypertension-heart-failure-advanced-selection",
-  "revision": 2,
-  "kind": "draft",
-  "courseId": "phrm2102",
+  "familyId": "phrm2102-hypertension-heart-failure-rewritten-selection",
   "topicId": "hypertension-heart-failure",
+  "courseId": "phrm2102",
   "difficulty": "advanced",
   "format": "selection",
-  "title": "Tracing a medicine in a cardiovascular review",
+  "kind": "draft",
+  "revision": 3,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Reading the heart failure medicine plan",
   "sections": [
     {
-      "scenario": "During a cardiovascular revision tutorial, a fictional chart describes Ellis, a 58-year-old whose GP has already selected an ACE inhibitor for hypertension. The medication list contains several study options. The tutor asks the group to identify the medicine and explain its pharmacology.",
+      "scenario": "Ben’s HFrEF team reconciles a recent bisoprolol titration. Ben reports enough tablets remain at home for either the original or new dose. The most recent dispensing label records the new dose. Two home symptom recordings omit what was taken on those days.",
       "questions": [
         {
-          "id": "which-ace",
-          "type": "medicine",
-          "prompt": "Which one of the listed medicines is an ACE inhibitor?",
-          "choices": [
-            "atenolol",
-            "ramipril",
-            "candesartan",
-            "spironolactone"
+          "id": "classify-dose-evidence",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What would let the team compare symptoms against the verified change in exposure?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The time and dose actually taken before each dated symptom observation."
+            },
+            {
+              "id": "option-2",
+              "label": "The prescription issue date, used as the first day of new exposure."
+            },
+            {
+              "id": "option-3",
+              "label": "The most recently supplied strength, applied to all prior diary entries."
+            },
+            {
+              "id": "option-4",
+              "label": "An average symptom score without a matched reported dose."
+            }
           ],
           "accepted": [
             [
-              "ramipril"
+              "option-1"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "Ramipril is the ACE inhibitor among the options.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "A comparison of symptoms with exposure needs a dose actually taken and a timeline."
         },
         {
-          "id": "which-system",
-          "type": "process",
-          "prompt": "Which process card covers the overall hormonal pathway linking renin, angiotensin II and aldosterone?",
-          "choices": [
-            "renin-angiotensin-aldosterone-system",
-            "cardiac-beta-receptors",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "use-baseline-versus-followup",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which evidence would be required before describing a measured fall in heart rate after the change?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "A single low pulse measurement taken after the prescription was written."
+            },
+            {
+              "id": "option-2",
+              "label": "Comparable pulse measurements before and after actual use of identified doses."
+            },
+            {
+              "id": "option-3",
+              "label": "Two blood pressure readings and an unchanged echocardiogram."
+            },
+            {
+              "id": "option-4",
+              "label": "A report of intermittent fatigue with no recorded pulse."
+            }
           ],
           "accepted": [
             [
-              "renin-angiotensin-aldosterone-system"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "The renin–angiotensin–aldosterone system is the named pathway.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "A measured trend needs comparative measurements and verified timing."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "interpret-pack-discrepancy",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which approach makes best use of the two strengths when checking Ben’s reported regimen?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Assume the current label makes each morning’s dose determinate."
+              },
+              {
+                "id": "option-2",
+                "label": "Infer the dose from the average number of tablets remaining without further questions."
+              },
+              {
+                "id": "option-3",
+                "label": "Ask Ben to identify which strength and quantity were taken on the relevant days, then compare that with the verified instructions."
+              },
+              {
+                "id": "option-4",
+                "label": "Classify the old strength as current because an existing supply remains."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "The older supply remains available and may have been used. Verify actual dose and compare it with intended use."
+          },
+          {
+            "id": "separate-prognosis-from-tolerance",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which comparison distinguishes the main decision about tolerability from evidence of long-term benefit?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Dose-related observations and symptoms inform individual tolerance. Trials provide evidence about outcomes over time."
+              },
+              {
+                "id": "option-2",
+                "label": "An unchanged dose proves Ben has the same prognosis as people in the trials."
+              },
+              {
+                "id": "option-3",
+                "label": "The first fatigue report directly estimates the long-term benefit of the beta blocker."
+              },
+              {
+                "id": "option-4",
+                "label": "A favourable trial outcome means the same dose is tolerated by every patient."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Long-term evidence does not replace individual safety and tolerability assessment."
+          }
+        ]
       ]
     },
     {
-      "scenario": "At a later tutorial, the group compares the effect of ACE inhibition on angiotensin signalling with its effect on bradykinin breakdown.",
+      "scenario": "The clinic confirms the strength and number of tablets Ben swallowed on each of the two diary days, establishing the two actual doses. The recorded symptoms happened on different activities. One pulse was taken at rest and the other immediately after a brisk walk.",
       "questions": [
         {
-          "id": "which-product",
-          "type": "process",
-          "prompt": "Which named peptide is produced when ACE converts angiotensin I?",
-          "choices": [
-            "angiotensin-ii",
-            "aldosterone",
-            "baroreceptor-reflex",
-            "natriuretic-peptides"
+          "id": "detect-unmatched-pulse-comparison",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "How should the two pulse values be treated in the dose comparison?",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Attribute the difference to the titration because the dose is now known."
+            },
+            {
+              "id": "option-2",
+              "label": "Keep the values but recognise the different measurement conditions before inferring a resting pulse effect."
+            },
+            {
+              "id": "option-3",
+              "label": "Adjust both values by the same amount to remove the effect of exercise."
+            },
+            {
+              "id": "option-4",
+              "label": "Treat the post-walk value as the rest value if both came from the same instrument."
+            }
           ],
           "accepted": [
             [
-              "angiotensin-ii"
+              "option-2"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "ACE converts angiotensin I to angiotensin II. Aldosterone is a downstream hormone.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "Even with recorded dose, rest and post-exercise values differ in context and do not isolate a medication effect."
         },
         {
-          "id": "which-breakdown",
-          "type": "process",
-          "prompt": "Which card explains the less rapid breakdown of bradykinin after ACE is inhibited?",
-          "choices": [
-            "aldosterone",
-            "ace-bradykinin",
-            "natriuretic-peptides",
-            "renal-sodium-transport"
+          "id": "choose-functional-followup",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which symptom measure would better separate activity changes from a change in tolerance?",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Time to the first symptoms on comparable activities, with time and dose recorded."
+            },
+            {
+              "id": "option-2",
+              "label": "Number of diary pages completed with no measure of activity."
+            },
+            {
+              "id": "option-3",
+              "label": "Number of times the new dose was mentioned, regardless of symptoms."
+            },
+            {
+              "id": "option-4",
+              "label": "Highest symptom rating pooled across unrelated activities and doses."
+            }
           ],
           "accepted": [
             [
-              "ace-bradykinin"
+              "option-1"
             ]
           ],
-          "count": 1,
-          "marks": 1,
-          "explanation": "ACE also breaks down bradykinin. The ACE and bradykinin card covers that role.",
-          "sources": [
-            "course-profile",
-            "tritace-pi"
-          ]
+          "explanation": "Matching activities and tying observations to time and dose improves interpretability."
         }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "preserve-data-limitation",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What limitation should travel with the reconciled diary when the team reviews these two days?",
+            "sources": [
+              "course-profile",
+              "reference-2"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "The known doses establish that prescription strength explains all differences."
+              },
+              {
+                "id": "option-2",
+                "label": "Only diary days reporting fatigue are usable because other days are irrelevant."
+              },
+              {
+                "id": "option-3",
+                "label": "The doses are now identified, but the observations differ in activity and testing conditions."
+              },
+              {
+                "id": "option-4",
+                "label": "The original uncertainty about each recorded dose means the verified doses should not be reported."
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ],
+            "explanation": "Reconciliation resolves one uncertainty about dose. It cannot make the other observations comparable."
+          },
+          {
+            "id": "attribute-with-concurrent-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Ben’s team finds a new illness in the same period. How should that affect the interpretation of the symptoms?",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Treat it as an alternative contributor when assessing the timing and other circumstances."
+              },
+              {
+                "id": "option-2",
+                "label": "Use it to exclude any contribution from the medicine without checking its effects."
+              },
+              {
+                "id": "option-3",
+                "label": "Record it only after extrapolating whether the higher dose would cause the symptoms on other days."
+              },
+              {
+                "id": "option-4",
+                "label": "Reclassify the symptoms as necessarily unrelated to heart failure."
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ],
+            "explanation": "Concurrent illness is another potential contributor to review. Cause cannot be assigned from timing alone."
+          }
+        ]
       ]
     }
-  ],
-  "generation": {
-    "authorId": "codex-case-author",
-    "runId": "starter-author-phrm2102-hypertension-heart-failure-advanced-selection"
-  }
+  ]
 }

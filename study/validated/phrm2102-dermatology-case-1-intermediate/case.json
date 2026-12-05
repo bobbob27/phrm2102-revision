@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm2102-dermatology-case-1-intermediate",
+  "familyId": "phrm2102-dermatology-case-1",
+  "topicId": "dermatology",
+  "courseId": "phrm2102",
+  "difficulty": "intermediate",
+  "format": "mixed",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Two tubes and a changing eczema history",
+  "sections": [
+    {
+      "scenario": "At a scheduled review, Robin reports persistent itchy elbow patches despite an existing eczema plan. The labelled prescribed treatment is on the medicines list. Robin was worried about using it and says the plan may have been followed only on weekends. Robin also switched to a scented skin product shortly before the flare.",
+      "questions": [
+        {
+          "id": "avoid-premature-treatment-failure",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which conclusion is best supported before inferring the prescribed medicine was ineffective?",
+          "explanation": "Incomplete use and a possible irritant exposure can both affect the assessment of apparent response.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "options": [
+            {
+              "label": "Assess actual use and the new product as possible contributors before deciding the prescribed plan has failed.",
+              "id": "option-1"
+            },
+            {
+              "label": "Treat the date the cream was prescribed as sufficient evidence of consistent treatment.",
+              "id": "option-2"
+            },
+            {
+              "label": "Assume the new scented product establishes the sole cause of the flare.",
+              "id": "option-3"
+            },
+            {
+              "label": "Conclude the treatment has failed if an unopened spare tube remains.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ]
+        },
+        {
+          "id": "reconstruct-application-pattern",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Name one concrete question to determine how Robin actually used the prescribed treatment at the elbows.",
+          "modelAnswer": "Ask which days the prescribed cream was applied to the affected elbow areas, or how many applications were missed.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Asks about actual application frequency, days used, amount applied or application to the involved site.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "assess-trigger-timeline",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which information would make the suspected product association easier to assess?",
+            "explanation": "Relating actual exposure in time and by site helps evaluate an irritant history.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "options": [
+              {
+                "label": "The date the shop first stocked the product.",
+                "id": "option-1"
+              },
+              {
+                "label": "Whether the skin product has a colour similar to the prescribed treatment.",
+                "id": "option-2"
+              },
+              {
+                "label": "When and where the new product was used relative to the onset of the elbow symptoms.",
+                "id": "option-3"
+              },
+              {
+                "label": "Whether the moisturiser was less expensive than the scented product.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ]
+          },
+          {
+            "id": "address-underuse-concern",
+            "type": "written",
+            "marks": 1,
+            "prompt": "How could the pharmacist understand the concern that led Robin to use the prescribed cream less often?",
+            "modelAnswer": "Ask what Robin is worried might happen when they use it and which instructions or information led to that concern.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Uses an open question about the reason for concern or what Robin understands about the prescribed treatment.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "Robin later explains that the actual application pattern was irregular but can now show the two tubes and describe the existing instructions accurately. The elbow symptoms are still present. No new site or signs of infection are reported.",
+      "questions": [
+        {
+          "id": "observe-routine-change",
+          "type": "written",
+          "marks": 1,
+          "prompt": "Name a specific measure the team could compare at follow-up after Robin begins using the agreed plan consistently.",
+          "modelAnswer": "Track the number of nights the elbow itch interrupts sleep, using the same measure over the next review period.",
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "points": [
+            {
+              "description": "Names a comparable symptom or functional measure tied to the existing flare. Accept sleep disturbance from itch, a consistent itch rating or change in documented affected area.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "check-history-not-spontaneous-medication-change",
+            "type": "written",
+            "marks": 1,
+            "prompt": "What should the pharmacist record about the agreed home routine so another clinician can evaluate it later?",
+            "modelAnswer": "Record which exact product is used at each site and which schedule was agreed for the daily and flare routines.",
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "points": [
+              {
+                "description": "Links an exact product or application site with the corresponding agreed frequency, duration or flare instruction.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

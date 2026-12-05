@@ -1,79 +1,113 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "cebdc23dbe54f1e61b3d2e6fffa42a4d05088db5b9b83a0cc9531bc075274339",
-  "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "e74b1e8ec97bb75d4c30a2c64794e8c648a8b6a0f6b42abb756c4daf7c579157",
+  "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+  "verifierId": "codex-selection-pilot-blind-verifier",
+  "runId": "codex-selection-pilot-blind-verifier/2026-12-05/ben-introductory/d1f48758-5e21-4b4c-8488-5bf1c9145a1e",
   "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "cebdc23dbe54f1e61b3d2e6fffa42a4d05088db5b9b83a0cc9531bc075274339",
-    "evidenceSha256": "95f45606c373e5d411092fee7e1962a32e5acf53832fa92acad238b7d4367fe6",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "e74b1e8ec97bb75d4c30a2c64794e8c648a8b6a0f6b42abb756c4daf7c579157",
+    "evidenceSha256": "6958d038bcfb8bb5e4fade05d93d1c4d4fc40dbff452aae99e0354cb6af20ab9",
+    "verifierId": "codex-selection-pilot-blind-verifier",
+    "runId": "codex-selection-pilot-blind-verifier/2026-12-05/ben-introductory/d1f48758-5e21-4b4c-8488-5bf1c9145a1e",
     "answers": [
       {
-        "questionId": "which-ace",
+        "questionId": "reconcile-brand",
         "choices": [
           [
-            "ramipril"
+            "bisoprolol"
           ]
         ],
-        "reasoning": "Tritace PI sections 1 and 5.1 identify ramipril as the active ingredient and describe ACE inhibition via its active metabolite ramiprilat. The catalogue lists atenolol as a beta blocker, candesartan as an angiotensin receptor blocker and spironolactone as a mineralocorticoid receptor antagonist."
+        "reasoning": "Bicor Australian Product Information sections 1 and 2 identify bisoprolol fumarate. The course catalogue uses the bisoprolol generic entry."
       },
       {
-        "questionId": "which-system",
+        "questionId": "interpret-exertional-change",
         "choices": [
           [
-            "renin-angiotensin-aldosterone-system"
+            "option-2"
           ]
         ],
-        "reasoning": "The catalogue names this pathway for the components in the prompt. Tritace PI section 5.1 explains how ACE-generated angiotensin II stimulates aldosterone secretion in this system. The receptor, reflex and natriuretic peptide cards are different processes."
+        "reasoning": "Distance to a symptom-related stop on a comparable usual route directly reports function. An imaging date, a dose written in a letter and body weight alone cannot show whether the activity became easier."
+      },
+      {
+        "questionId": "identify-medicine-objective",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The Australian HFrEF pharmacological consensus identifies bisoprolol as an evidence-based beta blocker for improving long-term outcomes in suitable patients. The loop diuretic and beta blocker have different roles."
+      },
+      {
+        "questionId": "interpret-pulse-effect",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Cardiac beta-1 blockade can lower resting heart rate. The other options are neither direct expected cardiac effects nor evidence of receptor blockade."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-ben-introductory",
+      "score": 9.7,
+      "reasoning": "Verified the medicine and clinical claims against the cited Australian guideline and product information. No material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-ben-introductory",
+      "score": 9.1,
+      "reasoning": "Reviewed both forms for equal marks, distinct decisions, supported keys and answer cues. No material blocker."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Ramipril is the sole ACE inhibitor among the four options. The renin–angiotensin–aldosterone system is the specific pathway covering renin, angiotensin II and aldosterone."
+      "reasoning": "Bicor contains bisoprolol as fumarate. An outcome-proven beta blocker can improve long-term HFrEF outcomes, with a different aim from decongestion. Beta blockade can lower resting heart rate. Distance to a symptom-related stop on the same usual route measures function."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Tritace PI section 4.1 supports ramipril’s hypertension indication in the adult fictional scenario. The prescriber has already selected the drug class and the exercise asks for identification or pharmacology."
-    },
-    "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The fictional chart asks for class identification and mechanism. There is no new-treatment decision or contraindication claim to assess."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "The medicines shown are class-identification choices. The scenario gives no concurrent medicine regimen or interaction claim."
+      "reasoning": "The Australian HFrEF consensus and Bicor PI support a beta blocker with proven outcome benefit in an appropriately selected, stable patient. Ben’s cardiology team manages the existing plan."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "This is an adult revision tutorial about a GP’s existing treatment plan. There are no symptoms, examination findings or referral decisions in the supplied chart."
+      "reasoning": "Ben is stable and under cardiology follow-up. The questions interpret documented therapy and assess possible outcomes. The supplied situation does not call for a separate referral."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The case keeps medicine identification grounded in the prescriber’s chosen class. The ACE pathway prompts distinguish the direct angiotensin I conversion from downstream aldosterone secretion and the separate bradykinin breakdown pathway where relevant."
+      "reasoning": "The forms assess product identity, comparable functional observations, longer-term treatment goals and cardiac pharmacology. The answers distinguish a role in disease modification from relief of congestion."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set."
+      "reasoning": "All four independent sets match. The catalogue represents bisoprolol fumarate as bisoprolol. A distance on a comparable route is stronger evidence of function than body weight alone, which can reflect fluid status."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This record assesses an existing regimen or its evaluation without presenting a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The assessed concept is the medicine role, tolerability, device or documentation rather than a drug–drug interaction."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM2102 learning outcome 1 and cardiovascular learning activities cover the physiology and pharmacology used here. The exercise uses its own marking points."
+      "reasoning": "UQ PHRM2102 Semester 2, 2026 covers cardiovascular pharmacology and related medication review. The case uses its own practice key."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 2, 2026 UQ PHRM2102 profile and Tritace Australian Product Information revised 19 June 2026. The profile’s LO1 and cardiovascular learning activities establish scope. The PI’s sections 1 and 5.1 support the drug and mechanism claims. Section 4.1 corroborates the hypertension indication in the scenario."
+      "reasoning": "The UQ PHRM2102 profile supports cardiovascular pharmacology and medicine review. The Australian HFrEF pharmacological consensus supports outcome-proven beta blockers. Bicor PI sections 1, 2, 4.1, 4.2, 4.4, 4.8 and 5.1 corroborate the product, indication, planned titration, monitoring, possible fatigue and beta-1 mechanism."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-ace",
-    "which-system"
+    "reconcile-brand",
+    "interpret-exertional-change",
+    "identify-medicine-objective",
+    "interpret-pulse-effect"
   ]
 }

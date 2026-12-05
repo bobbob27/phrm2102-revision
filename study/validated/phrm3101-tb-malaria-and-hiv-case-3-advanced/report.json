@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "2d5851405ab2421da51f200638bf96ab160df542f67dc12ad19df8bff1e0fa0a",
+  "evidenceSha256": "fd60b44fd214b646cbf00f9788fa90a07a9b3f9eb8d45d9ad68c10beb0ec97e7",
+  "verifierId": "codex-follow-up-blind",
+  "runId": "case-quality-independent-blind-2026-12-04-noor-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-04",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "2d5851405ab2421da51f200638bf96ab160df542f67dc12ad19df8bff1e0fa0a",
+    "evidenceSha256": "fd60b44fd214b646cbf00f9788fa90a07a9b3f9eb8d45d9ad68c10beb0ec97e7",
+    "verifierId": "codex-follow-up-blind",
+    "runId": "case-quality-independent-blind-2026-12-04-noor-advanced",
+    "answers": []
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Rifampicin is associated with reduced atovaquone concentration. The tetracycline evidence was about cure of acute malaria and cannot establish an individual preventive outcome. Proguanil may potentiate warfarin, and lack of exposure prevents the proposed product explaining the current INR."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The fictional plan is prophylaxis. Australian product information separately describes prevention and treatment of acute malaria."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The key correctly reports concomitant rifampicin use as not recommended without treating it as a labelled absolute contraindication."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes reduced atovaquone exposure with rifampicin from possible proguanil potentiation of warfarin. Protection, INR attribution and effect size are not inferred beyond the evidence."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The interacting prophylaxis plan should be resolved by the coordinating clinicians before it proceeds. The above-target INR warrants the treating anticoagulation team’s review independently of the travel medicine, which Noor never took. The stem omits the INR value and bleeding status and does not support assigning emergency urgency or deciding treatment in the exercise."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes treatment from prevention, concentration from a measured clinical outcome, and a known possible interaction direction from an individual effect size or an outcome that preceded exposure."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The previously vague prompt now explicitly names rifampicin and reduced atovaquone exposure. The rubrics cover both why the tetracycline finding is not transferable and the separate warfarin issue. INR or PT expressed as INR and equivalent no-exposure or effect-size wording are credited."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM3101 profile. Its coverage of malaria, infection prevention and medication review supports the independent practice topic without implying the case is a university assessment."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Australian Malarone product information sections 2, 4.4 and 4.5 and Australian Coumadin product information sections 4.2 and 4.4 for the distinct co-medications, exposure claims and use of INR."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "avoid-transferring-study-finding",
+    "interpret-interaction-direction",
+    "differentiate-plasma-and-outcome",
+    "concurrent-use-evidence",
+    "warfarin-flag",
+    "distinguish-risk-from-observed-event",
+    "identify-warfarin-monitoring-endpoint",
+    "distinguish-information-from-effect-size"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-noor-advanced-recheck",
+      "score": 9.7,
+      "reasoning": "Verified the distinct rifampicin and warfarin implications and source for INR."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-noor-advanced-recheck",
+      "score": 9.2,
+      "reasoning": "Explicit rifampicin path, fair marked alternatives and equal marks for the replay."
+    }
+  }
+}

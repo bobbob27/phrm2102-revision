@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "efd4796ebe3b7c279009b29168c1906589e240a4c08487f10c0e3f7325a58090",
+  "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+  "verifierId": "codex-second-pilots-fixed-blind",
+  "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-clare-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "efd4796ebe3b7c279009b29168c1906589e240a4c08487f10c0e3f7325a58090",
+    "evidenceSha256": "587ab5e97c45908647d1759c865946928838ee94b40ed8c7ae99d3ffd1a08c78",
+    "verifierId": "codex-second-pilots-fixed-blind",
+    "runId": "case-quality-second-pilots-fixed-blind-2026-12-05-clare-introductory",
+    "answers": [
+      {
+        "questionId": "identify-congestion-outcome",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Reduced orthopnoea and ankle oedema are direct changes in the signs and symptoms of congestion present on admission."
+      },
+      {
+        "questionId": "interpret-ejection-fraction",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Left ventricular ejection fraction expresses the proportion of the ventricle’s filled volume ejected during one beat."
+      },
+      {
+        "questionId": "name-oedema-mechanism",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Loop diuretics reduce sodium reabsorption in the nephron, increasing sodium and associated water excretion and helping relieve excess fluid."
+      },
+      {
+        "questionId": "distinguish-objective-evidence",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Weight is useful as one indicator of fluid balance during decongestion, interpreted alongside examination and other observations. It does not directly measure ejection fraction or long-term outcomes."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The marking guide correctly defines left ventricular ejection fraction and distinguishes changes in orthopnoea, oedema and weight from a change in ventricular function or long-term prognosis. The loop-diuretic mechanism is consistent with the Australian PI."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Loop diuresis is consistent with management of fluid congestion in the 2018 Australian guideline and NSW acute-heart-failure standard. The questions do not prescribe a long-term regimen."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The patient is receiving inpatient treatment and the exercise does not ask whether an individual medicine is safe to start."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions do not require an interaction assessment."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Clare’s breathlessness and swelling are already being managed by the inpatient team. The questions assess decongestion and monitoring within that setting and do not imply discharge or independent treatment decisions. No further escalation determination is needed for the stated task."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates direct relief of congestion from ventricular pumping fraction and the role of observed weight change as one component of fluid assessment."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four selections match with one best option each. Heart rate, walking and unchanged ejection fraction can be contextual information but do not directly demonstrate changes in the specified congestion signs, and a weight change is not proof of a long-term outcome."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "I reopened UQ PHRM2102. The published cardiovascular pharmacology and medicines-management outcomes support the case scope without implying an official university rubric."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the shared Clare sources. The Australian guideline supports loop diuresis for congestion. Heart Foundation supports the ejection fraction definition, Furosemide-WGR PI section 5.1 supports salt and water excretion, and the NSW acute-heart-failure standard supports interpreting weight within broader monitoring. The shared revised Entresto reference opened directly."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-congestion-outcome",
+    "interpret-ejection-fraction",
+    "name-oedema-mechanism",
+    "distinguish-objective-evidence"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-04-clare-introductory-followup",
+      "score": 9.7,
+      "reasoning": "Confirmed congestion relief, ejection fraction and functional weight monitoring against Australian references."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-04-clare-introductory-followup",
+      "score": 9.2,
+      "reasoning": "Separate concepts and equal marks for both attempts, with no earlier answer disclosed."
+    }
+  }
+}

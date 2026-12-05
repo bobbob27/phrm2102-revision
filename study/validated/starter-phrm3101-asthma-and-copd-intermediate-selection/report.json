@@ -1,89 +1,133 @@
 {
   "schemaVersion": 1,
-  "caseSha256": "562086a5e9b4581b4b277ab87011947924f9f865256c09cc9ce04481af2032c5",
-  "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-  "verifierId": "codex-study-verifier",
-  "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+  "caseSha256": "e94f0b868ed6aea168fb279f5a26083ddfbd8d7adaad13e4fac1e94e07463d0b",
+  "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+  "verifierId": "codex-selection-pilot-blind-verifier",
+  "runId": "codex-selection-pilot-blind-verifier/2026-12-05/arden-intermediate/3ea5d4f1-2870-4ecf-b842-49d3621e09fd",
   "model": "Codex",
-  "reviewedOn": "2026-12-04",
+  "reviewedOn": "2026-12-05",
   "blind": {
     "schemaVersion": 1,
-    "caseSha256": "562086a5e9b4581b4b277ab87011947924f9f865256c09cc9ce04481af2032c5",
-    "evidenceSha256": "39f056dd22e1dfd59930b1fcb517093aad60a9fca8e750427bcf6525567e8400",
-    "verifierId": "codex-study-verifier",
-    "runId": "codex-study-verifier/2026-12-04/blind-critique-2",
+    "caseSha256": "e94f0b868ed6aea168fb279f5a26083ddfbd8d7adaad13e4fac1e94e07463d0b",
+    "evidenceSha256": "432d910616df843571f364a5e251f28163a540fc62b1022460305407011948cc",
+    "verifierId": "codex-selection-pilot-blind-verifier",
+    "runId": "codex-selection-pilot-blind-verifier/2026-12-05/arden-intermediate/3ea5d4f1-2870-4ecf-b842-49d3621e09fd",
     "answers": [
       {
-        "questionId": "which-lama",
+        "questionId": "separate-counter-from-admin",
         "choices": [
           [
-            "tiotropium"
+            "option-2"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI sections 1 and 5.1 identify tiotropium as a long-acting antimuscarinic. The COPD Clinical Care Standard Quality Statement 6, printed page 36, lists ipratropium as a short-acting antimuscarinic and salbutamol as a short-acting beta₂ agonist. Budesonide is an inhaled corticosteroid in the catalogue."
+        "reasoning": "Anoro Ellipta Australian Product Information section 4.2 says fully opening the cover prepares a dose and decrements the counter. Closing the cover without inhalation loses the dose, so a decrement does not prove inhalation."
       },
       {
-        "questionId": "which-process",
+        "questionId": "reconcile-dosing-history",
         "choices": [
           [
-            "airway-tone"
+            "option-1"
           ]
         ],
-        "reasoning": "Spiriva Respimat PI section 5.1 links muscarinic M3 blockade by tiotropium to relaxation of airway smooth muscle. The catalogue card Airway smooth muscle and bronchodilation matches this direct effect."
+        "reasoning": "Supply dates describe availability and Arden’s account of inhalation helps estimate actual use. The counter also records preparations without inhalation, and prescribed doses do not establish use."
       },
       {
-        "questionId": "which-saba",
+        "questionId": "recognise-mechanism-pair",
         "choices": [
           [
-            "salbutamol"
+            "option-2"
           ]
         ],
-        "reasoning": "The COPD Clinical Care Standard Quality Statement 6, printed page 36, and the catalogue list salbutamol as a short-acting beta₂ agonist. Ipratropium and tiotropium are antimuscarinics and budesonide is an inhaled corticosteroid."
+        "reasoning": "Anoro Ellipta Australian Product Information section 5.1 describes umeclidinium as a muscarinic antagonist and vilanterol as a long-acting beta-2 agonist. These different receptor actions can both produce bronchodilation."
+      },
+      {
+        "questionId": "test-role-for-new-use",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Asking which inhaler was used during the most recent sudden episode directly checks actual reliever versus maintenance use. The other prompts do not address behavior during an episode."
+      },
+      {
+        "questionId": "assess-symptom-burden-after-coaching",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Comparing breathlessness during the same usual activity helps account for different physical demands. Timing matters and one corrected demonstration does not itself establish later symptom improvement."
+      },
+      {
+        "questionId": "confirm-use-after-education",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "A later unprompted demonstration with the actual device directly assesses retained technique. Label dates, pharmacy reminders and symptom scores cannot show how the device is prepared."
       }
     ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-arden-intermediate",
+      "score": 9.7,
+      "reasoning": "Verified the medicine and clinical claims against the cited Australian guideline and product information. No material clinical blocker."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-arden-intermediate",
+      "score": 9.2,
+      "reasoning": "Reviewed both forms for equal marks, distinct decisions, supported keys and answer cues. No material blocker."
+    }
   },
   "checks": {
     "clinicalAccuracy": {
       "verdict": "pass",
-      "reasoning": "Tiotropium is the sole long-acting muscarinic antagonist among the options. The airway smooth muscle and bronchodilation card reflects the direct effect of airway muscarinic blockade. Salbutamol is the sole short-acting beta₂ agonist among the options."
+      "reasoning": "Fully opening the Ellipta cover decrements the counter. Closing without inhalation loses the prepared dose. The two ingredients combine muscarinic antagonism and beta-2 agonism. Dated symptom reports on the same usual activity can support follow-up, and an unprompted return demonstration checks retained technique."
     },
     "indications": {
       "verdict": "pass",
-      "reasoning": "Spiriva Respimat PI sections 4.1 and 4.4 support regular COPD maintenance and reserve acute relief for another type of inhaler. Robin’s review is for established spirometry-confirmed COPD."
-    },
-    "contraindications": {
-      "verdict": "not-applicable",
-      "reasoning": "The case concerns an existing inhaler and its mechanism, role or technique. There is no initiation decision or stated patient factor that requires applying a contraindication."
-    },
-    "interactions": {
-      "verdict": "not-applicable",
-      "reasoning": "No question recommends combining inhalers or asks for an interaction decision. Any medicine options are class-identification choices."
+      "reasoning": "The PI distinguishes Anoro Ellipta maintenance from acute rescue. Asking which device was used last time checks whether actual use fits Arden’s individual plan."
     },
     "referral": {
       "verdict": "pass",
-      "reasoning": "Robin has an established COPD diagnosis and attends a scheduled technique and medicine-role review. The case describes no acute deterioration or other finding requiring referral."
+      "reasoning": "The pharmacist is checking technique and use in a planned review. The scenario gives no acute deterioration or persistent severe symptoms. The next comparison and technique observation are appropriately scoped."
     },
     "therapeuticReasoning": {
       "verdict": "pass",
-      "reasoning": "The exercise asks learners to identify drug classes or explain the inhaler’s role and mechanism. It distinguishes direct bronchodilation from airway inflammation where applicable and keeps treatment decisions with the prescriber."
+      "reasoning": "The case distinguishes a prepared dose from actual inhalation, a coached performance from later retention, and maintenance from rescue. The keyed symptom comparison keeps the activities comparable without inferring that coaching caused a clinical improvement."
     },
     "alternatives": {
       "verdict": "pass",
-      "reasoning": "Each published selection key matches its independently derived option set."
+      "reasoning": "All six independent sets match. Supply dates help estimate opportunity and reported inhalations add evidence of use. The count and treatment directions alone do not establish actual administration."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This record assesses an existing regimen or its evaluation without presenting a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The assessed concept is the medicine role, tolerability, device or documentation rather than a drug–drug interaction."
     },
     "courseScope": {
       "verdict": "pass",
-      "reasoning": "PHRM3101 weeks 7–9 cover respiratory physiology and pharmacology, COPD and asthma. The respiratory drug delivery devices tutorial also supports the technique checks. The exercise uses its own marking points."
+      "reasoning": "UQ PHRM3101 Semester 1, 2026 covers respiratory pharmacology, COPD and respiratory delivery devices. The case uses its own practice key."
     },
     "references": {
       "verdict": "pass",
-      "reasoning": "I opened the Semester 1, 2026 UQ PHRM3101 profile, Spiriva Respimat Australian Product Information revised 17 May 2024, and the October 2024 COPD Clinical Care Standard. The cited PI sections cover identity, indication, rescue limitation and mechanism. Standard Quality Statement 6 printed pages 36–37 cover the examples, stepwise role, adherence and device technique."
+      "reasoning": "The UQ PHRM3101 profile includes COPD and respiratory drug delivery. The COPD Clinical Care Standard Quality Statement 6 supports matching roles and observing technique. Anoro Ellipta PI sections 1–2, 4.1–4.4 and 5.1 support composition, maintenance, device instructions, excipient contraindication and mechanism."
     }
   },
   "findings": [],
   "reviewedQuestions": [
-    "which-lama",
-    "which-process",
-    "which-saba"
+    "separate-counter-from-admin",
+    "reconcile-dosing-history",
+    "recognise-mechanism-pair",
+    "test-role-for-new-use",
+    "assess-symptom-burden-after-coaching",
+    "confirm-use-after-education"
   ]
 }
