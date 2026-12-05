@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "2b3723b0f4cf5e79048e005258d1a8e1700c12e7c35f7e971d861c5e7db41d25",
+  "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
+  "verifierId": "codex-final-blind",
+  "runId": "leah-reattested-advanced-a3674bca-cb8d-44ac-8123-76dce84a4449",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "2b3723b0f4cf5e79048e005258d1a8e1700c12e7c35f7e971d861c5e7db41d25",
+    "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
+    "verifierId": "codex-final-blind",
+    "runId": "leah-reattested-advanced-a3674bca-cb8d-44ac-8123-76dce84a4449",
+    "answers": [
+      {
+        "questionId": "integrate-two-targets",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The 2025 Australian ACS guideline specifies LDL-C below 1.4 mmol/L and at least a 50% fall from baseline. At 1.3 mmol/L the absolute goal is met, while (2.5 - 1.3) / 2.5 = 48% falls short of the relative goal."
+      },
+      {
+        "questionId": "test-refill-record-assumption",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The remaining earlier stock could bridge the record gap. Establish when that stock ran out and what was taken relative to the refill before concluding that treatment stopped."
+      },
+      {
+        "questionId": "assess-baseline-before-substitution",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Using 3.1 instead of 2.5 would raise the calculated reduction from 48% to about 58% without changing the current LDL. It would substitute an already-treated measurement for the verified pre-treatment reference."
+      },
+      {
+        "questionId": "document-known-and-unknown-exposure",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Share the measured LDL now and label the actual dosing gap as possible until Leah's earlier supply and use are confirmed."
+      },
+      {
+        "questionId": "update-target-interpretation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The latest LDL 1.2 mmol/L is below 1.4 mmol/L and (2.5 - 1.2) / 2.5 = 52%, so latest results meet both initial targets after the stated confirmed use."
+      },
+      {
+        "questionId": "choose-comparable-symptom-diary",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Compare time to discomfort on comparable activities. More intense or more frequent exertion could otherwise account for additional episodes or spray use without a lower exertional threshold."
+      },
+      {
+        "questionId": "identify-change-in-exertional-threshold",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Earlier onset on the same stairs at the same pace supports a lower exertional threshold. Three of six and one of two are the same proportion of climbs, and the other options do not adequately match provoking activity."
+      },
+      {
+        "questionId": "preserve-outcome-frame",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "LDL lowering and a change in chest symptoms are separate clinical findings. The chest symptoms require assessment on their own merits, including timing, severity and exertional pattern."
+      }
+    ]
+  },
+  "checks": {
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The medicines are framed as continuing follow-up after a documented ACS. LDL monitoring concerns secondary prevention and does not measure symptom relief."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The selected questions do not ask about medicine initiation, exclusion criteria or contraindicated use."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interaction decision is graded. The medicines are discussed in terms of separate symptom and prevention outcomes."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular pharmacotherapy, medication reconciliation and adherence."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The 2025 Australian ACS guideline initial targets are LDL below 1.4 mmol/L and a reduction of at least 50% from baseline. The calculations are 48% from 2.5 to 1.3 and 52% from 2.5 to 1.2. A different on-treatment result is an unsuitable replacement for the verified pretreatment baseline."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The actual diary records greater spray use in a busier week, without documenting a lower threshold. The alternate item describes a hypothetical lower threshold and calls for clinical review. In practice a confirmed lower threshold merits prompt assessment, and the scenario does not state an ongoing, resting, severe or persistent episode."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes reported LDL, absolute and relative targets, and unresolved exposure from dispensing records. A comparable workload can test the exertional threshold. Lipid improvement leaves the need to assess changes in chest symptoms independently."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The eight independent blind answers match the encoded keys. The on-treatment baseline and first-result distractors mimic plausible calculation errors. The proportion of affected climbs is identical in the frequency comparison, while earlier discomfort on the same stairs at the same pace supports a lower threshold."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The paired targets are in the Australian ACS guideline summary and detailed lipid-modifying therapy section in tab 4. Healthdirect Angina covers the relationship between exertion and symptoms. The ACS assessment and diagnosis section supports prompt transfer when ACS is suspected."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "integrate-two-targets",
+    "test-refill-record-assumption",
+    "assess-baseline-before-substitution",
+    "document-known-and-unknown-exposure",
+    "update-target-interpretation",
+    "choose-comparable-symptom-diary",
+    "identify-change-in-exertional-threshold",
+    "preserve-outcome-frame"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "leah-revised-keyed-clinical-review-2026-12-05",
+      "score": 9.5,
+      "reasoning": "Uses the correct paired LDL goals, verified pre-treatment value and handover of refill uncertainty. The matched-exertion questions independently assess the reported angina change."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-leah-advanced-recheck",
+      "score": 9.1,
+      "reasoning": "The options test absolute and relative LDL targets, the validity of a proposed baseline, and evidence of actual medicine exposure. The evolving diary presents a separate judgment about symptom threshold at comparable exertion. Both four-mark forms have independently defensible keyed choices."
+    }
+  }
+}

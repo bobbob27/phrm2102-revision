@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "9b4a7b16427f40c3ac8a043f2eb42730b4ec13be23c186a2c4384d07320bd39e",
+  "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
+  "verifierId": "codex-leah-intro-recheck-blind",
+  "runId": "case-quality-leah-intro-recheck-blind-2026-12-05-9b4a7-final-evidence",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "9b4a7b16427f40c3ac8a043f2eb42730b4ec13be23c186a2c4384d07320bd39e",
+    "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
+    "verifierId": "codex-leah-intro-recheck-blind",
+    "runId": "case-quality-leah-intro-recheck-blind-2026-12-05-9b4a7-final-evidence",
+    "answers": [
+      {
+        "questionId": "distinguish-episodic-objective",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "For an already-started familiar episode, the direct target of the dose is relief of those symptoms during that episode. Future exertion, frequency and admissions relate to other objectives."
+      },
+      {
+        "questionId": "identify-statin-outcome",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Comparing follow-up LDL cholesterol with baseline measures the individual lipid response. Symptom and activity measures can assess other treatment goals, and cohort event rates do not directly measure Leah’s LDL response."
+      },
+      {
+        "questionId": "classify-secondary-prevention",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "Leah has already experienced an acute coronary syndrome. That personal event, rather than a family history or risk factor, places treatment in a secondary prevention setting."
+      },
+      {
+        "questionId": "identify-why-continue-review",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Atorvastatin is part of the ongoing effort to reduce future cardiovascular events after the recorded acute coronary syndrome. Feeling well on the review day cannot establish whether that objective is being met."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "leah-introductory-post-onset-clinical-review-2026-12-05",
+      "score": 9.6,
+      "reasoning": "Wording now explicitly restricts to use after a familiar episode began. This confirms the prior preventive-use ambiguity is resolved."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-leah-introductory-prepared-9b4a7",
+      "score": 9.4,
+      "reasoning": "The revised prompt specifies treatment after symptoms begin, so acute symptom relief is uniquely defensible while the distractors remain plausible outcome measures on other timescales. Both forms carry equal marks and assess distinct therapeutic and prevention decisions using the documented case facts."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "For an already-started familiar episode, the aim of the spray dose is symptom relief. Follow-up LDL cholesterol assesses lipid response. A prior acute coronary syndrome makes the event prevention goal secondary rather than primary prevention."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The cited spray information supports acute symptom relief and the ACS guideline supports ongoing statin-based lipid management after ACS. The revised question specifies the acute use of the dose rather than evaluating all possible indications for the spray."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No contraindication is asserted or needs to be evaluated to answer the four questions."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The introductory case does not ask about a medicine interaction or propose using another interacting medicine."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Leah is asymptomatic at scheduled follow-up and the questions discuss familiar symptoms hypothetically rather than a new presentation. There is no current emergency trigger in the case. The questions do not generalise acute symptom relief to new, changing or persistent chest pain or use symptoms to excuse follow-up care."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates relief during one episode from individual lipid monitoring and prevention of future events. For secondary prevention the key is Leah’s personal ACS history, not simply the risk factors or family history."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four independent keys match. The first revised item limits spray use to after onset, making relief during that episode the direct outcome. Exercise tolerance, episode frequency and future admissions can be valid measures of other outcomes but do not compete once the dose and timing are specified. The remaining decisions each have one best answer."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular disease, pharmacology and medicines management. The case applies that scope as independent study practice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ course profile, Australian Nitrolingual product information and Australian ACS guideline. The PI distinguishes treatment of acute angina from prevention before exertion. The ACS guideline supports statins following ACS and assessing change in LDL cholesterol from baseline. Healthdirect’s angina guidance supports the acute assessment boundary."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "distinguish-episodic-objective",
+    "identify-statin-outcome",
+    "classify-secondary-prevention",
+    "identify-why-continue-review"
+  ]
+}
