@@ -42,6 +42,13 @@
     "reportSha256": "cbfe919cbd1807a45217dc8289848594197721ed86d66819c7a78568f4e338b9"
   },
   {
+    "id": "phrm2102-dermatology-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "7b6f398b1a4514f36899c00aa5e69e8ed4e1d13c59f65b0628f06c5d7e8d8ba0",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "reportSha256": "68aa96252f4113b8ce1ada9e4515b4b948096d8f52f6aeb590eb6cf821c40903"
+  },
+  {
     "id": "phrm2102-dermatology-case-1-intermediate",
     "revision": 1,
     "caseSha256": "5960dc5cf75d5bf865c955b0c6d6c157ff79f85b0bbeddcc4862a41b787ce629",

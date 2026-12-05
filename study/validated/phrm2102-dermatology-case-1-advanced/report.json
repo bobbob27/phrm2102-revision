@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "7b6f398b1a4514f36899c00aa5e69e8ed4e1d13c59f65b0628f06c5d7e8d8ba0",
+  "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+  "verifierId": "codex-robin-advanced-recheck-blind",
+  "runId": "case-quality-robin-advanced-recheck-blind-2026-12-05",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "7b6f398b1a4514f36899c00aa5e69e8ed4e1d13c59f65b0628f06c5d7e8d8ba0",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "verifierId": "codex-robin-advanced-recheck-blind",
+    "runId": "case-quality-robin-advanced-recheck-blind-2026-12-05",
+    "answers": [
+      {
+        "questionId": "evaluate-apply-to-unassessed-site",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A higher potency corticosteroid prescribed for the elbow does not establish that the same product is suitable for a new, unassessed eyelid problem. The site and actual condition matter."
+      },
+      {
+        "questionId": "interpret-validity-of-historical-response",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The previous benefit concerns an assessed elbow flare. Its response to treatment does not establish the diagnosis, potency needs or treatment duration of the new eyelid symptoms."
+      },
+      {
+        "questionId": "choose-referral-for-new-findings",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The fever, rapidly worsening pain and new facial findings meet the NSW practice standard’s need for urgent emergency department assessment. The appearance does not need to be assigned a cause before escalation."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The guide correctly distinguishes a prescribed higher-potency product for a previously assessed elbow flare from an unassessed eyelid presentation. It separates site-specific product and schedule from actual use, and recognises that pain, fever, weeping and crusting indicate a potentially serious complication without establishing its cause."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Site-specific topical anti-inflammatory management is consistent with ASCIA guidance. The guide encourages clarifying current intended treatment and does not extrapolate the elbow prescription to the eyelid or designate an unassessed condition as eczema."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The learner evaluates application to an unassessed site and does not select a new product or assess a formal medicine contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case addresses product exposure, clinical findings and referral rather than medicine interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The NSW standard directs urgent emergency department assessment for a severe or painful rash or systemic illness including fever. With 38.5°C and rapidly worsening facial pain, the selected escalation is appropriate regardless of exact diagnosis. The written handover prompt explicitly places information gathering while arranging assessment and gives no reason to wait."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case separates prior improvement from evidence about a new site, intended product and directions from actual application, and findings suggesting a complication from the cause. The urgent handover asks about timing and a new clinical detail rather than repeating documented data."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All three independently derived fixed selections match. The first revised written prompt awards one mark for the product or potency by site and one for frequency or duration for that site. The second awards one mark for onset or progression and one for an additional detail not yet recorded, such as spread, extent or an eye symptom. The other marks accept a specific exposure detail, reasonable uncertainty about cause, and documented product plus application at the affected site."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile expressly covers primary care dermatology and medicines management. The case applies those outcomes as independent exam practice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the public UQ PHRM2102 profile, ASCIA eczema guidance, and NSW Health practice standards for atopic dermatitis. The cited guidance supports topical treatment tailored to the presentation and the NSW standard supports urgent emergency referral for painful rash or fever and assessment of possible complications."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "evaluate-apply-to-unassessed-site",
+    "identify-relevant-exposure",
+    "interpret-validity-of-historical-response",
+    "identify-what-must-be-verified",
+    "choose-referral-for-new-findings",
+    "communicate-new-course",
+    "avoid-single-diagnosis-from-appearance",
+    "bring-recent-treatment-to-review"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-robin-advanced",
+      "score": 9.8,
+      "reasoning": "ASCIA and NSW clinical sources confirm the site-specific management and referral context."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-robin-advanced",
+      "score": 9.2,
+      "reasoning": "Different decisions in each set, fair written marking and no exact keyed reuse."
+    }
+  }
+}
