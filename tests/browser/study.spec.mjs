@@ -135,10 +135,18 @@ test('the release keeps study entry points and omits consultation and draft rout
 });
 
 test('a reviewed case keeps its family across difficulty and uses catalogue lookup only where authored', async ({ page }) => {
-  await page.goto(release + '/case-studies.html?course=phrm2102');
+  await page.goto(release + '/?course=phrm2102');
+  await page.getByRole('link', { name: 'Practice case studies', exact: true }).click();
   await select(page, 'Topic', 'hypertension-heart-failure');
   await select(page, 'Difficulty', 'introductory');
+  await expect(page.getByLabel('Question format')).toHaveValue('');
+  const cases = page.getByLabel('Case study', { exact: true });
+  await expect(cases.getByRole('option', { name: /The purpose of each medicine.*Selection only/ })).toHaveCount(1);
+  await expect(cases.getByRole('option', { name: /· Mixed$/ }).first()).toBeAttached();
+  await expect(cases.getByRole('option', { name: /· Short answer only$/ }).first()).toBeAttached();
+  const unfilteredCount = await cases.getByRole('option').count();
   await select(page, 'Question format', 'selection');
+  expect(await cases.getByRole('option').count()).toBeLessThan(unfilteredCount);
   await select(page, 'Case study', 'phrm2102-hypertension-heart-failure-case-2-introductory');
   await select(page, 'Difficulty', 'intermediate');
   await expect(page.getByLabel('Case study')).toHaveValue('phrm2102-hypertension-heart-failure-case-2-intermediate');
