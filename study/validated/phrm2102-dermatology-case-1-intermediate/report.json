@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "5960dc5cf75d5bf865c955b0c6d6c157ff79f85b0bbeddcc4862a41b787ce629",
+  "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+  "verifierId": "codex-robin-blind-verifier",
+  "runId": "codex-robin-blind-verifier/2026-12-05/final/intermediate/17e82c69-8d0c-4808-9e09-a6d39cdf73be",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "5960dc5cf75d5bf865c955b0c6d6c157ff79f85b0bbeddcc4862a41b787ce629",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "verifierId": "codex-robin-blind-verifier",
+    "runId": "codex-robin-blind-verifier/2026-12-05/final/intermediate/17e82c69-8d0c-4808-9e09-a6d39cdf73be",
+    "answers": [
+      {
+        "questionId": "avoid-premature-treatment-failure",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The history suggests potential underuse and a possible irritant exposure. ASCIA describes poor symptom control with inadequate treatment, and NSW Health discusses triggers that can aggravate eczema. Assess both before interpreting the existing plan’s response."
+      },
+      {
+        "questionId": "assess-trigger-timeline",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Comparing where and when the product was applied with the onset and location of symptoms is directly relevant to the suspected relationship. Shopping and packaging details cannot establish exposure."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-robin-intermediate",
+      "score": 9.7,
+      "reasoning": "ASCIA and NSW clinical sources confirm the site-specific management and referral context."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-robin-intermediate",
+      "score": 9.2,
+      "reasoning": "Different decisions in each set, fair written marking and no exact keyed reuse."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Irregular application and a possible irritant exposure can both contribute to persistent eczema and should be investigated before judging efficacy. Actual application, concern about use, comparable symptoms or function, and an exact agreed plan are useful follow-up information."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The exercise reviews actual use of a prescribed topical treatment for an already assessed elbow flare without introducing a new treatment or revising the prescription."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "This is a scheduled review of known elbow eczema. The scenario gives no new affected site, systemic sign, severe pain or suspected infection. The questions appropriately assess use and symptoms within the existing plan."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The two forms distinguish possible causes from confirmed treatment failure. They elicit actual use and concerns, relate exposure to symptom onset and specify a follow-up measure or handover entry."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both options match the blind sets. The written guides credit varied concrete questions about actual use and concerns, any comparable symptom or functional measure for the flare, and a product or site linked with its planned use."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The learner is not selecting a product for the unassessed or acute findings. The case appropriately keeps those decisions with a clinician where applicable."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The reviewed question sets present no drug interaction claim or treatment combination decision."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "UQ PHRM2102 Semester 2, 2026 includes common skin conditions and primary care dermatology. The questions apply that content to independent practice and medication review."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked the exact UQ profile, the live ASCIA eczema FAQs 5–6 and NSW Health Atopic Dermatitis Practice Standards pages 5–8. They support non-fragranced emollients, topical anti-inflammatory use, review of complications and urgent ED referral with painful rash or fever in the advanced scenario."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "avoid-premature-treatment-failure",
+    "reconstruct-application-pattern",
+    "assess-trigger-timeline",
+    "address-underuse-concern",
+    "observe-routine-change",
+    "check-history-not-spontaneous-medication-change"
+  ]
+}

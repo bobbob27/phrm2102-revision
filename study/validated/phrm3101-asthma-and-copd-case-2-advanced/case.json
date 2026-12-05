@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-asthma-and-copd-case-2-advanced",
+  "familyId": "phrm3101-asthma-and-copd-case-2",
+  "topicId": "asthma-and-copd",
+  "courseId": "phrm3101",
+  "difficulty": "advanced",
+  "format": "selection",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "Which asthma plan is Casey using?",
+  "sections": [
+    {
+      "scenario": "Casey’s verified asthma plan specifies Symbicort Turbuhaler 200/6 for planned maintenance and as-needed relief. A newly entered prescription in a second system says “Symbicort Rapihaler 200/6” without noting whether the existing plan is being changed. Casey is stable at the scheduled review and is still using the original product.",
+      "questions": [
+        {
+          "id": "recognise-same-numbers-different-product",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "What should be verified before carrying the original instructions over to the new entry?",
+          "explanation": "Shared ingredients, a brand and similar label numbers do not establish matching presentation-specific role or technique.",
+          "sources": [
+            "course-profile",
+            "reference-2"
+          ],
+          "options": [
+            {
+              "label": "Whether the printed numbers are the same, which is sufficient to preserve the intended reliever use.",
+              "id": "option-1"
+            },
+            {
+              "label": "Whether both boxes use the same trade name, which overrides their separate approvals.",
+              "id": "option-2"
+            },
+            {
+              "label": "The intended presentation and regimen, including whether it is approved for the same reliever role.",
+              "id": "option-3"
+            },
+            {
+              "label": "Whether Casey wants to keep the current device colour when choosing an equivalent product.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ]
+        },
+        {
+          "id": "recognise-technique-change",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "If the prescriber had intended a different plan with a Rapihaler, which feature of medication delivery would require revisiting even though both devices share ingredients?",
+          "explanation": "Different device types require specific preparation and inhalation techniques. The same active ingredients do not make these steps interchangeable.",
+          "sources": [
+            "course-profile",
+            "reference-4"
+          ],
+          "options": [
+            {
+              "label": "The technique for a pressurised meter-dose inhaler, including coordination of actuation and inhalation, differs from the dry-powder device technique.",
+              "id": "option-1"
+            },
+            {
+              "label": "The dry-powder loading and breathing steps would transfer unchanged to a pressurised inhaler.",
+              "id": "option-2"
+            },
+            {
+              "label": "A pressurised inhaler requires turning the dry-powder grip before placing it between the lips.",
+              "id": "option-3"
+            },
+            {
+              "label": "The new instructions should focus only on using the dose counter because the inhalation manoeuvre stays the same.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-1"
+            ]
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "compare-specific-indication",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What does checking the Australian Product Information for Rapihaler 200/6 add to this review?",
+            "explanation": "The Rapihaler 200/6 product information does not recommend that strength for use as an anti-inflammatory reliever.",
+            "sources": [
+              "course-profile",
+              "reference-4"
+            ],
+            "options": [
+              {
+                "label": "The label numbers confirm permission to carry forward the same as-needed directions.",
+                "id": "option-1"
+              },
+              {
+                "label": "Its own Product Information says this strength is not recommended as an anti-inflammatory reliever.",
+                "id": "option-2"
+              },
+              {
+                "label": "The anti-inflammatory reliever role is implied for every fluticasone or budesonide combination device.",
+                "id": "option-3"
+              },
+              {
+                "label": "The medicine has a reliever role only if Casey can demonstrate the Turbuhaler correctly.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-2"
+              ]
+            ]
+          },
+          {
+            "id": "prioritise-current-use-measures",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Which information would best describe Casey’s exposure during the last week, given that the prescribing entries conflict?",
+            "explanation": "A product-specific administration history is needed to evaluate actual exposure under the existing plan.",
+            "sources": [
+              "course-profile",
+              "reference-3"
+            ],
+            "options": [
+              {
+                "label": "Dates for both prescriptions, combined to estimate what was used.",
+                "id": "option-1"
+              },
+              {
+                "label": "The printed dose on the latest label, carried back to all days.",
+                "id": "option-2"
+              },
+              {
+                "label": "The current product actually used and a timeline of scheduled and as-needed inhalations.",
+                "id": "option-3"
+              },
+              {
+                "label": "The date on which the first plan was printed, without checking actual use.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "scenario": "The prescriber confirms that the Rapihaler entry was a documentation error. The original device remains intended. Casey brings a diary showing fewer symptoms over the past week but also stopped exercising outdoors after symptoms occurred during outdoor training the week before.",
+      "questions": [
+        {
+          "id": "interpret-improvement-after-trigger-change",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which inference is best supported by the symptom diary?",
+          "explanation": "A change in trigger exposure can influence the symptom count. Compare comparable activities and actual use before assigning a cause.",
+          "sources": [
+            "course-profile",
+            "reference-3"
+          ],
+          "options": [
+            {
+              "label": "The symptom count proves the prescribed treatment can now be reduced.",
+              "id": "option-1"
+            },
+            {
+              "label": "The lower count shows Casey has switched from persistent to intermittent disease.",
+              "id": "option-2"
+            },
+            {
+              "label": "Exposure to activities associated with symptoms changed, so the improvement cannot isolate the effect of the medicine.",
+              "id": "option-3"
+            },
+            {
+              "label": "Fewer symptoms with less exercise establishes that the device was used correctly.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-3"
+            ]
+          ]
+        },
+        {
+          "id": "reconcile-incorrect-order",
+          "type": "choice",
+          "count": 1,
+          "marks": 1,
+          "prompt": "Which follow-up action best prevents the erroneous entry from being used later?",
+          "explanation": "The people using the record need the same verified instructions for the actual product.",
+          "sources": [
+            "course-profile",
+            "reference-3"
+          ],
+          "options": [
+            {
+              "label": "Keep the incorrect entry alongside the original so either can be dispensed.",
+              "id": "option-1"
+            },
+            {
+              "label": "Ask the teams to correct the active entry and share the verified product and plan with Casey and the pharmacy.",
+              "id": "option-2"
+            },
+            {
+              "label": "Keep the correction only in the original prescriber’s verbal handover.",
+              "id": "option-3"
+            },
+            {
+              "label": "Record the exact date the error was entered without updating the active record.",
+              "id": "option-4"
+            }
+          ],
+          "accepted": [
+            [
+              "option-2"
+            ]
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "select-relevant-risk-evidence",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "What separate evidence would help judge future exacerbation risk even if Casey’s weekly symptom count falls?",
+            "explanation": "Exacerbation history informs future risk separately from short-term symptom counts.",
+            "sources": [
+              "course-profile",
+              "reference-3"
+            ],
+            "options": [
+              {
+                "label": "Whether Casey noticed a bitter taste when inhaling.",
+                "id": "option-1"
+              },
+              {
+                "label": "Whether the display label and pharmacy receipt print the same date.",
+                "id": "option-2"
+              },
+              {
+                "label": "Previous asthma exacerbations that needed systemic corticosteroids or urgent care.",
+                "id": "option-3"
+              },
+              {
+                "label": "Whether the documented products have the same colour cap.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-3"
+              ]
+            ]
+          },
+          {
+            "id": "avoid-skipping-technique-check",
+            "type": "choice",
+            "count": 1,
+            "marks": 1,
+            "prompt": "Why would correction of the prescribing record alone be insufficient to assess device use?",
+            "explanation": "Technique and actual use require assessment with the patient even after the intended product is known.",
+            "sources": [
+              "course-profile",
+              "reference-3"
+            ],
+            "options": [
+              {
+                "label": "A verified product name establishes the current plan but does not show how Casey prepares and inhales from that device.",
+                "id": "option-1"
+              },
+              {
+                "label": "A prescribing correction means Casey must have changed the device technique already.",
+                "id": "option-2"
+              },
+              {
+                "label": "A prescribing correction only changes the amount of airway inflammation and cannot affect the plan.",
+                "id": "option-3"
+              },
+              {
+                "label": "Once the prescriber corrects the record, symptom history replaces observation of the device.",
+                "id": "option-4"
+              }
+            ],
+            "accepted": [
+              [
+                "option-1"
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

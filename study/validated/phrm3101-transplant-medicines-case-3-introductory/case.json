@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "phrm3101-transplant-medicines-case-3-introductory",
+  "familyId": "phrm3101-transplant-medicines-case-3",
+  "topicId": "transplant-medicines",
+  "courseId": "phrm3101",
+  "difficulty": "introductory",
+  "format": "written",
+  "kind": "draft",
+  "revision": 1,
+  "generation": {
+    "authorId": "codex-case-author",
+    "runId": "case-quality-draft-2026-12-04"
+  },
+  "title": "A tacrolimus result from the wrong point in the day",
+  "sections": [
+    {
+      "scenario": "Jordan attends a scheduled review after a kidney transplant. The clinic requests a trough concentration for the medicine recorded as Prograf. The pathology record shows blood collected at 8 am and the result signed off at 3 pm. There is no note of when Jordan last took a capsule.",
+      "questions": [
+        {
+          "id": "identify-trough-in-relation-to-dose",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "In relation to the next scheduled dose, when would a trough sample normally be collected?",
+          "modelAnswer": "It is collected shortly before the next scheduled dose.",
+          "points": [
+            {
+              "description": "Identifies a pre-dose time or the end of the dosing interval.",
+              "marks": 1
+            }
+          ]
+        },
+        {
+          "id": "connect-monitoring-with-exposure",
+          "type": "written",
+          "marks": 1,
+          "sources": [
+            "course-profile",
+            "reference-1"
+          ],
+          "prompt": "Why does the transplant clinic measure a tacrolimus concentration even if Jordan feels well?",
+          "modelAnswer": "Concentrations help the team check exposure, since too little can risk rejection and too much can increase adverse effects.",
+          "points": [
+            {
+              "description": "Links measuring concentration to balancing adequate immunosuppression and toxicity. Accept either goal if explained in context.",
+              "marks": 1
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        [
+          {
+            "id": "choose-record-for-collection-time",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "A reader uses the 3 pm timestamp to describe when the measured blood concentration applied. Explain the error.",
+            "modelAnswer": "The sample represents blood taken at 8 am. The interval before the result was signed off is a reporting delay, not extra time after dosing represented by the blood.",
+            "points": [
+              {
+                "description": "Distinguishes the 8 am concentration at collection from the later report time.",
+                "marks": 1
+              }
+            ]
+          },
+          {
+            "id": "verify-total-capsule-dose",
+            "type": "written",
+            "marks": 1,
+            "sources": [
+              "course-profile",
+              "reference-1"
+            ],
+            "prompt": "Jordan recalls how many capsules were taken. What information from the box is still needed to express that dose in milligrams?",
+            "modelAnswer": "Check the amount of tacrolimus in each capsule, then combine it with the number taken.",
+            "points": [
+              {
+                "description": "Identifies strength per capsule as needed to calculate total milligrams.",
+                "marks": 1
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

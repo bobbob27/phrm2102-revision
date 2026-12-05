@@ -24,7 +24,7 @@ for (const [index, set] of [draft.sections[0].questions, ...draft.sections[0].al
   const [selection, , lookup] = set;
   set[0] = { id: selection.id, type: 'choice', count: 1, marks: 1, accepted: [['a']],
     prompt: 'Choose the first test label for set ' + (index + 1) + '.',
-    options: [{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Beta' }, { id: 'c', label: 'Gamma' }],
+    options: [{ id: 'a', label: index === 0 ? 'Alpha' : 'Delta' }, { id: 'b', label: 'Beta' }, { id: 'c', label: 'Gamma' }],
     explanation: 'Synthetic review fixture.' };
   lookup.prompt = 'Look up the synthetic reference in set ' + (index + 1) + '.';
 }
@@ -150,6 +150,9 @@ test('release rejects answers exposed in another item or spelled out for a medic
   expect(() => verify(({ questions, alternatives }) => {
     alternatives[0][2].prompt = questions[2].prompt;
   })).toThrow(/repeat a question/);
+  expect(() => verify(({ questions, alternatives }) => {
+    alternatives[0][1].modelAnswer = questions[1].modelAnswer;
+  })).toThrow(/repeat an exact/);
 });
 
 test('release requires exact case, evidence and report bytes and excludes fixtures from Pages', () => {

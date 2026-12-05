@@ -126,23 +126,30 @@ const comparable = (value) => value.normalize('NFKC').toLowerCase().replace(/[^\
 
 export function checkPaperIndependence(caseData, course) {
   const seenPrompts = new Set();
+  const previousKeys = new Set();
   for (let index = 0; index < paperCount(caseData); index++) {
     const paper = takePaper(caseData, index);
     const questions = allQuestions(paper);
     const answers = new Map();
     const printedOptions = [];
+    const paperKeys = new Set();
     for (const question of questions) {
       const prompt = comparable(question.prompt);
       if (seenPrompts.has(prompt)) throw new Error('Alternate papers repeat a question: ' + question.id);
       seenPrompts.add(prompt);
       if (question.type === 'written') {
-        answers.set(question.id, [comparable(question.modelAnswer)]);
+        const answer = comparable(question.modelAnswer);
+        answers.set(question.id, [answer]);
+        paperKeys.add(answer);
       } else {
         const credited = new Set(question.accepted.flat());
         const options = questionOptions(question, course);
         answers.set(question.id, options.filter(({ id }) => credited.has(id)).map(({ label }) => comparable(label)));
         if (question.type !== 'medicine-lookup') {
           printedOptions.push([question.id, new Set(options.map(({ label }) => comparable(label)))]);
+        }
+        if (question.type === 'choice' && question.count === 1 && answers.get(question.id).length === 1) {
+          paperKeys.add(answers.get(question.id)[0]);
         }
       }
     }
@@ -160,6 +167,10 @@ export function checkPaperIndependence(caseData, course) {
         throw new Error('The practice paper names the answer to medicine lookup ' + question.id + '.');
       }
     }
+    if ([...paperKeys].some((key) => previousKeys.has(key))) {
+      throw new Error('Alternate papers repeat an exact written or reasoning answer.');
+    }
+    for (const key of paperKeys) previousKeys.add(key);
   }
 }
 

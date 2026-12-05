@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "courseId": "phrm3101",
+  "topicId": "asthma-and-copd",
+  "checkedBy": "codex-clinical-critic",
+  "courseExpectation": "This independent exercise is mapped to the published course topic. It has its own practice rubric.",
+  "clinicalPractice": "The clinical references inform the fictional scenario. Clinical decisions require individual assessment.",
+  "sources": [
+    {
+      "id": "course-profile",
+      "type": "course",
+      "title": "UQ PHRM3101 course profile",
+      "edition": "Semester 1, 2026",
+      "locator": "Learning outcomes and learning activities",
+      "url": "https://course-profiles.uq.edu.au/course-profiles/PHRM3101-20151-7620",
+      "verifiedOn": "2026-12-05",
+      "notes": "Public course context for this independent study exercise."
+    },
+    {
+      "title": "Australian Asthma Handbook – adjusting treatment for adults and adolescents",
+      "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/medication-management/adjusting-treatment-for-adults-and-adolescents",
+      "locator": "Selection and adjustment of anti-inflammatory reliever and maintenance treatment",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-1",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Symbicort Turbuhaler Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/symbicort-turbuhaler",
+      "locator": "Sections 2, 4.1, 4.2 and 5.1, ingredients, approved reliever and maintenance roles, and mechanisms",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-2",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Australian Asthma Handbook – assessing and reviewing asthma",
+      "url": "https://www.asthmahandbook.org.au/management/adults-and-adolescents/principles-of-management/assessing-and-reviewing-asthma-in-adults-and-adolescents",
+      "locator": "Symptom control, exacerbation risk, medication use and inhaler technique",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-3",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    },
+    {
+      "title": "Symbicort Rapihaler Australian Product Information",
+      "url": "https://www.safetyandquality.gov.au/medicine-finder/symbicort-rapihaler",
+      "locator": "Sections 4.1 and 4.2, presentation-specific maintenance and reliever indications",
+      "edition": "Online reference",
+      "type": "clinical",
+      "id": "reference-4",
+      "notes": "Reference for independent review of the case’s interpretation and feedback.",
+      "verifiedOn": "2026-12-05"
+    }
+  ]
+}

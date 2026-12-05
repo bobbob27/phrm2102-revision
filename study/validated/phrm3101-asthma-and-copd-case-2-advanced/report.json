@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "de0a48c63df63c7ae0b7d6f4f732d73e743257fc18e5e212bd5482482540a2bb",
+  "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+  "verifierId": "codex-additional-topics-blind-verifier",
+  "runId": "codex-additional-topics-blind-verifier/2026-12-05/casey-advanced/c170149d-2206-44e5-a02e-fda8ad4a3ab2",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "de0a48c63df63c7ae0b7d6f4f732d73e743257fc18e5e212bd5482482540a2bb",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "verifierId": "codex-additional-topics-blind-verifier",
+    "runId": "codex-additional-topics-blind-verifier/2026-12-05/casey-advanced/c170149d-2206-44e5-a02e-fda8ad4a3ab2",
+    "answers": [
+      {
+        "questionId": "recognise-same-numbers-different-product",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The presentation and regimen determine suitability. Identical strength numbers and trade names do not establish that a different device is approved for the same as-needed role."
+      },
+      {
+        "questionId": "recognise-technique-change",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Rapihaler is a pressurised metered-dose inhaler and Turbuhaler is a dry-powder inhaler. The Australian product instructions specify different preparation and delivery steps, including coordination of actuation and inhalation for pressurised use without a spacer."
+      },
+      {
+        "questionId": "compare-specific-indication",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The Australian Symbicort Rapihaler Product Information says the 200/6 strength is not recommended as an anti-inflammatory reliever. The answer refers to this exact presentation rather than to every budesonide/formoterol product."
+      },
+      {
+        "questionId": "prioritise-current-use-measures",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "In the presence of conflicting records, identify the actual product and which scheduled and as-needed inhalations were taken. Prescription dates and printed labels cannot establish actual exposure."
+      },
+      {
+        "questionId": "interpret-improvement-after-trigger-change",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The lower symptom count coincides with less outdoor training, a change in potential trigger exposure. The count does not isolate the medicine’s effect or establish device competence."
+      },
+      {
+        "questionId": "reconcile-incorrect-order",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The verified plan should be communicated and the erroneous active entry corrected so Casey and the dispensing team can act on consistent information. A verbal note or a timestamp alone leaves the active prescribing discrepancy."
+      },
+      {
+        "questionId": "select-relevant-risk-evidence",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The Australian Asthma Handbook distinguishes current symptom control from future exacerbation risk. Previous exacerbations requiring systemic corticosteroids or urgent treatment are relevant evidence of future risk."
+      },
+      {
+        "questionId": "avoid-skipping-technique-check",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Fixing an order confirms intent and the correct device. It does not produce evidence of how Casey prepares or inhales from that device. Direct technique observation is a separate assessment."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-casey-advanced",
+      "score": 9.8,
+      "reasoning": "Verified both presentation-specific Australian product documents and the Asthma Handbook for ongoing review."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-casey-advanced",
+      "score": 9.2,
+      "reasoning": "Comparable options, case-specific judgements and different repeat questions, with equal marks across attempts."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Identical strength numbers do not establish equivalent reliever use or technique across Turbuhaler and Rapihaler. Rapihaler 200/6 is not recommended as an anti-inflammatory reliever. Correction of the erroneous entry and communication of the verified product address the record discrepancy. Reduced outdoor exertion can change symptom counts and does not explain device performance."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The original Turbuhaler 200/6 plan uses maintenance and relief as supported by its PI. The Rapihaler 200/6 PI describes use as maintenance, and does not recommend it for anti-inflammatory relief."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Casey is stable at a scheduled review. The prescriber confirms and corrects the discrepant order. Future risk, actual use and technique stay within clinical follow-up."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Presentation, actual exposure, context of symptom change, risk history and observed technique answer distinct questions. The case avoids causal attribution from a symptom diary after a trigger-exposure change."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight blind sets match. Prior severe exacerbations are the only option with direct bearing on future exacerbation risk. A corrected prescribing record identifies intended use while a demonstration assesses actual technique."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case interprets an existing clinician-led plan or examines how treatment is used, without asking the learner to make a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interacting combination is presented or required by the questions. Medication reconciliation and follow-up remain supervised."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 covers respiratory pharmacology, asthma and respiratory drug delivery devices. The items apply that content to independent practice scenarios."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked UQ PHRM3101, both cited Australian Asthma Handbook chapters and the exact Turbuhaler and Rapihaler Australian PIs. They support presentation-specific indications, composition, preparation, symptom and risk review. Rapihaler PI 4.1–4.2 supports the restricted reliever role for 200/6."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "recognise-same-numbers-different-product",
+    "recognise-technique-change",
+    "compare-specific-indication",
+    "prioritise-current-use-measures",
+    "interpret-improvement-after-trigger-change",
+    "reconcile-incorrect-order",
+    "select-relevant-risk-evidence",
+    "avoid-skipping-technique-check"
+  ]
+}

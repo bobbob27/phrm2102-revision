@@ -42,6 +42,20 @@
     "reportSha256": "cbfe919cbd1807a45217dc8289848594197721ed86d66819c7a78568f4e338b9"
   },
   {
+    "id": "phrm2102-dermatology-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "5960dc5cf75d5bf865c955b0c6d6c157ff79f85b0bbeddcc4862a41b787ce629",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "reportSha256": "21527c87df52525613cf574e96c32ecd04e2b1841ddf2066a2c7247b3d76d56f"
+  },
+  {
+    "id": "phrm2102-dermatology-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "0cc978a55c4d915671363f80991335a024eb9da28d1a39c7ed5828312a7d2d63",
+    "evidenceSha256": "821c5abcc7794fd582bb62ca813abe43a76c694a1af718ff7c5af55d87d6750c",
+    "reportSha256": "078c10f9538fdc60ff110bfadb344d03e34777c7b076c8e29902dbcea293e003"
+  },
+  {
     "id": "phrm2102-hypertension-heart-failure-case-2-advanced",
     "revision": 1,
     "caseSha256": "0c419a4fc410e60e484b3a0c2bdb5d0dda7983fea2912d589e0fde9536a7c260",
@@ -126,6 +140,27 @@
     "reportSha256": "4b4f61d9fc3761081a6de7b7ea9dbddbe1fe19f04cd65010fcfa780ed3eae2c8"
   },
   {
+    "id": "phrm3101-asthma-and-copd-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "de0a48c63df63c7ae0b7d6f4f732d73e743257fc18e5e212bd5482482540a2bb",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "reportSha256": "70abb0d51abfed7dd6382f47cb6c17278e8af16745329bf83bedab143ea300ec"
+  },
+  {
+    "id": "phrm3101-asthma-and-copd-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "90f815ae339a76abf8df1194f9d46abc9ce28ec473edf3b0c1e4eed171c0dd9e",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "reportSha256": "fc6d6f4d58838f9b7af95fa2d62637512fa691d2d9400397b3be0d69cd0f312e"
+  },
+  {
+    "id": "phrm3101-asthma-and-copd-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "711d398013975c7bf8904739d2c483ca9a6155b2c853a51ac810e79f386e1512",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "reportSha256": "24e085f093292e956afcf1bab33b0485211410c322072a440f2404ef3820313b"
+  },
+  {
     "id": "phrm3101-tb-malaria-and-hiv-case-3-advanced",
     "revision": 1,
     "caseSha256": "2d5851405ab2421da51f200638bf96ab160df542f67dc12ad19df8bff1e0fa0a",
@@ -145,6 +180,20 @@
     "caseSha256": "12c2005a82ff50c754198f0754fa80f7a98a76c6a1b15411b5aa6957bfb8b6b2",
     "evidenceSha256": "d8b06895c986046f6a08fb23ff0d26a348dd76a63949acbaf82d33ec70b72857",
     "reportSha256": "74f02f82d8d1976591bfd90dd49c1ae0289e0753c24dc989e2254f4bfbf81368"
+  },
+  {
+    "id": "phrm3101-transplant-medicines-case-3-intermediate",
+    "revision": 1,
+    "caseSha256": "6ad695fde763470efd5e1eab3a860d873ffcd9a485263247f554d6471458207f",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "reportSha256": "7162552dbc2a4ae0db73cf9d2db4602dcfc9f13c3aa2c70bb736da4d0d859612"
+  },
+  {
+    "id": "phrm3101-transplant-medicines-case-3-introductory",
+    "revision": 1,
+    "caseSha256": "494282576e71870f0992e1922d278f03c518aca641b867a7ee0b25efc92d09e4",
+    "evidenceSha256": "6e7a741fbfb26fdc2f1e41305e84838054c1602ef95bf12e47d2957a9188ad5a",
+    "reportSha256": "248be9e5195725afe46da119f98707a6ee8613d1fdacb5bab4e3cb08bfe7462b"
   },
   {
     "id": "starter-phrm2102-hypertension-heart-failure-advanced-mixed",

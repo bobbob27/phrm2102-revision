@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "90f815ae339a76abf8df1194f9d46abc9ce28ec473edf3b0c1e4eed171c0dd9e",
+  "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+  "verifierId": "codex-additional-topics-blind-verifier",
+  "runId": "codex-additional-topics-blind-verifier/2026-12-05/casey-intermediate/b2bc2e2e-82f4-4587-91fd-fdaded6dbed6",
+  "model": "Codex",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "90f815ae339a76abf8df1194f9d46abc9ce28ec473edf3b0c1e4eed171c0dd9e",
+    "evidenceSha256": "7c7576f0069263f754d3889c927674331fdd8fbbf66b04a05dbb03fd33577c7e",
+    "verifierId": "codex-additional-topics-blind-verifier",
+    "runId": "codex-additional-topics-blind-verifier/2026-12-05/casey-intermediate/b2bc2e2e-82f4-4587-91fd-fdaded6dbed6",
+    "answers": [
+      {
+        "questionId": "reconcile-outdated-maintenance-inhaler",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "An active refill and older plan are evidence of prior prescribing or supply, not evidence of both regimens being intended now. Confirm current prescriber intent before documenting additional maintenance treatment."
+      },
+      {
+        "questionId": "identify-separate-use-histories",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The plan specifies separate scheduled and symptom-triggered uses. A history of actual use in each category establishes adherence more directly than quantities prescribed or dispensed."
+      },
+      {
+        "questionId": "use-current-symptom-pattern",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "The Australian Asthma Handbook assesses asthma control through symptom patterns, including night waking and limitation of normal activity. Immediate relief after a dose alone does not capture that longer pattern."
+      },
+      {
+        "questionId": "identify-active-role-for-effect",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Australian PI section 5.1 describes formoterol as a beta-2 agonist with a rapid onset of bronchodilation. Budesonide is the corticosteroid component and supplies anti-inflammatory action."
+      },
+      {
+        "questionId": "consider-delivery-before-treatment-failure",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The inhaler steps include exhaling away from the mouthpiece. An observed error and inconsistent use can both reduce effective exposure. The Australian Asthma Handbook supports assessing technique and adherence before concluding that the medicine has failed."
+      },
+      {
+        "questionId": "verify-device-step-after-teaching",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A return demonstration without prompting directly tests whether Casey retained the dry-powder preparation and inhalation steps. Symptoms and supply measures do not establish the direction of exhalation."
+      }
+    ]
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "codex-clinical-critic",
+      "runId": "codex-clinical-critic-2026-12-05-casey-intermediate",
+      "score": 9.7,
+      "reasoning": "Verified both presentation-specific Australian product documents and the Asthma Handbook for ongoing review."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-casey-intermediate",
+      "score": 9.2,
+      "reasoning": "Comparable options, case-specific judgements and different repeat questions, with equal marks across attempts."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The plan has both regular and as-needed uses of Turbuhaler 200/6. Confirm the status of an older refill and both patterns of actual use. Night waking and activity limitation help assess control. Formoterol activates beta-2 receptors. Exhaling into the loaded device and inconsistent use can impair delivery."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Turbuhaler 200/6 has a maintenance-and-reliever regimen in the Australian PI. The guide uses Casey’s verified plan while reconciling any legacy instruction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The review is scheduled and Casey has no acute symptoms. The pharmacist corrects the observed technique and shares the inconsistency with the treating team before escalation."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes immediate relief, longer-term symptoms, medication exposure and technique. An unaided later demonstration assesses retention before attributing persistent symptoms to drug failure."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six blind sets match. A dose counter or dispensing history cannot establish the use pattern or show the exhalation step. Equivalent monitoring concepts are not represented by another selectable option."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case interprets an existing clinician-led plan or examines how treatment is used, without asking the learner to make a contraindication decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interacting combination is presented or required by the questions. Medication reconciliation and follow-up remain supervised."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM3101 covers respiratory pharmacology, asthma and respiratory drug delivery devices. The items apply that content to independent practice scenarios."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "I checked UQ PHRM3101, both cited Australian Asthma Handbook chapters and the exact Turbuhaler and Rapihaler Australian PIs. They support presentation-specific indications, composition, preparation, symptom and risk review. Rapihaler PI 4.1–4.2 supports the restricted reliever role for 200/6."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "reconcile-outdated-maintenance-inhaler",
+    "identify-separate-use-histories",
+    "use-current-symptom-pattern",
+    "identify-active-role-for-effect",
+    "consider-delivery-before-treatment-failure",
+    "verify-device-step-after-teaching"
+  ]
+}
