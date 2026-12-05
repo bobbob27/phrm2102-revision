@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "97be7faaf28fd8544689f99348e769e36ec4b839160eb3bca3d8295e5979ed57",
+  "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
+  "verifierId": "codex-final-blind",
+  "runId": "leah-reattested-intermediate-adf33f1d-d130-4fa4-955b-426ed7839c2b",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "97be7faaf28fd8544689f99348e769e36ec4b839160eb3bca3d8295e5979ed57",
+    "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
+    "verifierId": "codex-final-blind",
+    "runId": "leah-reattested-intermediate-adf33f1d-d130-4fa4-955b-426ed7839c2b",
+    "answers": [
+      {
+        "questionId": "identify-treatment-exposure",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A history of first use, missed doses and gaps in access links the available medicine to use over time. Prescribed dose and dispensing details alone only describe the plan or supply."
+      },
+      {
+        "questionId": "distinguish-symptoms-meaning",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The diary supports fewer reported episodes. Less exposure to the provoking stair climb means a change in tolerance during comparable activity remains unknown."
+      },
+      {
+        "questionId": "explore-reason-for-missed-doses",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The open question asks directly how Leah decides whether to take the regular treatment on symptom-free days. The other questions do not elicit this decision."
+      },
+      {
+        "questionId": "select-lipid-comparator",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The pre-treatment result supplies the time anchor for a change from treatment initiation. A target or reference range compares the current value to a benchmark."
+      },
+      {
+        "questionId": "reconsider-attribution-after-new-history",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The LDL result remains interpretable against the target, but documented missed doses limit inference about the likely response under uninterrupted exposure."
+      },
+      {
+        "questionId": "document-access-and-next-check",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Troubleshoot the refill barrier with Leah and the team, then agree on reassessment after more consistent exposure so the next measure can inform treatment review."
+      }
+    ]
+  },
+  "checks": {
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The medicines are framed as continuing follow-up after a documented ACS. LDL monitoring concerns secondary prevention and does not measure symptom relief."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The selected questions do not ask about medicine initiation, exclusion criteria or contraindicated use."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No interaction decision is graded. The medicines are discussed in terms of separate symptom and prevention outcomes."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular pharmacotherapy, medication reconciliation and adherence."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The guideline supports pretreatment LDL as a comparator, monitoring lipid response separately from chest symptoms, and checking adherence after ACS. A lower diary count under less exposure to stairs cannot establish improved tolerance."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The scenario reports fewer episodes while provoking activity fell. There is no new high-risk pattern described. The refill access and timing of follow-up testing are referred to Leah and the treating team."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The six questions distinguish intended or supplied treatment from use, exposure to stairs from response at equal exertion, the LDL baseline from the treatment target, and continuity of access from a single lab result. An agreed reassessment after consistent use addresses the interrupted course."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The six independent blind answers match the encoded keys. The substantive distractors test interpreting records, comparator choice and attribution. The open-question item has a more evident correct choice because only one option directly explores the day-to-day dosing decision. No other option addresses that decision."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Heart Foundation Australian ACS guideline, with detailed recovery and secondary prevention in tab 4, supports lipid monitoring and treatment continuity. Healthdirect Angina and the ACS guideline describe the importance of considering symptoms in relation to provoking exertion."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-treatment-exposure",
+    "distinguish-symptoms-meaning",
+    "explore-reason-for-missed-doses",
+    "select-lipid-comparator",
+    "reconsider-attribution-after-new-history",
+    "document-access-and-next-check"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "leah-revised-keyed-clinical-review-2026-12-05",
+      "score": 9.5,
+      "reasoning": "The final update identifies an open question as an inquiry about missed doses and specifies the total LDL change since treatment began. The six keys safely assess actual exposure, comparable exertion, patient reasoning and refill access."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-leah-intermediate-final",
+      "score": 9.1,
+      "reasoning": "The two equal-mark forms assess separate decisions about symptom diaries, medicine exposure, the pretreatment LDL comparator, and practical follow-up after an interruption. The clarified comparator has one defensible answer, and the open question explores why doses were missed."
+    }
+  }
+}
