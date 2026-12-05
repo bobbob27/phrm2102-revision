@@ -38,8 +38,8 @@ function selectOptions(select, entries, prior) {
 }
 
 function matches() {
-  return bank.filter((item) => item.courseId === courseSelect.value && item.topicId === topicSelect.value &&
-    item.difficulty === levelSelect.value && item.format === formatSelect.value);
+  return topicCases().filter((item) => item.difficulty === levelSelect.value &&
+    (!formatSelect.value || item.format === formatSelect.value));
 }
 
 function updateAvailability() {
@@ -47,12 +47,14 @@ function updateAvailability() {
   const count = matching.length;
   const prior = bank.find(({ id }) => id === caseSelect.value);
   const sameFamily = prior?.familyId && matching.find(({ familyId }) => familyId === prior.familyId);
-  selectOptions(caseSelect, matching.map(({ id, title }) => [id, title]), sameFamily?.id || caseSelect.value);
+  selectOptions(caseSelect, matching.map(({ id, title, format }) =>
+    [id, formatSelect.value ? title : title + ' · ' + formats[format]]), sameFamily?.id || caseSelect.value);
   caseSelect.disabled = !count;
   byId('study-availability').textContent = count > 0 ?
     count + (count === 1 ? ' case available.' : ' cases available.') + (preview ? ' This local preview includes revision-card examples.' : '') :
     'No case is available for these filters. Try another topic, difficulty or format.';
   byId('study-format-help').textContent = count ? ({
+    '': 'Browse every case at this level. Each case lists its question format.',
     selection: 'Answer fixed choices or find a medicine by name in the catalogue.',
     written: 'Write brief responses and mark them against the guide.',
     mixed: 'Use selection or medicine lookup alongside written responses.',
@@ -88,7 +90,8 @@ function updateLevels() {
 
 function updateFormats() {
   const options = new Set(topicCases().filter(({ difficulty }) => difficulty === levelSelect.value).map(({ format }) => format));
-  selectOptions(formatSelect, Object.entries(formats).filter(([id]) => options.has(id)), formatSelect.value || 'mixed');
+  const available = Object.entries(formats).filter(([id]) => options.has(id));
+  selectOptions(formatSelect, [['', 'All formats'], ...available], formatSelect.value);
   formatSelect.disabled = !options.size;
   updateAvailability();
 }
@@ -383,7 +386,6 @@ function exit() {
 const courseParam = new URLSearchParams(location.search).get('course');
 selectOptions(courseSelect, Object.entries(catalog).map(([id, course]) => [id, course.code]), courseParam);
 selectOptions(levelSelect, Object.entries(difficulties), 'introductory');
-selectOptions(formatSelect, Object.entries(formats), 'mixed');
 updateTopics();
 courseSelect.addEventListener('change', updateTopics);
 topicSelect.addEventListener('change', updateLevels);
