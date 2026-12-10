@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "a9b452042cfca11b07a6e712bbec3b90c38557c5d04d541c07e9db301f272d1d",
+  "evidenceSha256": "1c0c7fc92fd68bd050f7f55cb8382e0a490d8e4bb76ff47261c505bd2a9c0c58",
+  "verifierId": "codex-morgan-antithrombotics-blind",
+  "runId": "case-quality-morgan-antithrombotics-recheck-blind-2026-12-10-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "a9b452042cfca11b07a6e712bbec3b90c38557c5d04d541c07e9db301f272d1d",
+    "evidenceSha256": "1c0c7fc92fd68bd050f7f55cb8382e0a490d8e4bb76ff47261c505bd2a9c0c58",
+    "verifierId": "codex-morgan-antithrombotics-blind",
+    "runId": "case-quality-morgan-antithrombotics-recheck-blind-2026-12-10-intermediate",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "dani-morgan-final-rubric-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "Narrow prompts and marks assess ibuprofen’s added bleeding risk and distinguish clopidogrel platelet effects and separate benefit and risk after bleeding."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-morgan-intermediate-a9b45204",
+      "score": 9.2,
+      "reasoning": "The written forms assess actual exposure and the consequences of interrupting anticoagulation, or an NSAID-related mechanism and interpretation of bruising. The risk rubric awards an answer that identifies loss of embolic protection, and the emergency question provides clinical findings without naming the response."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The combined exposure can increase bleeding risk at an unchanged apixaban dose. Bruising is a potential adverse effect. New black tarry stool with faintness raises concern for significant gastrointestinal bleeding."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Apixaban is used for atrial fibrillation-related stroke and systemic embolism prevention. The exercise correctly distinguishes reduced embolic protection after unplanned interruption from evaluation of a suspected bleeding event."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The routine bruising question frames interruption as a clinician-led decision. The later suspected serious bleed is escalated immediately and the guide does not use the earlier discussion to infer that treatment must continue."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The ibuprofen-specific item appropriately credits additive bleeding effects mediated by drug effects on platelets or gastrointestinal injury, without assuming apixaban dose changes."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The transition from isolated bruising to black sticky stool and feeling faint warrants immediate emergency response. The guide specifically credits calling an ambulance without waiting for exact last apixaban administration."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Reviews actual over-the-counter exposure, scope of anticoagulant benefit, a new bleeding signal and an appropriately changed response when more concerning symptoms appear."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The revised prompt explicitly names ibuprofen and the unchanged apixaban dose, so the expected platelet or gastrointestinal mechanism matches the wording. Review, actual ibuprofen use and immediate emergency escalation allow sound equivalent answers. All six independently derived responses fit the marking points."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular medicines, medicines management and appropriate referral. Both forms apply that scope as independent practice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the PHRM2102 profile, Australian Eliquis product information and Healthdirect gastrointestinal bleeding guidance. These sources support the bleeding interaction, embolic risk of interruption and emergency escalation on the supplied symptoms."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "quantify-over-the-counter-exposure",
+    "justify-review-before-self-interruption",
+    "explain-combined-haemostasis-effects",
+    "differentiate-treatment-target-from-harm",
+    "choose-urgent-response",
+    "explain-escalation-over-medicine-only-review"
+  ]
+}

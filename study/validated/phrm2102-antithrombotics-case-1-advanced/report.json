@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "f531e7b40e2a32592b6a486fbf3c775ee58af478a3d2dc899f6ae5f5339325d9",
+  "evidenceSha256": "ee90c35c41011e16f9947d8b956341c485d1e930630045d8fe268700c64e0740",
+  "verifierId": "codex-final-blind",
+  "runId": "dani-reattested-advanced-ec5627a9-a7a3-45b8-b073-651f29283aae",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "f531e7b40e2a32592b6a486fbf3c775ee58af478a3d2dc899f6ae5f5339325d9",
+    "evidenceSha256": "ee90c35c41011e16f9947d8b956341c485d1e930630045d8fe268700c64e0740",
+    "verifierId": "codex-final-blind",
+    "runId": "dani-reattested-advanced-ec5627a9-a7a3-45b8-b073-651f29283aae",
+    "answers": [
+      {
+        "questionId": "weigh-stent-and-bleeding-risk",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Assess the strength of the coronary indication for longer therapy and the bleeding implications of Dani's prior ulcer bleed together. The signed plan should be interpreted through a patient-specific balance of stent thrombosis and bleeding risk."
+      },
+      {
+        "questionId": "evaluate-source-of-new-instruction",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The repeat date cannot distinguish an automated or carried-forward order from a deliberate revised plan. Verify the prescriber's intention before reintroducing aspirin."
+      },
+      {
+        "questionId": "carry-signed-stop-date-into-pack",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Align the actual pack and written directions with the specialist's verified date, and check what Dani plans to take on the first day of the new regimen."
+      },
+      {
+        "questionId": "document-separate-decisions",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Record the clopidogrel stop date and the continuing apixaban indication separately. A pack collection date or remaining stock does not reset either plan."
+      }
+    ]
+  },
+  "checks": {
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile situates cardiovascular pharmacotherapy, clinical communication and medicine reconciliation in learning outcomes 1, 3 and 4."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Eliquis Product Information supports the AF indication and increased bleeding risk with combined therapy. The Australian ACS guideline, including Figure 16, supports post-ACS antithrombotic decisions. The ACSQHC Medication Safety Standard supports clarifying actual use, reconciling overlapping instructions and sharing a current list."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Early after ACS and coronary stenting, extension of combined treatment depends on individual coronary thrombosis and bleeding risk. The documented ulcer bleed is relevant. The later specialist-confirmed plan preserves anticoagulation for AF."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes coronary antiplatelet protection from AF-related stroke and embolism prevention. The later decision to stop clopidogrel follows the dated specialist plan."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The past ulcer bleed is considered as a bleeding-risk factor. The exercise does not infer an absolute contraindication from that history."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Adding aspirin to the antiplatelet and anticoagulant regimen can increase bleeding risk. A brief interval without symptoms cannot establish the safety of extended exposure."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist verifies an unexpected aspirin repeat with the prescriber and coordinates implementation of the signed later stop date with the packing provider. Neither change is treated as confirmed on the basis of dispensing dates or remaining tablets."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The prompts distinguish event-free follow-up from prospective risk, prior documentation from prescriber intent, and the verified clopidogrel transition from ongoing apixaban. Teach-back addresses both drugs on the change date."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four selection keys match the blind review. The revised written prompt asks for both competing risks. Its criterion awards a single mark for naming residual coronary thrombosis or ischaemia and bleeding from continuing combination therapy."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "weigh-stent-and-bleeding-risk",
+    "explain-indication-after-stepdown",
+    "evaluate-source-of-new-instruction",
+    "explain-no-event-does-not-verify-safety",
+    "carry-signed-stop-date-into-pack",
+    "interpret-event-free-follow-up",
+    "document-separate-decisions",
+    "check-interpretation-through-teachback"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "dani-morgan-final-rubric-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "Narrowed marks accurately assess reduced bleeding exposure with shorter triple therapy and the competing coronary ischaemia versus bleeding risks before a specialist-confirmed stop."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-dani-advanced-f531e7b4",
+      "score": 9.2,
+      "reasoning": "The prompt explicitly asks for the two sides of one benefit-risk decision, so the single criterion fairly requires both. The forms then apply specialist decisions to distinct handover, packaging and teach-back tasks."
+    }
+  }
+}

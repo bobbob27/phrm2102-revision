@@ -8,7 +8,7 @@ Use **Physical processes** to look up a term, follow its steps and see where a m
 
 ## Practice case studies
 
-Open **Practice case studies** from the homepage or a course. Choose the course, topic, difficulty and question format. Medication and physical process choices can be searched and filtered by therapeutic class. Compare written responses with the model answers and self-mark using the guide.
+Open **Practice case studies** from the homepage or a course. Choose the course, topic and difficulty. The picker shows all available question formats by default. You can filter for selection, short answer or mixed papers. Multiple-choice questions show fixed options. Medicine lookup questions offer name search and a therapeutic-class filter. Compare written responses with the model answers and self-mark using the guide.
 
 For a local trial, use Node 24 and pnpm. Run `pnpm install --frozen-lockfile`, then `pnpm preview` and open the printed address. Local revision-card examples demonstrate the formats while clinical case drafts go through verification. Run `pnpm test` and `pnpm test:browser` to verify the project. For browser tests, install Chromium with `pnpm exec playwright install chromium` or set `STUDY_BROWSER_CHANNEL` to an installed Chrome or Edge channel.
 
