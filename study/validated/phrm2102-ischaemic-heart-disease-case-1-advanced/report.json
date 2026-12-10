@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "267fdce68c3c970b388c7d208e0633ea60544d6d854f543e5364479362f66a41",
+  "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+  "verifierId": "codex-final-blind",
+  "runId": "mark-blind-advanced-71f051b8-b74c-413d-b1c8-de537f446236",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "267fdce68c3c970b388c7d208e0633ea60544d6d854f543e5364479362f66a41",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "verifierId": "codex-final-blind",
+    "runId": "mark-blind-advanced-71f051b8-b74c-413d-b1c8-de537f446236",
+    "answers": [
+      {
+        "questionId": "apply-contraindication-across-lists",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Confirmed recent sildenafil and an active nitrate plan create a risk of contraindicated overlap. Coordinate a revised chest-pain plan before further nitrate advice. The scenario does not yet establish that nitrate was taken. Nitrolingual Product Information sections 4.3 and 4.5."
+      },
+      {
+        "questionId": "identify-unresolved-exposure",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "A confirmed sildenafil administration does not establish nitrate administration. Nitrate timing and any overlap remain unresolved."
+      },
+      {
+        "questionId": "prioritise-emergency-care",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Persistent severe pressure at rest with sweating needs immediate emergency assessment. Do not delay the call while verifying the tablets. Withhold the nitrate in this fictional presentation and communicate the possible recent PDE5 inhibitor exposure. Australian ACS guideline, Healthdirect Angina and Nitrolingual Product Information."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A nitrate augments the nitric oxide and cyclic GMP pathway, while PDE5 inhibition slows cyclic GMP breakdown. Severe persistent pressure at rest with sweating requires emergency assessment even if it later eases."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The older nitrate plan describes established exertional symptoms. The emergency is independently assessed as possible ACS and the prior plan is not automatically applied."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "Nitrolingual Product Information sections 4.3 and 4.5 contraindicate concomitant use with sildenafil or tadalafil and warn of severe hypotensive effects."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Recent sildenafil confirms one exposure only. The selected action addresses the risk of overlap before further nitrate advice, and the alternative explicitly requires verification of whether the nitrate was used. Both possible tablets in the separate emergency raise an interaction concern."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The lower-workload episode is communicated promptly for clinical assessment. The severe current episode requires an immediate triple-zero call, without delaying transfer to resolve the tablet record or to see whether symptoms settle."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case separates a possible change in threshold from a proven reaction, reports actual symptom chronology, and preserves uncertain medication identification while emergency care proceeds."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All three selection keys agree with the blind review. The written marking points accept technically valid descriptions of cyclic GMP, timing of chest pressure, reporting and verifying the uncertain drug exposure, and why transient relief does not exclude ACS."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular disease, medicines reconciliation and managing a drug interaction."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Nitrolingual and Viagra Product Information support the contraindication and mechanism. The Australian ACS guideline and Healthdirect Angina support emergency escalation. The National Medication Management Plan User Guide supports corroborating the reported actual product."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "apply-contraindication-across-lists",
+    "judge-diary-evidence",
+    "identify-unresolved-exposure",
+    "explain-cgmp-pathway",
+    "prioritise-emergency-care",
+    "communicate-timeline",
+    "record-before-emergency-team-arrives",
+    "interpret-response-limit"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "mark-sam-final-prepared-clinical-review-2026-12-05",
+      "score": 9.4,
+      "reasoning": "The case correctly withholds nitrate alongside a possible PDE5 inhibitor in the acute emergency, calls 000 without delaying for identification, communicates symptom chronology and the conflicting tadalafil/sildenafil record, and corroborates the actual tablet with medicine-use history and an independent source without delaying care."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-mark-advanced-prepared-267fdce6",
+      "score": 9.3,
+      "reasoning": "The evolving case separates confirmed exposure, a change in exertional threshold and emergency treatment decisions. The revised handover rubric rewards preserving uncertainty and corroborating actual tablet use, with six marks in either form and no extra unasked criterion."
+    }
+  }
+}

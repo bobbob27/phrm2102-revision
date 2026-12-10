@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "ff9a245f16af1389f5f8016e267e4853d9013b03c7a46f7104757903a86a14b6",
+  "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+  "verifierId": "codex-sam-written-blind",
+  "runId": "case-quality-sam-written-recheck-blind-2026-12-05-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "ff9a245f16af1389f5f8016e267e4853d9013b03c7a46f7104757903a86a14b6",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "verifierId": "codex-sam-written-blind",
+    "runId": "case-quality-sam-written-recheck-blind-2026-12-05-advanced",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "coronary-sam-scope-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "Narrows follow-up to a valid handover scope and maintains urgent emergency department assessment in the shared stem. No blockers."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-sam-advanced-prepared-ff9a245f",
+      "score": 9.3,
+      "reasoning": "The two written forms test formulation-dependent onset, limits of causal interpretation, and emergency handover. The pooling item requires implications, and both revised verification and handover prompts name the two dimensions that earn marks."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Sublingual spray and transdermal patch differ in delivery, onset and documented purpose. Reported relief does not establish cause, especially when the presentation changes. The separate prolonged episode began at rest and was substantially longer than the familiar exertional events."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The product information distinguishes episode treatment with the spray from regular preventive patch therapy and excludes using the patch for an acute attack. The case accepts only the purpose of the already-agreed products."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask the learner to evaluate a specific medicine contraindication or choose a new treatment."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The comparisons concern formulation, symptom features and timing, without a question about an interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The team is already arranging urgent emergency department assessment for the prolonged episode at rest despite prior symptom resolution. Recurrence at the pharmacy warrants immediate emergency response, including calling triple zero for an ambulance. Nothing in the marking guide suggests waiting to see whether a nitrate works."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes actual formulation and onset from timing of symptom response, compares like clinical observations and keeps uncertain administration explicit. Separating the resting prolonged episode from the prior exertional episodes preserves both decision-relevant features."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The revised reported-failure prompt expressly asks which preparation was used and what happened in the minutes after use. The revised handover prompt expressly asks for one symptom and one medicine-use detail. Both two-mark guides now match their scope. Pooling separately credits the different trigger and prolonged duration. All eight independently derived responses meet the rubric."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The UQ PHRM2102 public profile includes cardiovascular disease, medicines management and appropriate referral. The questions apply that scope in independent exam practice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the Australian Nitrolingual and Transiderm-Nitro information, the Australian ACS assessment and diagnosis guideline, Healthdirect angina guidance and the national medication management plan user guide. They support route and onset distinctions, prompt emergency assessment, and preserving verified versus unverified medicine history."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "trace-formulation-to-effect",
+    "identify-causal-comparison-data",
+    "differentiate-use-versus-reported-failure",
+    "recognise-limit-on-diagnosis",
+    "name-new-pattern-separately",
+    "reconcile-without-rewriting-history",
+    "respond-if-happens-again",
+    "prepare-receiving-team-for-uncertainty"
+  ]
+}

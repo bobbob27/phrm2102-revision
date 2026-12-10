@@ -84,6 +84,27 @@
     "reportSha256": "86b7820e4c4ccdde8500d1014f6292ad64553719b0bb251bc8679b98af0cb5d7"
   },
   {
+    "id": "phrm2102-ischaemic-heart-disease-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "267fdce68c3c970b388c7d208e0633ea60544d6d854f543e5364479362f66a41",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "reportSha256": "56063dc29301c0aaf18a7d54a988f4cbd6b5b31571ec5d4bb4b39d99e5870442"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "581cc1be852a146e27381375d3a1ec6e282fa8268fce5fc02a7f241fe5df3400",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "reportSha256": "f7cc4693f97ac2e9bca0bd4ae770a1fac19469b17762411c7b0e21c392522c47"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "24ae24cb00c8b5054c6dbb564644906ec8290c2fac37649a5468d87b1a4d0352",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "reportSha256": "0481cd63da32eafc6106392f9fa187da2e612ce111dab6500e32458d267f3acb"
+  },
+  {
     "id": "phrm2102-ischaemic-heart-disease-case-2-advanced",
     "revision": 1,
     "caseSha256": "2b3723b0f4cf5e79048e005258d1a8e1700c12e7c35f7e971d861c5e7db41d25",
@@ -103,6 +124,27 @@
     "caseSha256": "9b4a7b16427f40c3ac8a043f2eb42730b4ec13be23c186a2c4384d07320bd39e",
     "evidenceSha256": "428f686cd2ec434d396cb38d5f0bfde8c38df31dcaa9e9c8dd04c6d143c8638f",
     "reportSha256": "ab16c06f35b17c947c2d14791690b0ff7c003ba6a5f49b1b389dde3882c65435"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-case-3-advanced",
+    "revision": 1,
+    "caseSha256": "ff9a245f16af1389f5f8016e267e4853d9013b03c7a46f7104757903a86a14b6",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "reportSha256": "27778d547e1ae9de199698e1f8d23de0549cdaf5367e7e77d49e50a19fe527bf"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-case-3-intermediate",
+    "revision": 1,
+    "caseSha256": "11132bafff7fb5f01f9e26dc3a0ff7f760d1fbcc1074152d4d17d7a5c1c00761",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "reportSha256": "f7fcea0f5f19b08d8eda534c820426dd9972938478ed10cd7a36ebdd8940a3ad"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-case-3-introductory",
+    "revision": 1,
+    "caseSha256": "53204a8b56ebbf53ca6ae27200d5e67fd3e4f825f433b91bf7034b4e5de74c43",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "reportSha256": "5bd0b9d8dcf93f5c7d94823f8ef07d6797cab030caabfffbc8d19880d4e776a9"
   },
   {
     "id": "phrm2102-parkinsons-case-2-advanced",

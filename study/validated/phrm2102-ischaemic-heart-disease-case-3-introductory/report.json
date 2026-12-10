@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "53204a8b56ebbf53ca6ae27200d5e67fd3e4f825f433b91bf7034b4e5de74c43",
+  "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+  "verifierId": "codex-sam-written-blind",
+  "runId": "case-quality-sam-written-blind-2026-12-05-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "53204a8b56ebbf53ca6ae27200d5e67fd3e4f825f433b91bf7034b4e5de74c43",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "verifierId": "codex-sam-written-blind",
+    "runId": "case-quality-sam-written-blind-2026-12-05-introductory",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "mark-sam-final-prepared-clinical-review-2026-12-05",
+      "score": 9.4,
+      "reasoning": "The review confirmed distinct spray episode use and patch prevention. Route and release affect response timing and product choices should follow the verified plan."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-sam-introductory-final",
+      "score": 9.2,
+      "reasoning": "The two written forms test distinct foundational skills in formulation, product use and authority of documentation. Each one-mark rubric accepts reasonable equivalent phrasing."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Nitrolingual Pumpspray is sublingual. The transdermal patch has a different release profile and is not the product for immediate relief in the signed plan. Older packaging instructions provide context without establishing the current plan."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The two formulations have distinct planned roles, episodic relief and regular prevention, supported by their Australian product information. The assessment does not ask learners to prescribe or substitute a product."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercises clarify two already-prescribed formulations without asking learners to assess a specific contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not present a medicine-interaction question."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Sam is well at a scheduled medicine review. The dated signed plan and earlier carton should be reconciled with actual use and unresolved discrepancies clarified with the prescribing or dispensing team before substituting or changing anything. The case gives no acute symptom requiring emergency reassessment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates drug delivery route from duration and purpose, actual use from intent, and older supply evidence from current instructions. The pharmacist’s information gathering is appropriate to a non-acute reconciliation."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four independently derived written responses fit the guide. Credit covers sublingual or under-the-tongue phrasing, any material difference in formulation or action, a question that concretely identifies the product used and comparison of historical and current documents."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular disease and medicines management. Both papers are aligned independent practice prompts."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ PHRM2102 profile, the Australian Nitrolingual and Transiderm-Nitro product information, and the National Medication Management Plan User Guide. They support the sublingual route, preventive nature of the patch and use of corroborating sources in medicines reconciliation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "read-product-and-route",
+    "explain-different-preparation-purpose",
+    "ask-for-which-product-was-used",
+    "distinguish-old-plan-and-current-one"
+  ]
+}
