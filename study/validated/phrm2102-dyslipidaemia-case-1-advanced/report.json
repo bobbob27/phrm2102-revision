@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "044344f4694323f28ccd46b252c964162a02f1184861826d24300f54a519b553",
+  "evidenceSha256": "09fcb5dceb42175391ad006f65e107c617ec56cb9857947f6518ed88eae48bc2",
+  "verifierId": "codex-final-blind",
+  "runId": "priya-blind-advanced-6d0c49fc-399e-455f-9c68-5a84e5356f25",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "044344f4694323f28ccd46b252c964162a02f1184861826d24300f54a519b553",
+    "evidenceSha256": "09fcb5dceb42175391ad006f65e107c617ec56cb9857947f6518ed88eae48bc2",
+    "verifierId": "codex-final-blind",
+    "runId": "priya-blind-advanced-6d0c49fc-399e-455f-9c68-5a84e5356f25",
+    "answers": [
+      {
+        "questionId": "consider-conditional-reclassification",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The calculator result of 9.8 percent is in the intermediate numerical band. A maternal MI at 52 is premature cardiovascular disease in a first-degree female relative and can inform possible upward clinical reclassification near the threshold."
+      },
+      {
+        "questionId": "identify-which-family-fact-matters",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Her mother is a first-degree relative and the MI at age 52 meets the guideline definition of premature coronary disease in a female first-degree relative."
+      },
+      {
+        "questionId": "apply-high-risk-and-verify-medicine",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Clarithromycin and simvastatin are contraindicated together. Hold the planned supply and clarify a safe start or alternative with the prescriber while retaining the clinical prevention plan."
+      },
+      {
+        "questionId": "explain-simvastatin-interaction-mechanism",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Clarithromycin inhibits CYP3A4-mediated simvastatin metabolism, increasing exposure and the risk of myopathy or rhabdomyolysis."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A 9.8% calculation is in the intermediate numerical band. Maternal myocardial infarction at 52 qualifies as premature cardiovascular disease and supports considering upward reclassification. The study’s absolute effect is two percentage points over five years."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Considering clinical reclassification near the threshold can support the team’s subsequent high-risk prevention plan. The contraindicated proposed combination requires a suitable medicine or start plan rather than a change in cardiovascular indication."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The Australian simvastatin Product Information lists concomitant clarithromycin as contraindicated. The prescription remains unsupplied pending prescriber clarification."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Clarithromycin inhibits CYP3A4-mediated elimination of simvastatin and can raise its exposure and the risk of muscle toxicity. Verifying when the antibiotic course ends helps inform the prescriber’s decision."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist contacts the prescriber to resolve the contraindicated overlap and retain a safe prevention plan. The timing item asks for actual medication history and leaves the start or alternative to the treating team."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The numerical estimate and clinical classification record different information. The study compares group event rates, so its absolute difference cannot guarantee an individual outcome. The scenario separately applies that risk reasoning and medication reconciliation."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blinded choices match. The alternate questions accept a numerical absolute reduction in equivalent units, distinguish the calculated estimate from clinical judgement, and accept the end date or anticipated last clarithromycin dose. The referenced study appears earlier on the same form."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile covers cardiovascular pharmacotherapy, communication, shared decisions and medicines reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian CVD Risk Guideline and MJA summary support the premature family-history criterion, thresholds and prevention approach. Zocor Product Information sections 4.3 and 4.5 support the specific contraindication and mechanism, and the ACSQHC Medication Safety Standard supports reconciling actual exposure."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "consider-conditional-reclassification",
+    "separate-baseline-from-treatment-benefit",
+    "identify-which-family-fact-matters",
+    "explain-reclassification-without-conversion",
+    "apply-high-risk-and-verify-medicine",
+    "explain-applicability-of-study-benefit",
+    "explain-simvastatin-interaction-mechanism",
+    "prioritise-additional-information-about-interaction"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "priya-advanced-study-follow-up-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The same paper index uses the referenced study, the follow-up avoids revealing the correctly calculated two-percentage-point answer and tests external validity. The remaining links to reclassification and real interaction are clinically accurate."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-priya-advanced-044344f4",
+      "score": 9.2,
+      "reasoning": "The forms distinguish numerical risk from clinical reclassification and test either interpretation of absolute treatment benefit or the mechanism and timing of an actual medicine interaction. The study follow-up no longer gives the calculation answer, and the antibiotic question identifies the decision that the course dates can inform."
+    }
+  }
+}

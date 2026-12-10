@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "38a75c2ee2fada7f995f692cf73f4361152edb6b2a85970da208cd52f8d7b0de",
+  "evidenceSha256": "c95628b39304e00e0889eb9b1c4ba260ef123b4b717f77c243ba6c9c90eb038a",
+  "verifierId": "codex-final-blind",
+  "runId": "priya-blind-introductory-2538b94b-ae69-4b3f-a6c2-fb34e656470a",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "38a75c2ee2fada7f995f692cf73f4361152edb6b2a85970da208cd52f8d7b0de",
+    "evidenceSha256": "c95628b39304e00e0889eb9b1c4ba260ef123b4b717f77c243ba6c9c90eb038a",
+    "verifierId": "codex-final-blind",
+    "runId": "priya-blind-introductory-2538b94b-ae69-4b3f-a6c2-fb34e656470a",
+    "answers": [
+      {
+        "questionId": "interpret-duration-and-endpoint",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The calculator gives an estimated five-year probability of a cardiovascular event. Seven percent corresponds to approximately seven events per 100 people with a similar risk profile over that period."
+      },
+      {
+        "questionId": "apply-intermediate-risk-recommendation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Seven percent is intermediate five-year cardiovascular risk. Offer lifestyle support and consider adding lipid-modifying therapy through discussion of benefits and harms in the clinical context."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Seven percent is an estimated probability of a guideline-defined cardiovascular event within five years. Approximately seven of 100 people with similar risk is an appropriate natural-frequency explanation."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Priya has no established cardiovascular disease, making this primary prevention. A prior myocardial infarction makes the family member’s situation secondary prevention. The guideline recommends considering lipid-modifying treatment at Priya’s intermediate risk."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions assess counselling about risk and treatment consideration without having to determine medicine eligibility."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The scenario contains no concurrent medicine interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "This is an asymptomatic preventive visit. The responses support a shared GP discussion of treatment benefits, harms and lifestyle support."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The questions distinguish a five-year estimated risk from an annual rate or all-cause mortality. They connect preventive treatment to reducing the likelihood of a cardiovascular event."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both blind selections agree with the keys. The written points credit either terminology or a plain explanation of the two prevention settings and allow different examples of cardiovascular event reduction."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile covers cardiovascular pharmacotherapy, communication, shared decisions and medicines reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian CVD Risk Guideline primary prevention recommendations and the summary in the MJA support the 7% interpretation, risk band and treatment recommendation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-duration-and-endpoint",
+    "distinguish-prevention-settings",
+    "apply-intermediate-risk-recommendation",
+    "state-preventive-outcome"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "priya-final-prepared-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The Australian CVD risk guideline supports the five-year natural-frequency explanation, the distinction between primary and secondary prevention and consideration of lipid-modifying treatment at intermediate risk."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-priya-introductory-38a75c2e",
+      "score": 9.1,
+      "reasoning": "Parallel options assess the outcome, time horizon and population of a five-year risk estimate. The second form assesses primary prevention treatment choices and the clinical benefit pursued by an asymptomatic patient."
+    }
+  }
+}

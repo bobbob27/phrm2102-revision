@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "ea00824de9bd29597c4ba82ee15951941b7dec072903c1f513ad11bb127c709f",
+  "evidenceSha256": "c95628b39304e00e0889eb9b1c4ba260ef123b4b717f77c243ba6c9c90eb038a",
+  "verifierId": "codex-final-blind",
+  "runId": "priya-blind-intermediate-59e29924-dd2a-4f17-ae41-8ccf59f3aab7",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "ea00824de9bd29597c4ba82ee15951941b7dec072903c1f513ad11bb127c709f",
+    "evidenceSha256": "c95628b39304e00e0889eb9b1c4ba260ef123b4b717f77c243ba6c9c90eb038a",
+    "verifierId": "codex-final-blind",
+    "runId": "priya-blind-intermediate-59e29924-dd2a-4f17-ae41-8ccf59f3aab7",
+    "answers": [
+      {
+        "questionId": "use-verified-current-input",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Priya reports having resumed smoking daily. Current smoking is the appropriate category for the new estimate, while the older former-smoker entry can still have been correct at the time."
+      },
+      {
+        "questionId": "choose-what-to-check-before-recalculation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Record which inputs were rechecked and what changed. This makes it possible to interpret the result without assuming smoking alone accounts for any difference."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Daily smoking resumption makes current smoker the correct input. The confirmed estimate of 10.6% is high five-year risk. A laboratory reference interval does not determine the overall risk category."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "At intermediate risk consider lipid-modifying treatment. At high risk the guideline recommends prescribing it when clinically appropriate after discussing benefits and harms, even when the lipid value is within the laboratory interval."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The recommendation is qualified by individual appropriateness and contraindications. The scenario does not ask for a patient-specific contraindication conclusion."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions do not present overlapping medicines or require an interaction conclusion."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The GP confirms the inputs and leads the prevention decision. The pharmacist offers collaborative cessation support, which can include referral to Quitline or a clinician-led program."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The old summary describes a different time. Documenting the restart and other changed inputs prevents attributing the entire calculated difference to smoking alone. Absolute cardiovascular risk provides clinical context for the laboratory result."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both selections match the independent review. The written points credit the date or duration of resumed use, practical cessation support and equivalent wording about the stronger high-risk recommendation or the limited role of the laboratory interval."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile covers cardiovascular pharmacotherapy, communication, shared decisions and medicines reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian CVD Risk Guideline supports updated calculator inputs, cessation assistance, risk thresholds and treatment according to overall risk. The guideline summary in the MJA confirms risk bands and the strength of the medication recommendations."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "use-verified-current-input",
+    "document-smoking-chronology",
+    "choose-what-to-check-before-recalculation",
+    "suggest-support-after-smoking-relapse",
+    "apply-crossing-into-high-risk",
+    "integrate-lab-range-with-absolute-risk"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "priya-final-prepared-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The Australian CVD risk guideline supports correcting the smoking input, interpreting the new 10.6% assessment as high risk and applying the lipid recommendation even when the laboratory result is within its reference interval."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-priya-intermediate-ea00824d",
+      "score": 9.1,
+      "reasoning": "Equal-mark forms distinguish current risk inputs from dated records, then apply the revised risk estimate to changes in the recommendation or interpretation of a lipid result. The revised chronology item asks for an additional documentation detail beyond the smoking category keyed by the preceding choice."
+    }
+  }
+}
