@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "48ac315d134fc4fd7b9f2d50ae13a61e3d9ad1a515a094371ad0da335e865e80",
+  "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+  "verifierId": "codex-final-blind",
+  "runId": "alex-blind-introductory-d9823a92-9f87-4fff-a662-fc8ccafb11ba",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "48ac315d134fc4fd7b9f2d50ae13a61e3d9ad1a515a094371ad0da335e865e80",
+    "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+    "verifierId": "codex-final-blind",
+    "runId": "alex-blind-introductory-d9823a92-9f87-4fff-a662-fc8ccafb11ba",
+    "answers": [
+      {
+        "questionId": "reconcile-brand-to-generic",
+        "choices": [
+          [
+            "apixaban"
+          ]
+        ],
+        "reasoning": "Eliquis contains apixaban. The matching medicine catalogue entry is apixaban. Australian Eliquis Product Information sections 1–2."
+      },
+      {
+        "questionId": "choose-indication-from-record",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The new confirmed proximal DVT explains the hospital initiation of apixaban. The investigation did not establish atrial fibrillation and the initial DVT course has just begun. Australian Eliquis Product Information section 4.1."
+      },
+      {
+        "questionId": "explain-purpose-of-factor-xa-inhibition",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Apixaban directly inhibits factor Xa, reducing thrombin generation and further thrombus formation. It is an anticoagulant rather than a clot-dissolving treatment. Australian Eliquis Product Information section 5.1."
+      },
+      {
+        "questionId": "distinguish-symptom-and-treatment-outcome",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Pain improvement is a symptom observation. It cannot establish the clot has completely resolved or that the planned course is complete. The duration and next phase need the treating team's review."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Eliquis contains apixaban, a direct factor Xa inhibitor. Reducing thrombin generation limits further thrombus formation. Improvement in pain by itself cannot establish complete resolution."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Alex has a newly confirmed proximal DVT, the treatment indication in this admission. The record of palpitations does not include an AF diagnosis."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise does not ask learners to determine contraindications, and the presentation does not supply a contraindication claim."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts contain no medicine interaction claim."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The discharge discussion directs decisions about treatment duration back to the prescribed plan and planned review. The vignette presents improving symptoms and no additional concern requiring escalation."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The keys distinguish treatment of an existing thrombosis from the later prevention of recurrence. They also distinguish inhibition of new clot formation from direct fibrin breakdown and distinguish symptom relief from completion of therapy."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four independent answers match. The catalogue resolves the product name, the scenario resolves the indication, and the available mechanism and symptom interpretations each have one defensible choice."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover haematological pharmacotherapy, medicines reconciliation and management of medicine interactions."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Eliquis Product Information sections 1, 2, 4.1, 4.2 and 5.1 support identity, treatment, phase distinctions and action. The VTE guidance supports clinician assessment of duration."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "reconcile-brand-to-generic",
+    "choose-indication-from-record",
+    "explain-purpose-of-factor-xa-inhibition",
+    "distinguish-symptom-and-treatment-outcome"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "alex-final-prepared-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The active ingredient, confirmed proximal DVT indication and direct factor Xa mechanism agree with the Australian Eliquis Product Information. Symptom improvement is separate from the planned treatment duration."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-alex-vte-introductory-48ac315d",
+      "score": 9.1,
+      "reasoning": "The equal-mark forms assess medicine identification and interpretation of the confirmed indication, or mechanism and counselling about why symptom relief does not determine whether the course is complete."
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "1b5ec9284321523ea8ef7e6436edcf24b054874cdcc71a39797224af6dc48b00",
+  "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+  "verifierId": "codex-final-blind",
+  "runId": "alex-blind-advanced-fb2c34b0-7153-4376-8508-38c27c85298c",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "1b5ec9284321523ea8ef7e6436edcf24b054874cdcc71a39797224af6dc48b00",
+    "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+    "verifierId": "codex-final-blind",
+    "runId": "alex-blind-advanced-fb2c34b0-7153-4376-8508-38c27c85298c",
+    "answers": [
+      {
+        "questionId": "interpret-lower-dose-timing",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The usual labelled recurrence-prevention dose comes after at least six months of DVT or PE treatment. Five completed months fall short. Australian Eliquis Product Information section 4.2."
+      },
+      {
+        "questionId": "prioritise-discrepant-order",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The unannotated repeat conflicts with the verified stage of therapy and does not prove a deliberate change. Clarify with the treating team promptly and confirm what Alex actually takes before advising a change."
+      },
+      {
+        "questionId": "avoid-importing-other-indication-rules",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The AF dose-reduction criteria apply to the AF indication. The verified indication here is venous thrombosis, so the treatment and recurrence-prevention phase recommendations govern interpretation of the repeat. Australian Eliquis Product Information section 4.2."
+      },
+      {
+        "questionId": "assess-other-exposure-before-call",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Using ibuprofen with apixaban can increase bleeding risk. Confirm actual NSAID exposure and relevant symptoms and raise it for review. The report alone does not establish bleeding or determine the phase of anticoagulation. Australian Eliquis Product Information sections 4.4–4.5."
+      },
+      {
+        "questionId": "interpret-confirmed-extended-plan",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The new lower-dose prescription follows completed initial treatment and an individual assessment. Its purpose is continued prevention of recurrent DVT or PE. Australian Eliquis Product Information section 4.2."
+      },
+      {
+        "questionId": "prevent-two-strength-overlap",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "A documented start date, clear communication of the confirmed strength, and a plan for the superseded pack address the risk of using both packs or continuing the old dose."
+      },
+      {
+        "questionId": "explain-six-month-threshold",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The six-month point satisfies the labelled timing condition for lower-dose extended prevention. Ongoing treatment remains an individual decision involving recurrence and bleeding risk."
+      },
+      {
+        "questionId": "reconcile-first-day-actual-use",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Before advising on the next dose, establish what Alex actually took and when. Corroborate the history using packs or available administration records. A prescription or dispensing date cannot establish actual administration."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The labelled recurrence-prevention regimen follows at least six months of DVT or PE treatment. Five months falls short. The confirmed later dose and indication fit prevention of recurrence after individual assessment."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case keeps acute VTE treatment, extended recurrence prevention and nonvalvular AF dose criteria distinct. Assessment of recurrence and bleeding risk determines whether to continue treatment after the initial course."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions cover treatment phase, clarification of an unexpected dose change and the NSAID bleeding precaution."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Ibuprofen adds bleeding risk with apixaban. The keyed recommendation is to verify use and review bleeding symptoms and risk with the treating clinician."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The unconfirmed prescription is clarified promptly before further dose-change advice. The uncertain first-day dose is referred promptly for clinician guidance. Neither a documented bleed nor a new clot is assumed."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The timing condition permits a labelled regimen after six months and does not itself settle whether it is needed. Reconciling the actual packs, start date and administrations reduces duplicate exposure and supports the prescriber’s next decision."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight independent selections match. The case distinguishes the initial unexplained order from the later prescriber-confirmed plan, and separates medicine identity, indication and actual use."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover haematological pharmacotherapy, medicines reconciliation and management of medicine interactions."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Eliquis Product Information sections 4.1, 4.2, 4.4 and 4.5 support the indication, labelled phase, distinct AF criteria and NSAID interaction. The Australian and New Zealand VTE guideline and the National Medication Management Plan User Guide support risk assessment and corroboration."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-lower-dose-timing",
+    "prioritise-discrepant-order",
+    "avoid-importing-other-indication-rules",
+    "assess-other-exposure-before-call",
+    "interpret-confirmed-extended-plan",
+    "prevent-two-strength-overlap",
+    "explain-six-month-threshold",
+    "reconcile-first-day-actual-use"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "alex-final-prepared-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The labelled threshold for the lower VTE recurrence-prevention dose, the separate AF criteria and the NSAID bleeding risk agree with the Australian Eliquis Product Information. The case appropriately asks for prompt review of unclear orders and actual doses."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-alex-vte-advanced-1b5ec928",
+      "score": 9.1,
+      "reasoning": "The forms distinguish indication-specific treatment phases, interaction risk, and reliable evidence of actual doses. The later confirmed plan calls for a new clinical interpretation and equitable scoring across replays."
+    }
+  }
+}
