@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "2ab4f30f01ee3a9004549b8d158776c689be1520bb47ba47fb89ad94ff3969a9",
+  "evidenceSha256": "ee90c35c41011e16f9947d8b956341c485d1e930630045d8fe268700c64e0740",
+  "verifierId": "codex-final-blind",
+  "runId": "dani-reattested-intermediate-2906538c-3944-48f6-b71a-7ad74f669e2d",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "2ab4f30f01ee3a9004549b8d158776c689be1520bb47ba47fb89ad94ff3969a9",
+    "evidenceSha256": "ee90c35c41011e16f9947d8b956341c485d1e930630045d8fe268700c64e0740",
+    "verifierId": "codex-final-blind",
+    "runId": "dani-reattested-intermediate-2906538c-3944-48f6-b71a-7ad74f669e2d",
+    "answers": [
+      {
+        "questionId": "apply-documented-transition",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The signed plan continues apixaban and clopidogrel on Monday. Aspirin ended on Sunday. An older dispensing label supplies no evidence that the later instructions changed."
+      },
+      {
+        "questionId": "verify-clopidogrel-exposure",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Identify whether clopidogrel was packed or supplied separately and ask which doses were actually taken. Dispensing, supplies of other medicines and intended orders alone cannot establish administration."
+      }
+    ]
+  },
+  "checks": {
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile situates cardiovascular pharmacotherapy, clinical communication and medicine reconciliation in learning outcomes 1, 3 and 4."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Eliquis Product Information supports the AF indication and increased bleeding risk with combined therapy. The Australian ACS guideline, including Figure 16, supports post-ACS antithrombotic decisions. The ACSQHC Medication Safety Standard supports clarifying actual use, reconciling overlapping instructions and sharing a current list."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The Monday plan correctly continues apixaban and clopidogrel and treats aspirin as ceased at the documented time. An older label does not supersede the verified current instructions."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Apixaban continues for thromboembolism prevention in atrial fibrillation. Clopidogrel addresses the coronary indication until the specialist reassessment."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The scenario assesses the verified end date, dose exposure and bleeding risk. It does not require a new contraindication determination."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Limiting exposure to aspirin, clopidogrel and apixaban together reduces bleeding risk. Verifying the actual aspirin quantity determines what should be communicated under the signed plan."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The team verifies the extra aspirin exposure and confirms the plan. The case describes no bleeding symptoms and recommends no unsupported medicine adjustment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Intended therapy, supplied tablets and doses actually taken answer different questions. The pack contents, separate supply and patient account help check adherence. Separating old instructions from the current regimen can prevent another unintended dose."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both selection keys match the blind review. The revised criterion credits reducing exposure to increased bleeding risk, which answers the question about limiting triple therapy. It now covers the direct explanation in the independently saved written notes."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "apply-documented-transition",
+    "explain-risk-and-benefit-of-stepdown",
+    "verify-clopidogrel-exposure",
+    "consider-risk-of-stopping-other-medicine",
+    "reconcile-one-reported-extra-dose",
+    "prevent-outdated-instructions-being-reused"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "dani-morgan-final-rubric-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "Narrowed marks accurately assess reduced bleeding exposure with shorter triple therapy and the competing coronary ischaemia versus bleeding risks before a specialist-confirmed stop."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-dani-intermediate-2ab4f30f",
+      "score": 9.2,
+      "reasoning": "The forms distinguish scheduled changes from actual exposure and ask for practical follow-up. The step-down rubric awards the stated reason of reducing exposure to cumulative bleeding risk without requiring an additional point about coronary benefit."
+    }
+  }
+}

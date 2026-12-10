@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "33bc8d47ed4b638c60524c87a227ac3da01566a7580f7d48fdad9ad31dd97ade",
+  "evidenceSha256": "ee90c35c41011e16f9947d8b956341c485d1e930630045d8fe268700c64e0740",
+  "verifierId": "codex-final-blind",
+  "runId": "dani-blind-introductory-8272821e-8e08-4b4d-aebf-8d7c7e924e7a",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "33bc8d47ed4b638c60524c87a227ac3da01566a7580f7d48fdad9ad31dd97ade",
+    "evidenceSha256": "ee90c35c41011e16f9947d8b956341c485d1e930630045d8fe268700c64e0740",
+    "verifierId": "codex-final-blind",
+    "runId": "dani-blind-introductory-8272821e-8e08-4b4d-aebf-8d7c7e924e7a",
+    "answers": [
+      {
+        "questionId": "distinguish-current-medicine-purposes",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Apixaban addresses AF-related stroke or systemic embolism risk. Clopidogrel inhibits platelet-mediated thrombus formation as part of the coronary plan following ACS and stenting."
+      },
+      {
+        "questionId": "reconcile-unclear-aspirin",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Check the currently intended specialist regimen and the duration of any aspirin course. The old dispensing details cannot establish the current prescribing plan."
+      }
+    ]
+  },
+  "checks": {
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile situates cardiovascular pharmacotherapy, clinical communication and medicine reconciliation in learning outcomes 1, 3 and 4."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Eliquis Product Information supports the AF indication and increased bleeding risk with combined therapy. The Australian ACS guideline, including Figure 16, supports post-ACS antithrombotic decisions. The ACSQHC Medication Safety Standard supports clarifying actual use, reconciling overlapping instructions and sharing a current list."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Apixaban reduces embolic risk in non-valvular AF. Clopidogrel inhibits platelet activation and has a coronary role after acute coronary syndrome and stenting. The combined therapy increases bleeding risk."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The documented AF and coronary intervention support separate ongoing and time-limited treatment goals. The prompt asks the learner to verify any role and duration for aspirin using the specialist plan."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions assess current indications, bleeding risk and verification of the signed plan. No specific contraindication decision is graded."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The two agents have complementary antithrombotic effects with an increased bleeding risk. The exercise treats possible aspirin use as unresolved."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist verifies the aspirin plan and directs review of continued clopidogrel to the treating team. The patient education addresses which symptoms require urgent help."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "A pre-admission list establishes past documentation and the newer plan establishes what was intended after discharge. The review date prompts clarification of duration without implying an automatic cessation."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The two selections match the blind review. The written marks accept a clear bleeding-risk statement and different useful ways to ask about clopidogrel continuation, duration or planned cessation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "distinguish-current-medicine-purposes",
+    "name-new-safety-priority",
+    "reconcile-unclear-aspirin",
+    "verify-time-limited-entry"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "dani-morgan-revised-prepared-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The Australian ACS guideline and Eliquis Product Information support the distinct indications for apixaban and clopidogrel, the combined bleeding risk and verification of any intended aspirin course."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-dani-introductory-33bc8d47",
+      "score": 9.1,
+      "reasoning": "The two forms test different foundational decisions. One connects therapies to their indications and shared bleeding risk, while the other reconciles the old aspirin listing and clarifies a separate clopidogrel review."
+    }
+  }
+}

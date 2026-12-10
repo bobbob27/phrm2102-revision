@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "f46546e308644ff7176d9c2afef0443ef3b3620564e276beececf3d83256b650",
+  "evidenceSha256": "1c0c7fc92fd68bd050f7f55cb8382e0a490d8e4bb76ff47261c505bd2a9c0c58",
+  "verifierId": "codex-morgan-antithrombotics-blind",
+  "runId": "case-quality-morgan-antithrombotics-blind-2026-12-10-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "f46546e308644ff7176d9c2afef0443ef3b3620564e276beececf3d83256b650",
+    "evidenceSha256": "1c0c7fc92fd68bd050f7f55cb8382e0a490d8e4bb76ff47261c505bd2a9c0c58",
+    "verifierId": "codex-morgan-antithrombotics-blind",
+    "runId": "case-quality-morgan-antithrombotics-blind-2026-12-10-introductory",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "dani-morgan-revised-prepared-clinical-review-2026-12-10",
+      "score": 9.3,
+      "reasoning": "The case recognises new bruising and the documented ibuprofen exposure as a possible contribution to increased bleeding risk, while allowing targeted symptom history and avoiding definitive causation."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-morgan-antithrombotics-introductory-f46546e3",
+      "score": 9.1,
+      "reasoning": "The two equal-mark written forms apply the new ibuprofen exposure to targeted symptom history and test the distinction between a possible contribution and an established cause. Each one-mark item permits equivalent clinically relevant answers."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The Australian product information supports increased bleeding risk when apixaban is used with NSAIDs. The key correctly treats new bruising as a possible safety signal and timing as supportive but insufficient to establish cause."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The patient takes apixaban for non-valvular atrial fibrillation. The questions concern monitoring and history, without advising a treatment change."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No prompt asks the learner to determine a formal contraindication or choose a new regimen."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The case identifies ibuprofen as a relevant over-the-counter medicine that can add to apixaban bleeding risk. It does not infer a confirmed cause from the temporal association."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The initial review concerns otherwise well Morgan with new bruising and no reported gastrointestinal bleeding or light-headedness. The questions appropriately elicit additional bleeding history. They do not assume that an emergency sign is present or use the bruise chronology to dismiss further clinical assessment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes the possible medicine contribution, bruise progression, other bleeding sites and limits of temporal evidence. Those details address different parts of a basic safety history."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The guides credit equivalent questions about bruise progression and reportable non-skin bleeding such as gingival bleeding or nosebleeds. All four independently derived answers meet the points, including the distinction between a plausible contributor and an established cause."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular medicines, adverse effects and medicine consultation. Both forms fit that independent study scope."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the PHRM2102 profile, Australian Eliquis product information and Healthdirect gastrointestinal bleeding guidance. The PI supports additive NSAID bleeding risk and relevant non-cutaneous adverse effects, and Healthdirect identifies the gastrointestinal symptoms that warrant escalation if reported."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-combined-medicine-risk",
+    "describe-bruise-progress",
+    "ask-about-other-bleeding",
+    "explain-limit-of-causality"
+  ]
+}

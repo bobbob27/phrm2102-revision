@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "046403429bf9e9a1fa3a4be35a3b2f00ec8bde565972544575076689070b3a2e",
+  "evidenceSha256": "f6df25ea672a898bf2749f3c5772c17cfdef081bf2cbef75d4594bcc97e9d19a",
+  "verifierId": "codex-morgan-antithrombotics-blind",
+  "runId": "case-quality-morgan-antithrombotics-recheck-blind-2026-12-10-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "046403429bf9e9a1fa3a4be35a3b2f00ec8bde565972544575076689070b3a2e",
+    "evidenceSha256": "f6df25ea672a898bf2749f3c5772c17cfdef081bf2cbef75d4594bcc97e9d19a",
+    "verifierId": "codex-morgan-antithrombotics-blind",
+    "runId": "case-quality-morgan-antithrombotics-recheck-blind-2026-12-10-advanced",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "dani-morgan-final-rubric-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "Narrow prompts and marks assess ibuprofen’s added bleeding risk and distinguish clopidogrel platelet effects and separate benefit and risk after bleeding."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-morgan-advanced-04640342",
+      "score": 9.2,
+      "reasoning": "The questions distinguish missing exposure details from causal attribution and give explicit credit for documenting a disputed dose as uncertain. The later forms test medicine-specific restart decisions and how to interpret provisional instructions before packing."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Apixaban and clopidogrel act at different points in haemostasis and can increase bleeding risk alongside other relevant medicines. The history of over-the-counter exposure and an empty pack do not independently establish cause or the last ingested dose."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Apixaban addresses atrial fibrillation-related embolic risk and clopidogrel addresses platelet-mediated thrombosis in the recent stent context. The case appropriately leaves the post-bleed decisions to the treating teams."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "No guide directs restarting anticoagulant or antiplatelet therapy based on an old pack or a provisional note after the confirmed gastrointestinal bleed. It requires the final plan for each medicine and its timing."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The combined pharmacodynamic bleeding concern with anticoagulant, antiplatelet and recent ibuprofen exposure is relevant to ambulance handover. The guide does not assign a definitive sole cause."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The new tarry stools, weakness and dizziness justify the ambulance already called. In the later confirmed-bleed scenario, the hospital and cardiology teams are coordinating the decisions and the pharmacist verifies those instructions before packing. Uncertainty is documented without delaying emergency assessment or bypassing specialist decisions."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates actual exposure from documentation and treatment indications from restart decisions. An empty dose-pack pocket is not proof of ingestion, and a conditional progress note does not establish an effective restart date."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The revised first-form follow-up directly asks how distinct apixaban and clopidogrel indications affect separate restart decisions. The revised platelet item expressly asks about combined bleeding risk, matching its mechanism mark. The guides credit dose, frequency or last-use uncertainty and a concrete method of preventing superseded-pack use. All eight independently derived written responses fit the marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile supports antithrombotic medicine and reconciliation learning in its cardiovascular and medicines-management scope."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the PHRM2102 profile, Australian Eliquis and Plavix product information, Healthdirect gastrointestinal bleeding advice, the ACS guideline secondary prevention section and the national Medication Safety Standard. These support distinct pharmacology, emergency referral and the importance of medicine-specific reconciliation and verified instructions after discharge."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "explain-urgent-handover-content",
+    "explain-limit-of-overlap-attribution",
+    "resolve-conflicting-last-dose-evidence",
+    "explain-relevance-of-clopidogrel",
+    "reconcile-before-restarting",
+    "explain-separate-restart-risks",
+    "resolve-provisional-date",
+    "prevent-pack-and-letter-disagreement"
+  ]
+}
