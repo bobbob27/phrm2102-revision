@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "b9568a1434e0ecd029db79a1ed8ddd3cedd2c880e5eb99f527814469519ec4e1",
+  "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+  "verifierId": "codex-final-blind",
+  "runId": "alex-blind-intermediate-cba03935-bf54-4105-8e5a-6f9df44444e8",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "b9568a1434e0ecd029db79a1ed8ddd3cedd2c880e5eb99f527814469519ec4e1",
+    "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+    "verifierId": "codex-final-blind",
+    "runId": "alex-blind-intermediate-cba03935-bf54-4105-8e5a-6f9df44444e8",
+    "answers": [
+      {
+        "questionId": "anchor-first-treatment-week",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Seven complete treatment days beginning Monday morning run through Sunday evening when both daily doses are taken. The following Monday morning is the first dose of the subsequent phase. Australian Eliquis Product Information section 4.2."
+      },
+      {
+        "questionId": "check-meaning-of-tablet-strength",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Tablet strength is the amount per tablet. Confirm the number administered or total dose in the administration record to determine what Alex received."
+      },
+      {
+        "questionId": "validate-discharge-pack",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "A label for one phase does not establish when that phase starts. Reconcile the confirmed transition instructions and doses already given before advising how to use the Thursday pack."
+      },
+      {
+        "questionId": "spell-out-transition-for-alex",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Both phases use the same-strength tablet. Explicit tablets per dose in each phase and a specific change date distinguish the instructions clearly."
+      },
+      {
+        "questionId": "prioritise-dose-discrepancy",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Communicate the actual dose and sequence Alex recalls, distinguish it from the intended first-week instructions, and obtain prompt prescriber advice. There is no basis to assume the planned course was completed or independently repeat the initial phase."
+      },
+      {
+        "questionId": "locate-first-different-dose",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The inpatient administration chart shows documented doses through discharge, the evidence most directly relevant to when the difference in dose may have begun."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Under uninterrupted dosing, seven twice-daily treatment days from Monday morning end on Sunday evening. The next phase begins Monday morning. A 5 mg tablet can be used in both phases with a different count per dose."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The documented regimen is initial treatment of a newly confirmed proximal DVT. The phase calculation is specific to that indication."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise does not ask learners to determine contraindications, and the presentation does not supply a contraindication claim."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No concurrent medicine interaction is presented or graded."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The reported lower doses during acute treatment warrant prompt contact with the treating clinician, who is available that day. The key reports the discrepancy without instructing an empiric restart or waiting for a routine appointment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Actual initiation, administrations and the intended phase change determine how the regimen is implemented across settings. Tablet strength, prescription date and quantity supplied answer narrower questions. The confirmed tablet count and change date make the instructions actionable."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six blind selections match. The alternate form probes the same treatment transition through label verification and counselling. The inpatient administration chart specifically addresses the remaining uncertainty before Alex arrived home."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover haematological pharmacotherapy, medicines reconciliation and management of medicine interactions."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Eliquis Product Information sections 4.1 and 4.2 support the indication and dosing phases. The National Medication Management Plan User Guide supports corroboration of actual doses during transitions of care."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "anchor-first-treatment-week",
+    "check-meaning-of-tablet-strength",
+    "validate-discharge-pack",
+    "spell-out-transition-for-alex",
+    "prioritise-dose-discrepancy",
+    "locate-first-different-dose"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "alex-final-prepared-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "The acute seven-day treatment phase and subsequent dose agree with the Australian Eliquis Product Information. The reported difference during acute therapy should be communicated promptly for a prescriber decision."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-10-alex-vte-intermediate-b9568a14",
+      "score": 9.2,
+      "reasoning": "The forms test how to count a course across care settings, reconcile tablet strength with the dose taken and communicate a dosing discrepancy. Wednesday morning fits the inpatient timeline, and the handover accurately attributes the home doses to Alex’s report."
+    }
+  }
+}

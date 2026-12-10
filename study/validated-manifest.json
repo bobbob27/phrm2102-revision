@@ -21,6 +21,27 @@
     "reportSha256": "c8b4bace372f241e628a4d1c4bd0f3ccdc4a578d86db916eeb390de0bd1ccf43"
   },
   {
+    "id": "phrm2102-antithrombotics-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "1b5ec9284321523ea8ef7e6436edcf24b054874cdcc71a39797224af6dc48b00",
+    "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+    "reportSha256": "2024b7df3f069ca254fb73c5c76d4df4e2db24b1716a32478f27ca6e09c13249"
+  },
+  {
+    "id": "phrm2102-antithrombotics-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "b9568a1434e0ecd029db79a1ed8ddd3cedd2c880e5eb99f527814469519ec4e1",
+    "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+    "reportSha256": "4e7b38eefd92049c8ed8fdce84aa2e02838c3367b24a9c1b004a330dd4d8896b"
+  },
+  {
+    "id": "phrm2102-antithrombotics-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "48ac315d134fc4fd7b9f2d50ae13a61e3d9ad1a515a094371ad0da335e865e80",
+    "evidenceSha256": "96d399784c54f8b1794dadc1c7aeed3320cdfa1374d6c8e119773994f91e8534",
+    "reportSha256": "3f60a174778468b305bb69d675b367425529071d4e8813e4a6f7ca8c1dd808c8"
+  },
+  {
     "id": "phrm2102-arrhythmias-case-1-advanced",
     "revision": 1,
     "caseSha256": "863befaa0eb89ced721dd8b8cd6d8564e99c720d8dfe676b87b0c57a6769111f",
