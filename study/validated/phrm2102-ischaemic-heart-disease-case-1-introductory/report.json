@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "24ae24cb00c8b5054c6dbb564644906ec8290c2fac37649a5468d87b1a4d0352",
+  "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+  "verifierId": "codex-final-blind",
+  "runId": "mark-blind-introductory-788a421a-68df-4618-ac6c-323efd33a977",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-05",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "24ae24cb00c8b5054c6dbb564644906ec8290c2fac37649a5468d87b1a4d0352",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "verifierId": "codex-final-blind",
+    "runId": "mark-blind-introductory-788a421a-68df-4618-ac6c-323efd33a977",
+    "answers": [
+      {
+        "questionId": "identify-spray-generic",
+        "choices": [
+          [
+            "glyceryl-trinitrate"
+          ]
+        ],
+        "reasoning": "The Australian Nitrolingual Pumpspray Product Information identifies glyceryl trinitrate as the active ingredient. This is the matching catalogue ID."
+      },
+      {
+        "questionId": "interpret-episodic-plan",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The question specifies use for a familiar episode under the documented plan. The direct goal is quick relief of the angina symptoms during that episode. Product Information section 4.1."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Nitrolingual Product Information confirms glyceryl trinitrate and relief of an acute angina episode. The scenarios distinguish a familiar exertional pattern from a change that should be assessed."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The item specifically asks about use for an episode of established stable angina. Nitrolingual also has a separate pre-exertion use, which falls outside that question."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The identity of the occasional tablet remains unknown. The questions do not ask whether someone may use the spray with it."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The medicine-history prompt elicits possible exposures and does not ask for a specific interaction conclusion."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "There is no current symptom during the routine visit. The alternative prompt appropriately elicits changes such as symptoms at rest, greater severity, longer duration or a lower exertional threshold that would inform escalation."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The intended episode outcome and the actual cause of any chest symptom are distinct. Medicines from another clinic, occasional products, supplements and purchases without a prescription are appropriate additions to a medication history."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both independent selections match the keys. The nonprescription prompt accepts relevant concrete questions, and the changed-pattern point uses non-exhaustive examples."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular disease, medicines reconciliation and managing a drug interaction."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Nitrolingual Product Information sections 2 and 4.1, the National Medication Management Plan User Guide pages 10 and 13, and Healthdirect Angina support the medicine identity, use and history prompts."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-spray-generic",
+    "identify-supply-history",
+    "interpret-episodic-plan",
+    "ask-about-changed-pattern"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "mark-sam-final-prepared-clinical-review-2026-12-05",
+      "score": 9.3,
+      "reasoning": "The labelled spray correctly identifies glyceryl trinitrate, and the routine symptom-free scenario tests safe medicine reconciliation, rapid relief of established angina and recognition of a changed symptom pattern."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-mark-introductory-final",
+      "score": 9.1,
+      "reasoning": "The forms stay at introductory level while testing different actions: use the medicine catalogue and elicit omitted exposures, or identify the episode-treatment goal and ask about changing symptoms."
+    }
+  }
+}

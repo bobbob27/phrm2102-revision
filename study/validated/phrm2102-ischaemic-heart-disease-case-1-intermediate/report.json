@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "581cc1be852a146e27381375d3a1ec6e282fa8268fce5fc02a7f241fe5df3400",
+  "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+  "verifierId": "codex-final-blind",
+  "runId": "mark-intermediate-reattested-1b8b09cc-a8a0-4ff4-a66a-fad4cdbd8f1b",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "581cc1be852a146e27381375d3a1ec6e282fa8268fce5fc02a7f241fe5df3400",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "verifierId": "codex-final-blind",
+    "runId": "mark-intermediate-reattested-1b8b09cc-a8a0-4ff4-a66a-fad4cdbd8f1b",
+    "answers": [
+      {
+        "questionId": "prioritise-unknown-tablet",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "A specific safety review needs the actual active ingredient and last administration time. The reason it was prescribed or the record of when it was issued cannot answer both."
+      },
+      {
+        "questionId": "choose-conversation-before-confirmation",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The possible interaction affects the current action plan. Confirm the medicine and agree safe interim advice with the treating team before reassuring Mark about spray use. Nitrolingual Product Information sections 4.3 and 4.5."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Pharmacological overlap between sildenafil and an organic nitrate can markedly lower blood pressure. Product identity and the time of actual administration are essential before interpreting the planned use of a nitrate."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The spray is listed for an existing angina action plan. The case does not extend its use to all chest pain or treat an old plan as current reassurance."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "Both Australian Product Information documents contraindicate concomitant use of sildenafil and organic nitrates. The exercise avoids assuming a safe interval from the phrase 'last evening'."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The mechanism and clinical consequence of the interaction are accurate. The team establishes the transaction, formulation and actual administration as separate facts."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Mark is symptom-free at review, and the pharmacist coordinates same-day verification and prescriber-agreed interim guidance. The alternate safety net explicitly identifies an emergency chest symptom and calling triple zero."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The two selection keys match. The scenarios explain why a pharmacy record can establish supply while leaving the dose and date of actual administration unverified. The intended plan is clarified before advice about further nitrate use."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The revised physiology marking point accepts additive vasodilation, amplified blood pressure lowering or the risk of severe hypotension, in line with the prompt and model answer. The other criteria credit equivalent responses on dispensing history, prescriber communication and interim warning signs."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 learning outcomes 1 and 4 cover cardiovascular disease, medicines reconciliation and managing a drug interaction."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Nitrolingual Product Information sections 4.3 and 4.5 and Viagra Product Information sections 4.3, 4.5 and 5.1 support the interaction. Healthdirect Angina and the National Medication Management Plan User Guide support emergency advice and corroboration."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "prioritise-unknown-tablet",
+    "explain-physiological-risk",
+    "choose-conversation-before-confirmation",
+    "what-the-label-can-establish",
+    "communicate-plan-change",
+    "test-safety-net"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "coronary-mark-physiology-clinical-review-2026-12-10",
+      "score": 9.5,
+      "reasoning": "Accepting augmented vasodilation or potential severe hypotension fits Nitrolingual PI §§4.3,4.5,5.1 and prompt."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-mark-intermediate-prepared-581cc1be",
+      "score": 9.3,
+      "reasoning": "The equal-mark forms distinguish product identity and actual dose timing from supply records, then test coordinated plan review or interim safety advice. The physiology rubric now accepts amplified vasodilation as an equivalent explanation of the shared drug effect."
+    }
+  }
+}

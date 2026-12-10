@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "11132bafff7fb5f01f9e26dc3a0ff7f760d1fbcc1074152d4d17d7a5c1c00761",
+  "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+  "verifierId": "codex-sam-written-blind",
+  "runId": "case-quality-sam-written-recheck-blind-2026-12-05-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-10",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "11132bafff7fb5f01f9e26dc3a0ff7f760d1fbcc1074152d4d17d7a5c1c00761",
+    "evidenceSha256": "b492090ddc9e3d0db9c2c2965230d5e895d62bc1bc06b72f6220099969cb521e",
+    "verifierId": "codex-sam-written-blind",
+    "runId": "case-quality-sam-written-recheck-blind-2026-12-05-intermediate",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "coronary-sam-scope-clinical-review-2026-12-10",
+      "score": 9.4,
+      "reasoning": "Evaluates how ingredient and formulation map to roles and actual-use chronology. No blockers."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-05-sam-intermediate-prepared-11132baf",
+      "score": 9.2,
+      "reasoning": "The reconciled lists let students explain why formulation and ingredient checks resolve duplication risk. The alternative form explicitly scopes the actual-use history, and the ensuing documentation and teach-back tasks remain distinct."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A shared nitrate class label does not establish the ingredient, product or clinical role. The short-acting spray and distinct long-acting preparation should be reconciled and listed separately. The spray’s expiry or another concrete suitability check is relevant to reliable access."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The confirmed regimen assigns different roles to the episodic and regular formulations. The exercise distinguishes their use without recommending a change to the confirmed plan."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case reconciles existing therapy and does not ask the learner to assess a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The task concerns formulation, actual administration and documenting the verified plan rather than interactions."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The apparent ceased status and unsigned list should be clarified with the treating team before removing the episode product. The prescriber is involved and confirms the regimen. Sam is not reporting active symptoms in this review, so the supplied facts do not require new emergency referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Takes account of the limits of a generic class label, loss of access to the agreed episodic treatment, verifying supply suitability and confirming which product was actually used relative to symptom onset. Documentation and teach-back serve distinct purposes."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The revised first question now asks why to verify active ingredients and formulation, and the two marks address exactly those reasons without requiring learners to name an unnamed product. The revised actual-use question explicitly asks for product and timing relative to onset. All six independently derived responses fit with the marking guides."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The UQ PHRM2102 public profile covers cardiovascular pharmacology, medicine reconciliation, dispensing and consultation. That supports these independent practice prompts."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the Australian Nitrolingual and Transiderm-Nitro product information, the national medication management plan user guide, Healthdirect angina guidance and the UQ course profile. They support the formulation distinction, expiry check, corroboration of actual use, and retaining separate documented roles."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "take-two-lists-apart",
+    "distinguish-safety-use-during-change",
+    "flag-storage-or-expiry",
+    "explain-amount-used-not-assume",
+    "directly-document-different-uses",
+    "teach-back-prompt"
+  ]
+}
