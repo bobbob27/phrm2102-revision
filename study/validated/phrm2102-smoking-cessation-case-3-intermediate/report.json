@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "e35fc5f6d72beae7ee0e7e500222db521de751d15b344350218435a0daaf17fa",
+  "evidenceSha256": "7c932b66d494df2853dabc0ae7f99db62e4031e0ba019ae9c9f017459552a122",
+  "verifierId": "codex-kai-smoking-cessation-blind",
+  "runId": "case-quality-kai-cessation-blind-2026-12-11-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "e35fc5f6d72beae7ee0e7e500222db521de751d15b344350218435a0daaf17fa",
+    "evidenceSha256": "7c932b66d494df2853dabc0ae7f99db62e4031e0ba019ae9c9f017459552a122",
+    "verifierId": "codex-kai-smoking-cessation-blind",
+    "runId": "case-quality-kai-cessation-blind-2026-12-11-intermediate",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "kai-smoking-clozapine-final-clinical-review-2026-12-11",
+      "score": 9.6,
+      "reasoning": "Source-verified case distinguishes actual tobacco smoke from nicotine replacement, assesses competing sedation contributors promptly, and uses matched protocol-specific sampling and actual dose reports without asserting causation or prescribing changes."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-kai-cessation-intermediate-e35fc5f6",
+      "score": 9.2,
+      "reasoning": "The new antihistamine introduces a genuine alternative or additive explanation after the mechanism question. The equally weighted replays apply the case to symptom review, discharge reconciliation or a change in smoking after discharge."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Cessation-related reduction in CYP1A2 induction can raise clozapine exposure at an unchanged dose. A sedating antihistamine is a competing or additive contributor, so either chronology alone is insufficient to assign the cause. Resuming smoking may lower clozapine exposure."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts address medicine safety, documentation and follow-up in an already established regimen."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise does not ask for a determination of formal contraindication or prescribe a medicine."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes a possible metabolic interaction with stopping smoke exposure and a sedative effect from the additional medicine. It treats prescribed nicotine replacement separately."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The guide requires prompt reporting of new drowsiness to the ward clinician without waiting for a routine level. It leaves diagnosis and treatment decisions to the clinical assessment and gives the community clozapine service a reconciled smoking history at transfer."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The shared story separates unchanged administration from exposure risk. The later antihistamine adds an independent hypothesis, and the replay separates gathering a symptom timeline from escalation. The follow-up documents actual smoking status and supports review if that status changes."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six independent responses match their points. The timeline question accepts any relevant onset, progression or relation to an exposure. The discharge prompt credits separate tobacco and replacement documentation with the available timing rather than requiring a precise calendar date absent from the stem. Both forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile includes pharmacology and medicines management, dispensing, consultation and appropriate referral. These independent exercises apply that scope to smoking status and medicine exposure."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ course profile, Clozaril Australian product information, NSW Health smoking cessation interaction guide, the ACSQHC clozapine guide and Medication Safety Standard, and Queensland Health clozapine guidance. Together they support documenting combustible tobacco separately from nicotine replacement, assessing sedation and establishing actual dose and collection times for monitoring."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "connect-deinduction-to-possible-symptoms",
+    "assess-competing-explanation-for-drowsiness",
+    "request-relevant-symptom-timeline",
+    "avoid-delay-for-a-level",
+    "create-discharge-reconciliation",
+    "plan-reassessment-on-smoking-restart"
+  ]
+}
