@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "f7b2793bb08b256dc26162af71f9d290cb1d1ef30621593682a692b532866106",
+  "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+  "verifierId": "codex-final-blind",
+  "runId": "jordan-blind-advanced-c2c6f21c-e28c-4079-aa17-b98f54d10450",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "f7b2793bb08b256dc26162af71f9d290cb1d1ef30621593682a692b532866106",
+    "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+    "verifierId": "codex-final-blind",
+    "runId": "jordan-blind-advanced-c2c6f21c-e28c-4079-aa17-b98f54d10450",
+    "answers": [
+      {
+        "questionId": "identify-distinct-plan-adjustments",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Sort the severe cravings by the two missed patch days and the one late-lozenge episode. Review practical ways to prevent each exposure problem before interpreting the dose response."
+      },
+      {
+        "questionId": "identify-objective-diary-changes",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Actual application and lozenge timing linked to each trigger, alongside the intensity and duration of the urge, can identify both an exposure gap and a craving during confirmed use."
+      },
+      {
+        "questionId": "interpret-partial-response",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Shorter break cravings and smoke-free breaks support an apparent benefit in that setting. The early-morning pattern remains a separate concern to review."
+      },
+      {
+        "questionId": "choose-matched-outcome-before-attribution",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Comparable break observations over several weeks can show whether the change persists, with actual treatment use and smoking recorded for context."
+      }
+    ]
+  },
+  "checks": {
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Nicotine replacement is part of the adult patient’s agreed cessation plan. The RACGP guide supports the complementary background and breakthrough roles when combination treatment is appropriate."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts address the timing and actual use of an agreed regimen, without requiring a contraindication determination."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts assess complementary therapeutic roles of NRT and make no interaction claim."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers pharmacotherapy, professional communication and support for medicine adherence."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The RACGP Supporting smoking cessation chapters support combination NRT, advance planning for triggers, monitoring actual use and addressing lapses and concerns during follow-up."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A missed patch and late lozenge around a trigger imply different exposure problems. Earlier lozenge use and the change in smoking cue could both contribute to the subsequent observation."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The team can review the unresolved early-shift symptoms and actual overnight patch use. The case leaves product or regimen decisions with the treatment team."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes sustained background support from a targeted behaviour change, apparent improvement from a proven causal effect, and smoke-free breaks from abstinence overall."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blinded selections match. The written guides allow equivalent explanations of the changed cue, separate medication and behavioural supports, overnight exposure and the limit of a setting-specific outcome."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-distinct-plan-adjustments",
+    "interpret-comparison-with-a-changed-trigger",
+    "identify-objective-diary-changes",
+    "explain-two-different-interventions",
+    "interpret-partial-response",
+    "choose-what-to-review-next",
+    "choose-matched-outcome-before-attribution",
+    "avoid-equating-product-benefit-with-general-cessation"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "jordan-smoking-cessation-final-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The RACGP guide supports reviewing actual patch and lozenge timing, managing predictable triggers, checking overnight patch exposure and interpreting follow-up outcomes without attributing benefit to one changed factor."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-jordan-cessation-advanced-f7b2793b",
+      "score": 9.2,
+      "reasoning": "The revised questions distinguish actual exposure from scheduled use, notice the competing effect of a changed location, and connect timed early-shift symptoms to overnight patch exposure. The alternate form examines durability and abstinence using different outcome evidence."
+    }
+  }
+}
