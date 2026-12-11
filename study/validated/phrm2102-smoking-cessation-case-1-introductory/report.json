@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "1d13231813d560f27dffc946f410ca3df9482367fe2404ea64c64e2fd443c34e",
+  "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+  "verifierId": "codex-final-blind",
+  "runId": "jordan-blind-introductory-34cf5c16-d8d1-46a9-9703-470eaa1294e1",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "1d13231813d560f27dffc946f410ca3df9482367fe2404ea64c64e2fd443c34e",
+    "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+    "verifierId": "codex-final-blind",
+    "runId": "jordan-blind-introductory-34cf5c16-d8d1-46a9-9703-470eaa1294e1",
+    "answers": [
+      {
+        "questionId": "choose-craving-role",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A short-acting lozenge supplements background patch use by helping with breakthrough cravings, including the predictable afternoon-break trigger."
+      },
+      {
+        "questionId": "identify-patch-contribution",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Intensity of the ordinary urges between breaks is the closest diary measure of background control during patch wear. A strong trigger-specific urge measures a different pattern."
+      }
+    ]
+  },
+  "checks": {
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Nicotine replacement is part of the adult patient’s agreed cessation plan. The RACGP guide supports the complementary background and breakthrough roles when combination treatment is appropriate."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts address the timing and actual use of an agreed regimen, without requiring a contraindication determination."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts assess complementary therapeutic roles of NRT and make no interaction claim."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers pharmacotherapy, professional communication and support for medicine adherence."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The RACGP Supporting smoking cessation chapters support combination NRT, advance planning for triggers, monitoring actual use and addressing lapses and concerns during follow-up."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A nicotine patch provides steady background nicotine during wear, while a lozenge can help manage breakthrough urges near predictable triggers."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist follows up an existing plan and asks about actual smoking behaviour and timing of cravings before agreeing any change."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The switch in craving intensity across break and between-break periods tests separate treatment roles. Actual smoking behaviour provides a cessation outcome distinct from a craving score."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both blind selections match the keys. The trigger prompt accepts concrete questions about onset, timing or cue. The smoking outcome prompt accepts frequency, smoking days or circumstances."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "choose-craving-role",
+    "check-what-time-means",
+    "identify-patch-contribution",
+    "check-effect-on-quit-goal"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "jordan-smoking-cessation-final-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The RACGP smoking cessation guide supports the complementary roles of the patch and short-acting lozenge, and follow-up of actual smoking behaviour alongside cravings."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-jordan-cessation-introductory-1d132318",
+      "score": 9.2,
+      "reasoning": "The forms separately assess timing support for a predictable craving and measurement of background control and smoking behaviour. The diary choices compare clinically relevant endpoints, and the written rubrics accept concrete equivalent responses."
+    }
+  }
+}

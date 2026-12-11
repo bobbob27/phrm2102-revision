@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "71b57975bc10b19845b990f9b56aebdbef368f7ec146494d3b7b048bb40ee8d0",
+  "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+  "verifierId": "codex-final-blind",
+  "runId": "jordan-intermediate-reattested-e002ba11-9566-450d-81a5-c2e2213da021",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "71b57975bc10b19845b990f9b56aebdbef368f7ec146494d3b7b048bb40ee8d0",
+    "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+    "verifierId": "codex-final-blind",
+    "runId": "jordan-intermediate-reattested-e002ba11-9566-450d-81a5-c2e2213da021",
+    "answers": [
+      {
+        "questionId": "distinguish-trough-from-trigger",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Different actual patch exposure during similar duties supports missed background input as a possible contributor to the persistent urges. The brief break-time spikes were reported during patch use."
+      },
+      {
+        "questionId": "choose-observed-days-for-review",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The two recorded Saturday shifts involved comparable duties and differed in actual patch use. That comparison limits obvious differences in work conditions while remaining observational."
+      }
+    ]
+  },
+  "checks": {
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Nicotine replacement is part of the adult patient’s agreed cessation plan. The RACGP guide supports the complementary background and breakthrough roles when combination treatment is appropriate."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts address the timing and actual use of an agreed regimen, without requiring a contraindication determination."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The prompts assess complementary therapeutic roles of NRT and make no interaction claim."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers pharmacotherapy, professional communication and support for medicine adherence."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The RACGP Supporting smoking cessation chapters support combination NRT, advance planning for triggers, monitoring actual use and addressing lapses and concerns during follow-up."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Observed background urges across comparable shifts can support a possible association with patch use. Brief break-associated urges can persist while a patch is worn."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist responds to a single lapse without abandoning the quit plan and discusses a suitable response with Jordan. The case uses follow-up findings to guide the discussion."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The two observed workdays help compare different actual exposure. A reminder addresses future omission, and the residual trigger-specific pattern can be assessed with a comparable outcome."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both selection keys match. The revised marking point accepts an explanation of how short-acting NRT can target breakthrough cravings during helpful or intended background treatment. The other written criteria credit practical reminders, supportive responses to a lapse and measurable break outcomes."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "distinguish-trough-from-trigger",
+    "fix-recurrent-weekend-omission",
+    "choose-observed-days-for-review",
+    "communicate-single-lapse-without-failure-label",
+    "justify-exposure-specific-next-step",
+    "choose-result-for-the-next-review"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "jordan-smoking-cessation-breakthrough-mark-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "Widening credit to correct background-versus-breakthrough rationale fits RACGP Chapter 2 combination and does not require parroting observations."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-jordan-cessation-intermediate-71b57975",
+      "score": 9.3,
+      "reasoning": "The two forms distinguish work conditions and actual patch exposure, then apply follow-up to breakthrough cravings or measurement. The revised written criterion credits an explanation of the short-acting option’s role when background treatment is helpful or used as intended, without requiring a particular description of the preceding improvement."
+    }
+  }
+}

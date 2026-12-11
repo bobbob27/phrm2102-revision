@@ -315,6 +315,27 @@
     "reportSha256": "df0237572eb744301a97ff79a297e104005d09c094ee67ebbf4f77d15dcd390a"
   },
   {
+    "id": "phrm2102-smoking-cessation-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "f7b2793bb08b256dc26162af71f9d290cb1d1ef30621593682a692b532866106",
+    "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+    "reportSha256": "0869fe709407ddc680b7c353122f9d9a0b621dc5f57a6555fce7acc0fb80c089"
+  },
+  {
+    "id": "phrm2102-smoking-cessation-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "71b57975bc10b19845b990f9b56aebdbef368f7ec146494d3b7b048bb40ee8d0",
+    "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+    "reportSha256": "450ed604dbad48f826120f323caf25788a088638d2a7eb192b25f1ec388d5b01"
+  },
+  {
+    "id": "phrm2102-smoking-cessation-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "1d13231813d560f27dffc946f410ca3df9482367fe2404ea64c64e2fd443c34e",
+    "evidenceSha256": "d8933b81af869206581276a629a8acd4e3de83ab0f7387b7d25e90bdd2ced335",
+    "reportSha256": "ba3fbfa99603d8507f3b9aaa15408f3929e3f7f2c1c37fdd77b7b549ff783433"
+  },
+  {
     "id": "phrm3101-antibacterials-case-1-advanced",
     "revision": 1,
     "caseSha256": "af225bc295ca5f274b45d61ee853be1114d33bc5808baeeb490884c37559b908",
