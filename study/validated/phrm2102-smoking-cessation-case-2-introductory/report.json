@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "d3e2665a4c6e4348fedd18103e80b887c43507e84489dcae4f89187ed523c4d0",
+  "evidenceSha256": "0200d590047ea2a8dc1cf7061b70e971433e6ced66d7a2694198e82ca778261f",
+  "verifierId": "codex-final-blind",
+  "runId": "taylor-blind-introductory-86f3b0a6-0f4d-480a-a7fc-ebd649f99545",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "d3e2665a4c6e4348fedd18103e80b887c43507e84489dcae4f89187ed523c4d0",
+    "evidenceSha256": "0200d590047ea2a8dc1cf7061b70e971433e6ced66d7a2694198e82ca778261f",
+    "verifierId": "codex-final-blind",
+    "runId": "taylor-blind-introductory-86f3b0a6-0f4d-480a-a7fc-ebd649f99545",
+    "answers": [
+      {
+        "questionId": "find-generic-zyban",
+        "choices": [
+          [
+            "bupropion"
+          ]
+        ],
+        "reasoning": "The Australian Zyban SR product information identifies bupropion hydrochloride as its active ingredient. The catalogue lists the generic medicine bupropion."
+      },
+      {
+        "questionId": "identify-relevant-health-record",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Zyban SR is contraindicated in people with a current seizure disorder or any history of seizures. Taylor’s documented epilepsy is the relevant history."
+      },
+      {
+        "questionId": "recognise-role-of-previous-product",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Taylor reports a benefit from gum when used, with an access barrier during the relevant shifts. The previous attempt cannot measure what would happen with reliable access at the relevant time."
+      },
+      {
+        "questionId": "choose-plausible-support-at-break",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Ask directly what would make support available when a craving arises on shift. This addresses the specific workplace access problem in the scenario."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Zyban SR contains bupropion hydrochloride. The documented seizure disorder makes it contraindicated. Taylor’s reported benefit from gum is compatible with a practical barrier when the gum was unavailable."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The scenario uses medicines in the context of an adult quit attempt and asks the pharmacist to assess suitability."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The Australian Zyban SR Product Information lists a current seizure disorder or any seizure history as a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No concurrent medicine interaction is required for the introductory choices."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The case supports reviewing current options with Taylor and the treating team after identifying the documented contraindication and the work-shift barrier."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The earlier quit attempt supplies information about both reported gum relief and inconsistent access. The follow-up question addresses practical support during a craving."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blind answers match the keys. The options distinguish the relevant health history, actual exposure and the barriers that made quitting difficult."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers pharmacology, clinical communication, adherence and medicine reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Zyban SR Product Information confirms the active ingredient and seizure contraindication. The RACGP smoking cessation guide supports practical planning and review of quit-attempt barriers."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "find-generic-zyban",
+    "identify-relevant-health-record",
+    "recognise-role-of-previous-product",
+    "choose-plausible-support-at-break"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "taylor-smoking-cessation-final-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The materials distinguish reported gum relief from consistent access, preserve separate bupropion contraindication and varenicline precautions, use updated renal evidence and assess nausea without assigning a cause. The prescriber reviews the reported dosing discrepancy promptly."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-taylor-cessation-introductory-d3e2665a",
+      "score": 9.2,
+      "reasoning": "The forms assess product identification and a case-specific contraindication, or interpretation of past gum use followed by a distinct decision about practical access during shifts. The revised options compare plausible histories and outcomes."
+    }
+  }
+}

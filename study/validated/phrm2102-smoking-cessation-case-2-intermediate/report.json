@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "ecb85e3b7da1e18a55a5084478dca92ada80b552b273c163ebab7990f8447c77",
+  "evidenceSha256": "0200d590047ea2a8dc1cf7061b70e971433e6ced66d7a2694198e82ca778261f",
+  "verifierId": "codex-final-blind",
+  "runId": "taylor-blind-intermediate-b1a8e346-322e-416d-b3be-86437e36aa8e",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "ecb85e3b7da1e18a55a5084478dca92ada80b552b273c163ebab7990f8447c77",
+    "evidenceSha256": "0200d590047ea2a8dc1cf7061b70e971433e6ced66d7a2694198e82ca778261f",
+    "verifierId": "codex-final-blind",
+    "runId": "taylor-blind-intermediate-b1a8e346-322e-416d-b3be-86437e36aa8e",
+    "answers": [
+      {
+        "questionId": "compare-seizure-contraindication",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A seizure history contraindicates bupropion regardless of how long since the last seizure. Varenicline has a separate seizure caution and renal instructions, which require an individual prescriber review."
+      },
+      {
+        "questionId": "identify-measure-for-renal-dosing",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The varenicline product information uses estimated creatinine clearance to define renal categories. Current clearance and clinical stability support interpretation of the estimate."
+      },
+      {
+        "questionId": "identify-unverified-renal-assumption",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A note relying on last year’s result does not verify current kidney function. Establish the latest assessment and which result informed the dosing plan."
+      },
+      {
+        "questionId": "choose-other-contribution-to-suitability",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Short-notice shift changes interfered with the quit plan. Check what was workable and what support can be available when breaks change."
+      },
+      {
+        "questionId": "interpret-result-within-labelled-advice",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A current stable creatinine clearance of 24 mL/min falls in the product’s severe renal impairment range. If varenicline is selected, apply that product-specific advice."
+      },
+      {
+        "questionId": "update-safety-record-before-supply",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Document the current dated result and seek explicit confirmation that the intended directions account for it before supplying under the outdated draft."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Estimated creatinine clearance of 24 mL/min falls within the severe renal impairment range in the Australian Pharmacor Varenicline Product Information. The dated result and current stability are relevant before applying its guidance."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Varenicline is considered for adult smoking cessation, with the verified renal status and clinical history informing individual suitability."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "Bupropion remains contraindicated with a seizure history. Varenicline has a seizure precaution and renal dosing advice."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The scenario assesses medicine-specific precautions without asserting a drug interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The updated clearance is documented and the prescriber verifies the intended directions before supply. The pharmacist also checks which cessation strategies can work on unpredictable shifts."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "An old estimate may inform a trend. An assertion based on it cannot establish current clearance or justify directions that have not been checked against the new result."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "The six blinded selections match the keys. The clinical distinctions between bupropion and varenicline and the actual work-related barrier are explicit."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers pharmacology, clinical communication, adherence and medicine reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Zyban SR and Pharmacor Varenicline Product Information support the seizure and renal distinctions. The RACGP guide and ACSQHC Medication Safety Standard support behavioural review and verification of the current instructions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "compare-seizure-contraindication",
+    "identify-measure-for-renal-dosing",
+    "identify-unverified-renal-assumption",
+    "choose-other-contribution-to-suitability",
+    "interpret-result-within-labelled-advice",
+    "update-safety-record-before-supply"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "taylor-smoking-cessation-final-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The materials distinguish reported gum relief from consistent access, preserve separate bupropion contraindication and varenicline precautions, use updated renal evidence and assess nausea without assigning a cause. The prescriber reviews the reported dosing discrepancy promptly."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-taylor-cessation-intermediate-ecb85e3b",
+      "score": 9.1,
+      "reasoning": "The forms distinguish drug-specific safety assessment from an unsupported renal statement and a documented practical barrier. The new clearance informs a labelled renal assessment or a distinct instruction-verification step before supply."
+    }
+  }
+}
