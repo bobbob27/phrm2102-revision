@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "a913006e4833db8cbac1eff3f56b78a844b977dc6bfa3ec874c44bb849e8ee62",
+  "evidenceSha256": "7c932b66d494df2853dabc0ae7f99db62e4031e0ba019ae9c9f017459552a122",
+  "verifierId": "codex-kai-smoking-cessation-blind",
+  "runId": "case-quality-kai-cessation-blind-2026-12-11-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "a913006e4833db8cbac1eff3f56b78a844b977dc6bfa3ec874c44bb849e8ee62",
+    "evidenceSha256": "7c932b66d494df2853dabc0ae7f99db62e4031e0ba019ae9c9f017459552a122",
+    "verifierId": "codex-kai-smoking-cessation-blind",
+    "runId": "case-quality-kai-cessation-blind-2026-12-11-advanced",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "kai-smoking-clozapine-final-clinical-review-2026-12-11",
+      "score": 9.6,
+      "reasoning": "Source-verified case distinguishes actual tobacco smoke from nicotine replacement, assesses competing sedation contributors promptly, and uses matched protocol-specific sampling and actual dose reports without asserting causation or prescribing changes."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-kai-cessation-advanced-a913006e",
+      "score": 9.3,
+      "reasoning": "The forms distinguish sampling interval from actual dose exposure and then interpret matched results across a reported change in smoking. The corrected language keeps the questions and model answer consistent with the twelve-hour protocol."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "A two-hour post-dose concentration and a twelve-hour protocol sample cannot by themselves quantify the effect of smoke cessation. An omitted dose also breaks comparability if the collection clock time stays the same. The lower matched-interval result after reported smoking restart is consistent with smoke induction but does not establish a single cause."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise interprets existing monitoring, exposure and follow-up rather than choosing a medicine or dose."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case does not ask about a formal contraindication."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The model recognises that stopping smoke may raise clozapine exposure and restarting may lower it. It does not attribute either observation uniquely to a change in exposure without checking sample context, actual use and other influences."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "New drowsiness is already being clinically assessed and remains relevant even when laboratory results cannot be directly compared. Specialist oversight continues for comparable monitoring and any later treatment decisions. The guide asks Kai to involve that service promptly if smoking changes."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Applies the specific twelve-hour protocol and checks actual timing of both dosing and sampling. It treats omitted use as different exposure, preserves distinct historical and current smoking periods and avoids dose decisions from a single result."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight independent responses align. Actual doses and collection times establish the monitoring context, and recent omissions affect either elapsed time or exposure. The date of the reported restart can be recorded with the known timing or uncertainty. The final question credits any appropriate clinical or actual-use factor beyond the number. Both forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile includes pharmacology and medicines management, dispensing, consultation and appropriate referral. These independent exercises apply that scope to smoking status and medicine exposure."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ course profile, Clozaril Australian product information, NSW Health smoking cessation interaction guide, the ACSQHC clozapine guide and Medication Safety Standard, and Queensland Health clozapine guidance. Together they support documenting combustible tobacco separately from nicotine replacement, assessing sedation and establishing actual dose and collection times for monitoring."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-noncomparable-levels",
+    "prioritise-clinical-risk-despite-limitations",
+    "choose-verifications-for-next-result",
+    "interpret-missing-dose-before-comparable-test",
+    "attribute-lower-level-cautiously",
+    "safety-plan-for-future-changes",
+    "resolve-outdated-smoking-record",
+    "avoid-medicine-change-from-one-number"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "a50b626fecd8aacedc9960dc52e1cbf66a05bf45ecff1965805d53a9df2e5c99",
+  "evidenceSha256": "7c932b66d494df2853dabc0ae7f99db62e4031e0ba019ae9c9f017459552a122",
+  "verifierId": "codex-kai-smoking-cessation-blind",
+  "runId": "case-quality-kai-cessation-blind-2026-12-11-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "a50b626fecd8aacedc9960dc52e1cbf66a05bf45ecff1965805d53a9df2e5c99",
+    "evidenceSha256": "7c932b66d494df2853dabc0ae7f99db62e4031e0ba019ae9c9f017459552a122",
+    "verifierId": "codex-kai-smoking-cessation-blind",
+    "runId": "case-quality-kai-cessation-blind-2026-12-11-introductory",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "kai-smoking-clozapine-final-clinical-review-2026-12-11",
+      "score": 9.6,
+      "reasoning": "Source-verified case distinguishes actual tobacco smoke from nicotine replacement, assesses competing sedation contributors promptly, and uses matched protocol-specific sampling and actual dose reports without asserting causation or prescribing changes."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-kai-cessation-introductory-a50b626f",
+      "score": 9.2,
+      "reasoning": "The forms apply a case-specific exposure distinction and a conflicting account of last use. The revised rubric gives full credit for any equivalent question about when Kai last smoked."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Stopping combustible cigarette smoke can reduce CYP1A2 induction and increase clozapine exposure despite an unchanged prescribed dose. Standard nicotine replacement does not maintain the induction associated with tobacco smoke."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercises concern management of a documented medicine and exposure history. They do not ask learners to diagnose a psychiatric condition or choose a medicine."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "There is no question about initiating treatment or identifying a formal contraindication."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The relevant interaction is with exposure to combustible tobacco smoke. The questions and marking guides distinguish this from prescribed replacement."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Kai is already under specialist inpatient care. Reporting smoking changes or an unresolved last-cigarette timeline to that team supports appropriate reassessment. The scenario gives no new symptom that establishes a separate urgent referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates the actual cigarette history from nicotine replacement, actual exposure from prescribed dose, and a conflicting record from an agreed history. It asks for the patient’s role in keeping the team informed of changes."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four independent responses fit the marking points. The last-cigarette prompt accepts equivalent questions about the actual day or approximate time and does not require the learner to choose one of the conflicting records. Both forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile includes pharmacology and medicines management, dispensing, consultation and appropriate referral. These independent exercises apply that scope to smoking status and medicine exposure."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ course profile, Clozaril Australian product information, NSW Health smoking cessation interaction guide, the ACSQHC clozapine guide and Medication Safety Standard, and Queensland Health clozapine guidance. Together they support documenting combustible tobacco separately from nicotine replacement, assessing sedation and establishing actual dose and collection times for monitoring."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "identify-exposure-that-changed",
+    "interpret-unchanged-dose",
+    "ask-for-date-of-last-cigarette",
+    "explain-relevant-follow-up"
+  ]
+}
