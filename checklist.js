@@ -384,7 +384,7 @@ function refreshProgress() {
     area.count.textContent = completed + '/' + area.entries.size + ' · ' + percentage(completed, area.entries.size) + '%';
   }
   applyFilters();
-  updateMedicinePicker();
+  refreshStudyProgress();
 }
 
 function productReference(medicine) {
@@ -597,40 +597,25 @@ function chooseMedicine(medicine, remember = true) {
   if (!byId('medications').hidden) updateShareLink(medicine ? '#medicine/' + medicine.id : '#medications');
 }
 
-function updateMedicinePicker(keepCurrent = true) {
+function filterMedicines(preferred, remember = true) {
   const query = byId('medicine-search').value;
   const category = classEntries.get(byId('medicine-class').value);
-  const progress = byId('medicine-progress-filter').value;
   availableMedicines = sortedMedicines.filter((medicine) =>
     (!category || medicine.classes.has(category)) &&
-    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')) &&
-    (progress === 'all' || (keepCurrent && medicine === selectedMedicine) ||
-     isMastered(medicine) === (progress === 'done')));
+    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')));
   const picker = byId('medicine-select');
-  const previous = picker.value;
   picker.replaceChildren(...availableMedicines.map((item) => new Option(item.title, item.id)));
   picker.disabled = !availableMedicines.length;
-  picker.value = previous;
-  refreshStudyProgress();
-}
-
-function filterMedicines(preferred, remember = true) {
-  updateMedicinePicker(false);
   chooseMedicine(availableMedicines.includes(preferred) ? preferred : availableMedicines[0], remember);
   refreshStudyProgress();
 }
 
-byId('medicine-select').addEventListener('change', () => {
-  chooseMedicine(medicines.get(byId('medicine-select').value));
-  updateMedicinePicker();
-});
+byId('medicine-select').addEventListener('change', () => chooseMedicine(medicines.get(byId('medicine-select').value)));
 byId('medicine-search').addEventListener('input', () => filterMedicines(selectedMedicine));
 byId('medicine-class').addEventListener('change', () => filterMedicines(selectedMedicine));
-byId('medicine-progress-filter').addEventListener('change', () => filterMedicines(selectedMedicine));
 function clearMedicineFilters() {
   byId('medicine-search').value = '';
   byId('medicine-class').value = '';
-  byId('medicine-progress-filter').value = 'all';
 }
 byId('clear-medicine-filters').addEventListener('click', () => {
   clearMedicineFilters();
@@ -652,7 +637,6 @@ byId('toggle-answers').addEventListener('click', () => {
 function moveToMedicine(medicine) {
   if (!medicine) return;
   chooseMedicine(medicine);
-  updateMedicinePicker();
   focusRevisionHeading('medicine-title');
 }
 byId('previous-medicine').addEventListener('click', () => moveToMedicine(availableMedicines[availableMedicines.indexOf(selectedMedicine) - 1]));
