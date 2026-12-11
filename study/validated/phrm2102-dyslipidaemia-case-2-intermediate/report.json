@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "40a9f491787a9e35fa8d9d30f2c99dd3e350da344f41952cd03f9ed2b1f8e81d",
+  "evidenceSha256": "6b39bb2594ba6db312ee173fc7561a922f652386eb41a27490c1ecd235d507ad",
+  "verifierId": "codex-final-blind",
+  "runId": "casey-blind-intermediate-63831a1e-1a50-48e5-a319-a2880d34ed0a",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "40a9f491787a9e35fa8d9d30f2c99dd3e350da344f41952cd03f9ed2b1f8e81d",
+    "evidenceSha256": "6b39bb2594ba6db312ee173fc7561a922f652386eb41a27490c1ecd235d507ad",
+    "verifierId": "codex-final-blind",
+    "runId": "casey-blind-intermediate-63831a1e-1a50-48e5-a319-a2880d34ed0a",
+    "answers": [
+      {
+        "questionId": "interpret-absolute-and-proportional-response",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The reduction is (3.6 – 1.7) divided by 3.6, about 52.8%, while the measured LDL of 1.7 mmol/L exceeds the initial absolute target of under 1.4 mmol/L."
+      },
+      {
+        "questionId": "identify-baseline-for-added-effect",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "An LDL measurement during verified consistent statin use and before the new medicine provides the closest baseline for the period in which ezetimibe is added."
+      },
+      {
+        "questionId": "identify-use-before-attribution",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Verify the actual dates of use of each dose relative to the 21 July blood draw. Prescribing, dispensing and availability dates do not establish actual exposure."
+      },
+      {
+        "questionId": "interpret-blood-draw-after-dose-change",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The measured result remains reportable. A draw one day after the first lower dose is too early to establish the settled LDL response to that dose. The ACS guideline recommends reassessing 4–6 weeks after therapy initiation or intensification."
+      },
+      {
+        "questionId": "correct-add-on-instruction",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The signed plan retains the tolerated statin and adds ezetimibe. A single current written set of directions can explain both products and which pack supplies each one."
+      },
+      {
+        "questionId": "verify-combined-regimen-through-teach-back",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "An open request to show or describe the usual regimen checks how Casey intends to use both packs. Recalling the visit or identifying the newest box does not establish that plan."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The first LDL change is approximately 53% and remains above the initial absolute target of under 1.4 mmol/L. One day after the dose change is too early to judge the settled response, although the measured LDL remains valid."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The add-on is appropriate to discuss once the tolerated statin regimen and the remaining gap are confirmed. The signed plan uses ezetimibe alongside the original statin."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise assesses the indicated treatment or response to it. No present contraindication is described or tested."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address the roles and use of combination therapy. No medicine interaction claim is made."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist verifies the timeline with Casey and the prescriber and aligns the instructions with the confirmed plan. The treatment change remains a clinician decision."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes the untreated baseline for the proportional target from the verified pre-addition LDL for measuring subsequent change. Actual dose timing explains what the initial specimen can support. Teach-back checks intended use of both products."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six blinded selections match the keys. The comparison dates, LDL target pair, signed plan and teach-back options support one defensible answer to each question."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile covers cardiovascular pharmacotherapy, professional communication and medicine reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian ACS guideline sets the paired LDL goals and recommends reassessment 4–6 weeks after initiating or intensifying treatment. The ACSQHC Medication Safety Standard supports reconciling actual use and supplying current directions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-absolute-and-proportional-response",
+    "identify-baseline-for-added-effect",
+    "identify-use-before-attribution",
+    "interpret-blood-draw-after-dose-change",
+    "correct-add-on-instruction",
+    "verify-combined-regimen-through-teach-back"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "casey-dyslipidaemia-final-prepared-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The 3.6 to 1.7 mmol/L change is about 53%, leaving LDL above the initial absolute target. The dated specimen, tolerated dose, verified exposure, and add-on instructions agree with the Australian guidance."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-casey-lipids-intermediate-40a9f491",
+      "score": 9,
+      "reasoning": "The first form distinguishes a proportional fall, an unmet absolute target, and the appropriate pre-add-on comparator. The other form uses an administration date and a specimen date to assess what the result represents, then tests how to confirm understanding of the new combined plan."
+    }
+  }
+}
