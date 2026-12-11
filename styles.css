@@ -295,10 +295,11 @@ select { padding-right: .7rem; }
   .group-count { font-size: .76rem; }
   .revision-layout { grid-template-columns: 1fr; }
   .medicine-picker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .25rem .5rem; }
-  .medicine-picker h2, .medicine-picker [for="medicine-search"], #medicine-search { grid-column: 1 / -1; }
+  .medicine-picker h2, .medicine-picker [for="medicine-search"], #medicine-search,
+  .medicine-picker [for="medicine-topic"], #medicine-topic { grid-column: 1 / -1; }
   .medicine-picker h2, .medicine-picker label { margin: 0; }
-  .medicine-picker [for="medicine-class"] { grid-row: 4; grid-column: 1; }
-  .medicine-picker [for="medicine-select"] { grid-row: 4; grid-column: 2; }
+  .medicine-picker [for="medicine-class"] { grid-row: 6; grid-column: 1; }
+  .medicine-picker [for="medicine-select"] { grid-row: 6; grid-column: 2; }
   .study-header { flex-wrap: wrap; }
   .study-header-actions { justify-content: flex-start; }
   .compare-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }

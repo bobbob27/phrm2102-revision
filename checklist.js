@@ -262,7 +262,7 @@ for (const [index, area] of areas.entries()) {
     group.rows = group.drugs.map((medicine) => {
       const item = node('li', 'medicine-row');
       const link = node('a', '', medicine.title);
-      link.href = '#medicine/' + medicine.id;
+      link.href = medicineHref(medicine, area.id, group.entry.id);
       link.addEventListener('click', () => {
         if (location.hash === link.hash) applyRoute(true);
       });
@@ -587,6 +587,18 @@ function refreshStudyProgress() {
 }
 
 for (const entry of sortedClasses) byId('medicine-class').add(new Option(entry.title, entry.id));
+for (const area of areas) byId('medicine-topic').add(new Option(area.title, area.id));
+
+function medicineHref(medicine, topic, category) {
+  const context = new URLSearchParams();
+  if (topic) context.set('topic', topic);
+  if (category) context.set('class', category);
+  return '#medicine/' + medicine.id + (context.size ? '?' + context : '');
+}
+
+function currentMedicineHref(medicine) {
+  return medicine ? medicineHref(medicine, byId('medicine-topic').value, byId('medicine-class').value) : '#medications';
+}
 
 function chooseMedicine(medicine, remember = true) {
   if (medicine && remember && state.last !== medicine.id) {
@@ -594,14 +606,17 @@ function chooseMedicine(medicine, remember = true) {
   }
   if (medicine) byId('medicine-select').value = medicine.id;
   if (selectedMedicine !== medicine) renderStudy(medicine);
-  if (!byId('medications').hidden) updateShareLink(medicine ? '#medicine/' + medicine.id : '#medications');
+  if (!byId('medications').hidden) updateShareLink(currentMedicineHref(medicine));
 }
 
 function filterMedicines(preferred, remember = true) {
   const query = byId('medicine-search').value;
   const category = classEntries.get(byId('medicine-class').value);
+  const topic = areas.find(({ id }) => id === byId('medicine-topic').value);
+  const topicMedicines = topic && new Set(topic.groups.filter(({ entry }) => !category || entry === category)
+    .flatMap(({ drugs }) => drugs));
   availableMedicines = sortedMedicines.filter((medicine) =>
-    (!category || medicine.classes.has(category)) &&
+    (topicMedicines ? topicMedicines.has(medicine) : !category || medicine.classes.has(category)) &&
     matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')));
   const picker = byId('medicine-select');
   picker.replaceChildren(...availableMedicines.map((item) => new Option(item.title, item.id)));
@@ -613,9 +628,11 @@ function filterMedicines(preferred, remember = true) {
 byId('medicine-select').addEventListener('change', () => chooseMedicine(medicines.get(byId('medicine-select').value)));
 byId('medicine-search').addEventListener('input', () => filterMedicines(selectedMedicine));
 byId('medicine-class').addEventListener('change', () => filterMedicines(selectedMedicine));
+byId('medicine-topic').addEventListener('change', () => filterMedicines(selectedMedicine));
 function clearMedicineFilters() {
   byId('medicine-search').value = '';
   byId('medicine-class').value = '';
+  byId('medicine-topic').value = '';
 }
 byId('clear-medicine-filters').addEventListener('click', () => {
   clearMedicineFilters();
@@ -679,7 +696,7 @@ function applyRoute(focus = false) {
     updateShareLink(heading === 'process-title' ? location.hash : '#processes');
     return;
   }
-  updateShareLink(medicationView && selectedMedicine ? '#medicine/' + selectedMedicine.id : location.hash);
+  updateShareLink(medicationView && selectedMedicine ? currentMedicineHref(selectedMedicine) : location.hash);
   byId('skip-to-content').hash = medicationView ? 'medications-title' : 'checklist-title';
   if (sourceLink) {
     focusProcessDestination(sourceLink, 'nearest');
@@ -693,11 +710,18 @@ function applyRoute(focus = false) {
     } else if (focus) focusProcessDestination(byId('checklist-title'));
     return;
   }
-  const linked = medicines.get(path.slice('medicine/'.length));
   const medicineLink = path.startsWith('medicine/');
+  const [medicineId, context] = path.slice('medicine/'.length).split('?');
+  const linked = medicineLink ? medicines.get(medicineId) : undefined;
   byId('missing-medicine').hidden = !medicineLink || Boolean(linked);
   if (medicineLink) {
     clearMedicineFilters();
+    const filters = new URLSearchParams(context);
+    const topic = areas.find(({ id, entries }) => id === filters.get('topic') && entries.has(linked));
+    const category = classEntries.get(filters.get('class'));
+    if (topic) byId('medicine-topic').value = topic.id;
+    if (linked?.classes.has(category) && (!topic || topic.groups.some(({ entry, drugs }) =>
+      entry === category && drugs.includes(linked)))) byId('medicine-class').value = category.id;
     if (compareTarget) {
       compareTarget = '';
       renderCompareChoices();
