@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "4a8e7c51d895d72dcb0aba8ae384f97200424b4e8dc334877d9bc640d4fb9ad8",
+  "evidenceSha256": "0200d590047ea2a8dc1cf7061b70e971433e6ced66d7a2694198e82ca778261f",
+  "verifierId": "codex-final-blind",
+  "runId": "taylor-blind-advanced-2aef21ac-aa49-4715-aa7d-7eb290ce628f",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "4a8e7c51d895d72dcb0aba8ae384f97200424b4e8dc334877d9bc640d4fb9ad8",
+    "evidenceSha256": "0200d590047ea2a8dc1cf7061b70e971433e6ced66d7a2694198e82ca778261f",
+    "verifierId": "codex-final-blind",
+    "runId": "taylor-blind-advanced-2aef21ac-aa49-4715-aa7d-7eb290ce628f",
+    "answers": [
+      {
+        "questionId": "choose-current-renal-interpretation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Use the verified latest stable clearance of 24 mL/min to assess the product instructions for severe renal impairment and confirm the amended draft with the prescriber."
+      },
+      {
+        "questionId": "separate-renal-exposure-from-seizure-risk",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Renal impairment can increase varenicline exposure, and varenicline also carries a precaution for people with a seizure history. The history independently contraindicates bupropion."
+      },
+      {
+        "questionId": "interpret-risk-with-no-current-seizure",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "Controlled epilepsy still belongs in the prescriber assessment. The medicines have different seizure-related labelling, and other appropriate cessation supports can be considered."
+      },
+      {
+        "questionId": "check-what-makes-dated-plan-unsafe",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "To establish that the draft uses the new result, confirm the revised instructions and the clearance or renal category used to select them."
+      },
+      {
+        "questionId": "distinguish-tolerability-from-treatment-goal",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Report and assess the possible adverse effect with its chronology and impact. Fewer cigarettes before the quit date are a separate measure of progress."
+      },
+      {
+        "questionId": "use-symptom-chronology-before-review",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Nausea on a morning without iron weakens attribution of every episode to iron taken that same morning. The observation cannot isolate the contribution of either medicine."
+      },
+      {
+        "questionId": "test-improved-outcome-before-stop",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Reduced smoking can indicate progress before the quit date. Confirm current use and review the staged plan with Taylor."
+      },
+      {
+        "questionId": "avoid-unverified-regimen-change",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "A prompt handover should include what Taylor actually took and when, the verified intended plan and the timing of symptoms. The old printout alone does not establish actual dosing."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The latest stable clearance informs the severe renal impairment instructions. Seizure history separately informs varenicline caution and the bupropion contraindication. Nausea is recognised with varenicline, and the chronology does not establish its cause in this case."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The verified specialist plan considers renal status and seizure history for adult smoking cessation. The reduction in cigarettes informs review of progress toward the planned quit date."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The bupropion contraindication still applies after a seizure-free period. The varenicline Product Information separately recommends caution in people with a seizure history."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The iron and varenicline histories raise possible competing explanations for nausea. The case does not claim a specific interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist promptly reports the older higher-dose use, the verified regimen and symptom timeline to the prescriber for individual assessment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The current renal value and the instructions based on it are distinct records. The Friday episode weakens a single same-morning iron explanation and leaves other possibilities open. Separate review tracks tolerability, cessation progress and actual dosing."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight independent choices match. The options distinguish actual use from the intended plan, risk from causation and lower cigarette consumption from abstinence."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers pharmacology, clinical communication, adherence and medicine reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Zyban SR and Pharmacor Varenicline Product Information support the verified label claims. The RACGP guide supports quit follow-up, and the ACSQHC Medication Safety Standard supports reconciliation and communication of actual dosing."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "choose-current-renal-interpretation",
+    "separate-renal-exposure-from-seizure-risk",
+    "interpret-risk-with-no-current-seizure",
+    "check-what-makes-dated-plan-unsafe",
+    "distinguish-tolerability-from-treatment-goal",
+    "use-symptom-chronology-before-review",
+    "test-improved-outcome-before-stop",
+    "avoid-unverified-regimen-change"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "taylor-smoking-cessation-final-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The materials distinguish reported gum relief from consistent access, preserve separate bupropion contraindication and varenicline precautions, use updated renal evidence and assess nausea without assigning a cause. The prescriber reviews the reported dosing discrepancy promptly."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-taylor-cessation-advanced-4a8e7c51",
+      "score": 9.2,
+      "reasoning": "Case-specific dates and observations test how to use a current renal assessment, weigh competing explanations for nausea, and distinguish progress toward quitting from a dosing error requiring a prompt handover."
+    }
+  }
+}
