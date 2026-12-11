@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "8f0283810ded325a4fecd01f58eaae7155a54849aa553d405645617fb2089d16",
+  "evidenceSha256": "d6fd586e92dd663196c80dda36f75bf1f564096fd806a2c65bb1f7e3b5d629f1",
+  "verifierId": "codex-rowan-dyslipidaemia-blind",
+  "runId": "case-quality-rowan-dyslipidaemia-blind-2026-12-11-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "8f0283810ded325a4fecd01f58eaae7155a54849aa553d405645617fb2089d16",
+    "evidenceSha256": "d6fd586e92dd663196c80dda36f75bf1f564096fd806a2c65bb1f7e3b5d629f1",
+    "verifierId": "codex-rowan-dyslipidaemia-blind",
+    "runId": "case-quality-rowan-dyslipidaemia-blind-2026-12-11-advanced",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "rowan-familial-hypercholesterolaemia-revised-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The references support targeted familial testing and independently assessing the sibling’s elevated LDL. The relative fall is 40.7%, and a discussion about ezetimibe alongside the tolerated statin fits the documented goal."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-rowan-advanced-8f028381",
+      "score": 9.3,
+      "reasoning": "The forms distinguish clinically determined risk, targeted family testing and independent assessment of a relative’s elevated LDL. The follow-up asks for calculation against a documented goal or appraisal of an unsuitable baseline and a dose-specific tolerance label, with aligned rubrics."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Confirmed familial hypercholesterolaemia determines clinically high cardiovascular risk. A negative targeted result concerns the particular family variant, and elevated LDL in the sibling still warrants individual assessment. The verified LDL change from 5.4 to 3.2 mmol/L is about 41%, less than the recorded minimum 50% goal."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The documented insufficient response at the highest tolerated statin dose makes a specialist discussion of adding ezetimibe consistent with the cited product information. The guide preserves the benefit of continued tolerated statin use."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "Difficulty tolerating a higher dose does not by itself invalidate the currently tolerated dose. Management and possible add-on therapy remain under the specialist’s direction."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "A complementary lipid-lowering action is assessed, without a question about a harmful medicine interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Rowan is followed by a lipid specialist and the biological adult sibling has appropriate counselling and targeted testing. The guide preserves assessment of the sibling’s elevated LDL independently of the known-variant result. The case gives no acute referral trigger."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Uses clinically determined risk, targeted family testing and independent biochemical assessment, then applies a verified untreated denominator and a patient-specific documented goal. It distinguishes dose-specific intolerance from inability to take any statin."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight blind responses fit the guides. About 41% is the correct relative reduction, with 40.7% or ordinary rounding acceptable. The add-on question accepts retaining an effective tolerated statin and lowering LDL further through a complementary medicine. The contemporaneous findings disclose the calculation inputs and the written forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular disease, pharmacology and medicines management. These independent prompts apply that scope to dyslipidaemia."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Verified the exact RACGP PDFs in clean Chrome and reopened the UQ profile, Australian cardiovascular risk guideline, Ezetrol Australian product information and Australian genetic testing guidance. The sources support clinically determined risk, targeted testing, ongoing assessment of raised LDL and complementary LDL lowering."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "compare-clinical-risk-and-calculator",
+    "explain-targeted-cascade-testing",
+    "interpret-family-variant-result",
+    "separate-phenotype-from-targeted-result",
+    "calculate-progress-using-verified-baseline",
+    "explain-next-lipid-review",
+    "evaluate-substituted-comparator",
+    "differentiate-partial-tolerance-from-complete-intolerance"
+  ]
+}

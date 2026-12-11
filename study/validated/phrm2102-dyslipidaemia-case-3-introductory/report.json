@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "73281cd3e5204c15d9903dd7e3a70463d1b89c07799fa2cf00b32cc7d7a9e8f9",
+  "evidenceSha256": "8f1c0d803fe6ee2d0eb56a60853767e212146124cba4f4e0b88c3c6fdd6598ac",
+  "verifierId": "codex-rowan-dyslipidaemia-blind",
+  "runId": "case-quality-rowan-dyslipidaemia-blind-2026-12-11-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "73281cd3e5204c15d9903dd7e3a70463d1b89c07799fa2cf00b32cc7d7a9e8f9",
+    "evidenceSha256": "8f1c0d803fe6ee2d0eb56a60853767e212146124cba4f4e0b88c3c6fdd6598ac",
+    "verifierId": "codex-rowan-dyslipidaemia-blind",
+    "runId": "case-quality-rowan-dyslipidaemia-blind-2026-12-11-introductory",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "rowan-final-family-history-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The case queries biological relationship, verified diagnosis and age without treating the aunt’s reported heart trouble as coronary disease. High untreated LDL and premature coronary disease in a first-degree relative support assessment."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-rowan-introductory-73281cd3",
+      "score": 9.2,
+      "reasoning": "The equal-mark forms use the clinical and family history to assess suspicion and follow-up. The model answer now treats the aunt’s reported heart trouble as unverified and illustrates the biological relationship, diagnosis, or age details the rubric accepts."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Markedly elevated untreated LDL combined with a documented myocardial infarction at 44 in a first-degree relative supports assessing for familial hypercholesterolaemia. Cardiovascular risk may be present without current symptoms."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case asks about interpretation and follow-up at the initial assessment. It does not ask learners to determine eligibility for a medicine."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "There is no medicine initiation decision or contraindication to assess."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No medicine interaction is presented."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The markedly raised LDL and premature coronary family history appropriately prompt follow-up with the GP and consideration of specialist assessment as findings are clarified. The vignette reports no acute symptoms calling for emergency referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Uses the verified first-degree family history to support suspicion. It distinguishes this from the aunt’s vague history and from confirmation of a particular inherited cause."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blind responses meet the criteria. The aunt history item accepts a verified diagnosis, age at presentation or biological relationship without implying that a vague report establishes premature coronary disease. Both forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular disease, pharmacology and medicines management. These independent prompts apply that scope to dyslipidaemia."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Verified that the two exact RACGP links load PDFs in a clean browser. The RACGP guidance supports recognition, secondary-cause assessment and family history interpretation. The Australian cardiovascular risk guideline supports prevention and clinical high-risk classification after confirmation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "explain-clue-for-familial-assessment",
+    "avoid-reassurance-based-on-symptoms",
+    "choose-family-history-detail",
+    "distinguish-red-flag-from-diagnosis"
+  ]
+}

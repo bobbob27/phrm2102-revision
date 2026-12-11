@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "c22dea0d03a0131f5ffba2a193aa461c7d4a1edc85a2a9fc74a89d4d7d776822",
+  "evidenceSha256": "8f1c0d803fe6ee2d0eb56a60853767e212146124cba4f4e0b88c3c6fdd6598ac",
+  "verifierId": "codex-rowan-dyslipidaemia-blind",
+  "runId": "case-quality-rowan-dyslipidaemia-blind-2026-12-11-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "c22dea0d03a0131f5ffba2a193aa461c7d4a1edc85a2a9fc74a89d4d7d776822",
+    "evidenceSha256": "8f1c0d803fe6ee2d0eb56a60853767e212146124cba4f4e0b88c3c6fdd6598ac",
+    "verifierId": "codex-rowan-dyslipidaemia-blind",
+    "runId": "case-quality-rowan-dyslipidaemia-blind-2026-12-11-intermediate",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "rowan-familial-hypercholesterolaemia-revised-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The clinical references support assessing thyroid-related secondary elevation and evaluating persistence after thyroid correction. Continued LDL risk-reduction discussion and referral are appropriately coordinated."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-rowan-intermediate-c22dea0d",
+      "score": 9.2,
+      "reasoning": "The forms distinguish thyroid-related interpretation and the timing of a repeat baseline from on-treatment comparison and selection of an additional diagnostic criterion. The follow-up applies persistently elevated LDL to referral or ongoing prevention."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Hypothyroidism can raise LDL independently of inherited disease. Persistence after thyroid correction is informative and comparison with a sibling’s statin-treated result does not provide two untreated baselines."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "A GP can assess risk reduction while a lipid specialist investigates the inherited cause. The case does not ask the learner to infer that familial hypercholesterolaemia is already confirmed or to begin a particular regimen."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "No item asks for a formal contraindication or a specific medicine initiation decision."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The case distinguishes on-treatment measurements and a secondary endocrine contributor without asking about a drug interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Persistent marked LDL after thyroid correction and the documented premature event in a first-degree relative support coordinated lipid specialist assessment. The case keeps cardiovascular prevention discussion with the GP while specialist assessment is being arranged."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes disease context, timing of a meaningful post-correction measurement, treatment effect on a family comparator, and additional clinical criteria before drawing an inference."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six independent responses fit their marking points. The additional criterion item credits an applicable sign such as tendon xanthomata, early corneal arcus, relevant personal vascular history or a pathogenic variant. It does not ask the learner to repeat the two already documented inputs. Both forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers cardiovascular disease, pharmacology and medicines management. These independent prompts apply that scope to dyslipidaemia."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Verified that the two exact RACGP links load PDFs in a clean browser. The RACGP guidance supports recognition, secondary-cause assessment and family history interpretation. The Australian cardiovascular risk guideline supports prevention and clinical high-risk classification after confirmation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-secondary-cause-in-context",
+    "establish-a-post-correction-baseline",
+    "interpret-treatment-exposure-in-assessment",
+    "identify-missing-scored-characteristic",
+    "use-persistent-elevation-to-explain-referral",
+    "separate-referral-from-treatment-review"
+  ]
+}
