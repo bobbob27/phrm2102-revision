@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "4bc188c3a68cd575b09c543f51b790fd572b30e3f71b9126461ebca22469b5cf",
+  "evidenceSha256": "6b39bb2594ba6db312ee173fc7561a922f652386eb41a27490c1ecd235d507ad",
+  "verifierId": "codex-final-blind",
+  "runId": "casey-blind-advanced-b313d327-5d57-4fca-9ffe-1d58db1656fc",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "4bc188c3a68cd575b09c543f51b790fd572b30e3f71b9126461ebca22469b5cf",
+    "evidenceSha256": "6b39bb2594ba6db312ee173fc7561a922f652386eb41a27490c1ecd235d507ad",
+    "verifierId": "codex-final-blind",
+    "runId": "casey-blind-advanced-b313d327-5d57-4fca-9ffe-1d58db1656fc",
+    "answers": [
+      {
+        "questionId": "interpret-combination-with-different-exposures",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The 1.9 result follows continuous reported ezetimibe use and interrupted statin use. This exposure pattern cannot reliably establish the response to both medicines used consistently or isolate either medicine’s effect."
+      },
+      {
+        "questionId": "separate-statin-tolerance-from-adherence",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The dose-related muscle symptom history and the supply break require different responses. Restore consistent access to the tolerated dose and communicate the earlier higher-dose symptoms."
+      },
+      {
+        "questionId": "avoid-misclassifying-statin-intolerance",
+        "choices": [
+          [
+            "option-4"
+          ]
+        ],
+        "reasoning": "The case records muscle symptoms at the higher dose that settled after reducing it, with tolerance of the lower dose. This supports a dose-specific description rather than complete statin intolerance."
+      },
+      {
+        "questionId": "verify-both-exposures-for-next-assessment",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Corroborate Casey’s account of taking each medicine over the interval and relate the exposure to the blood draw. Supply dates or a one-time pill count alone cannot establish continuous use."
+      },
+      {
+        "questionId": "recognise-why-treatment-review-now-stronger",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The later result follows verified consistent combination use for six weeks, so it better reflects that regimen. The remaining difference from the agreed LDL goal supports reviewing further options."
+      },
+      {
+        "questionId": "preserve-patient-role-in-treatment-escalation",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Review the residual LDL gap together with prior statin tolerance, practical administration options and Casey’s preferences before agreeing an additional therapy."
+      },
+      {
+        "questionId": "assess-possible-pcsk9-step",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The Australian ACS guideline supports reviewing PCSK9 therapy for suboptimal LDL despite maximally tolerated statin and ezetimibe. Assess suitability while preserving the therapy Casey already tolerates."
+      },
+      {
+        "questionId": "choose-documented-change-without-assuming-cessation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The handover should identify explicitly whether the additional medicine supplements or replaces current treatment and include agreed timing and monitoring."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The first LDL reflects mixed use of the planned regimen. The second LDL follows six weeks of confirmed use. The prior muscle symptoms support a dose-specific tolerance history, and the residual LDL gap warrants review."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The Australian ACS guideline supports PCSK9 inhibitors for suboptimal LDL despite maximally tolerated statin and ezetimibe. The question asks whether to review suitability with the specialist."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The vignette describes previous symptoms at a higher dose and current tolerance of the changed regimen. The questions assess that history without inferring a contraindication."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address the roles and use of combination therapy. No medicine interaction claim is made."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The pharmacist addresses the statin access barrier and carries the prior symptom history to the prescriber. Casey and the specialist discuss treatment suitability and how to document any agreed change."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Actual use across the interval and the blood draw date are essential to interpretation. The later result is more informative about combined use. The past muscle symptoms and supply interruption require different responses."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight blind selections match the keys. The distractors distinguish plausible misconception about timing, medication supply, tolerance or substitution from an appropriately verified treatment decision."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile covers cardiovascular pharmacotherapy, professional communication and medicine reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian ACS guideline supports use of the highest tolerated statin dose, reassessment after a treatment change, and the conditional next-therapy discussion. The Australian Ezetrol Product Information and ACSQHC Medication Safety Standard support combination use and reconciliation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-combination-with-different-exposures",
+    "separate-statin-tolerance-from-adherence",
+    "avoid-misclassifying-statin-intolerance",
+    "verify-both-exposures-for-next-assessment",
+    "recognise-why-treatment-review-now-stronger",
+    "preserve-patient-role-in-treatment-escalation",
+    "assess-possible-pcsk9-step",
+    "choose-documented-change-without-assuming-cessation"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "casey-dyslipidaemia-final-prepared-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The dated LDL results represent different exposure histories. The Australian ACS guideline supports reviewing a PCSK9 inhibitor after consistent use of tolerated statin and ezetimibe, with the specialist assessing individual suitability."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-casey-lipids-advanced-4bc188c3",
+      "score": 9.2,
+      "reasoning": "The forms distinguish previous dose-related symptoms, interrupted supply, and continuous use over the interval before repeat LDL testing. The revised follow-up record question assesses exposure verification independently of the preceding tolerability question. The later scenarios apply the result to different treatment and handover decisions."
+    }
+  }
+}

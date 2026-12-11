@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "08e1e91b6b7cf62931dad1c55a84db364635e6bf2e96e303ff71db45ef62db6c",
+  "evidenceSha256": "6b39bb2594ba6db312ee173fc7561a922f652386eb41a27490c1ecd235d507ad",
+  "verifierId": "codex-final-blind",
+  "runId": "casey-blind-introductory-876bb30a-b688-4c1e-aefc-0a0669f14b5a",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "08e1e91b6b7cf62931dad1c55a84db364635e6bf2e96e303ff71db45ef62db6c",
+    "evidenceSha256": "6b39bb2594ba6db312ee173fc7561a922f652386eb41a27490c1ecd235d507ad",
+    "verifierId": "codex-final-blind",
+    "runId": "casey-blind-introductory-876bb30a-b688-4c1e-aefc-0a0669f14b5a",
+    "answers": [
+      {
+        "questionId": "recognise-generic-add-on",
+        "choices": [
+          [
+            "ezetimibe"
+          ]
+        ],
+        "reasoning": "Ezetrol contains ezetimibe, the active ingredient identified in Australian Product Information."
+      },
+      {
+        "questionId": "identify-new-medicine-effect",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Ezetimibe inhibits cholesterol uptake in the intestine through the NPC1L1 transporter, helping lower circulating LDL."
+      },
+      {
+        "questionId": "interpret-combination-after-discharge",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The two mechanisms can lower LDL further together, and ongoing tolerated statin therapy supports secondary prevention after ACS. The signed plan provides evidence of intended combination use."
+      },
+      {
+        "questionId": "choose-treatment-response-evidence",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "A repeat LDL measurement compared with the pre-addition result shows the measured lipid change over the treatment period. Symptoms, blood pressure or a count of adherent days cannot measure the lipid response."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Ezetrol contains ezetimibe and reduces intestinal cholesterol absorption through NPC1L1. The statin provides a complementary mechanism, and the repeat LDL measures the lipid change over the interval."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Adding ezetimibe to a continued statin is a supported approach when further LDL lowering is warranted in secondary prevention after ACS."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The exercise assesses the indicated treatment or response to it. No present contraindication is described or tested."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address the roles and use of combination therapy. No medicine interaction claim is made."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The conflicting note is reconciled against the signed plan before the team acts on it. The scenario concerns routine post-discharge assessment."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case separates LDL lowering from symptom improvement and pill-taking history. The paired LDL results show the observed treatment-period change, which should be interpreted with knowledge of actual medicine use."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blind selections align with the keys. The mechanism choices distinguish recognised lipid-lowering processes and the signed-plan item separates rationale from reconciliation."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 course profile covers cardiovascular pharmacotherapy, professional communication and medicine reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Ezetrol Product Information and Australian ACS guideline support the identification, mechanisms, combination and monitoring, and the ACSQHC Medication Safety Standard supports reconciliation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "recognise-generic-add-on",
+    "identify-new-medicine-effect",
+    "interpret-combination-after-discharge",
+    "choose-treatment-response-evidence"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "casey-dyslipidaemia-final-prepared-clinical-review-2026-12-11",
+      "score": 9.5,
+      "reasoning": "The Ezetrol Product Information and Australian ACS guideline support the active ingredient, the mechanism of intestinal cholesterol absorption inhibition, combination treatment and monitoring of LDL response."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-casey-lipids-introductory-08e1e91b",
+      "score": 9.1,
+      "reasoning": "Equal-mark forms test generic identity and discrimination among lipid-lowering mechanisms, or reconcile a plausible discrepancy and identify an appropriate measure of the additional lipid response."
+    }
+  }
+}
