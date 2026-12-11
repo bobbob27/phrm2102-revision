@@ -126,6 +126,27 @@
     "reportSha256": "078c10f9538fdc60ff110bfadb344d03e34777c7b076c8e29902dbcea293e003"
   },
   {
+    "id": "phrm2102-dyslipidaemia-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "044344f4694323f28ccd46b252c964162a02f1184861826d24300f54a519b553",
+    "evidenceSha256": "09fcb5dceb42175391ad006f65e107c617ec56cb9857947f6518ed88eae48bc2",
+    "reportSha256": "d9172cc8a0f521dfcfe33ef3748fec6c03491b574212e9e8fe01b28688a90cda"
+  },
+  {
+    "id": "phrm2102-dyslipidaemia-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "ea00824de9bd29597c4ba82ee15951941b7dec072903c1f513ad11bb127c709f",
+    "evidenceSha256": "c95628b39304e00e0889eb9b1c4ba260ef123b4b717f77c243ba6c9c90eb038a",
+    "reportSha256": "ef1abb8ca07048047cf6237971c0448829ea62dcc847f7e0aeeb9ee154a573e0"
+  },
+  {
+    "id": "phrm2102-dyslipidaemia-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "38a75c2ee2fada7f995f692cf73f4361152edb6b2a85970da208cd52f8d7b0de",
+    "evidenceSha256": "c95628b39304e00e0889eb9b1c4ba260ef123b4b717f77c243ba6c9c90eb038a",
+    "reportSha256": "ec18340b4e8252201f9892df5fb1f5b81c95dda966dde72f8e5239c017435818"
+  },
+  {
     "id": "phrm2102-hypertension-heart-failure-case-2-advanced",
     "revision": 1,
     "caseSha256": "0c419a4fc410e60e484b3a0c2bdb5d0dda7983fea2912d589e0fde9536a7c260",
