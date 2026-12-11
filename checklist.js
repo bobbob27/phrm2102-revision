@@ -586,8 +586,15 @@ function refreshStudyProgress() {
   byId('next-unmastered').disabled = !availableMedicines.some((item) => item !== selectedMedicine && !isMastered(item));
 }
 
-for (const entry of sortedClasses) byId('medicine-class').add(new Option(entry.title, entry.id));
+updateMedicineClasses();
 for (const area of areas) byId('medicine-topic').add(new Option(area.title, area.id));
+
+function updateMedicineClasses(topic, preferred = byId('medicine-class').value) {
+  const classes = topic ? sortedClasses.filter((entry) => topic.entries.has(entry)) : sortedClasses;
+  const picker = byId('medicine-class');
+  picker.replaceChildren(new Option('All classes', ''), ...classes.map(({ title, id }) => new Option(title, id)));
+  picker.value = classes.some(({ id }) => id === preferred) ? preferred : '';
+}
 
 function medicineHref(medicine, topic, category) {
   const context = new URLSearchParams();
@@ -628,11 +635,14 @@ function filterMedicines(preferred, remember = true) {
 byId('medicine-select').addEventListener('change', () => chooseMedicine(medicines.get(byId('medicine-select').value)));
 byId('medicine-search').addEventListener('input', () => filterMedicines(selectedMedicine));
 byId('medicine-class').addEventListener('change', () => filterMedicines(selectedMedicine));
-byId('medicine-topic').addEventListener('change', () => filterMedicines(selectedMedicine));
+byId('medicine-topic').addEventListener('change', ({ currentTarget }) => {
+  updateMedicineClasses(areas.find(({ id }) => id === currentTarget.value));
+  filterMedicines(selectedMedicine);
+});
 function clearMedicineFilters() {
   byId('medicine-search').value = '';
-  byId('medicine-class').value = '';
   byId('medicine-topic').value = '';
+  updateMedicineClasses(undefined, '');
 }
 byId('clear-medicine-filters').addEventListener('click', () => {
   clearMedicineFilters();
@@ -720,8 +730,9 @@ function applyRoute(focus = false) {
     const topic = areas.find(({ id, entries }) => id === filters.get('topic') && entries.has(linked));
     const category = classEntries.get(filters.get('class'));
     if (topic) byId('medicine-topic').value = topic.id;
-    if (linked?.classes.has(category) && (!topic || topic.groups.some(({ entry, drugs }) =>
-      entry === category && drugs.includes(linked)))) byId('medicine-class').value = category.id;
+    const hasMatchingClass = linked?.classes.has(category) && (!topic || topic.groups.some(({ entry, drugs }) =>
+      entry === category && drugs.includes(linked)));
+    updateMedicineClasses(topic, hasMatchingClass ? category.id : '');
     if (compareTarget) {
       compareTarget = '';
       renderCompareChoices();
