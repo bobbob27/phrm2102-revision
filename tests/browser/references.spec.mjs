@@ -7,6 +7,7 @@ test('medicine and comparison references identify the product and formulation', 
   await page.getByText('References and scope', { exact: true }).click();
   await expect(page.getByRole('link', { name: /Flecainide Sandoz.*ARTG entry with PI/ }))
     .toHaveAttribute('href', 'https://www.tga.gov.au/resources/artg/232474');
+  await page.locator('#compare-picker-title').click();
   await page.getByRole('button', { name: /Compare with class overview/ }).click();
   await page.locator('#compare-sources summary').click();
   await expect(page.getByRole('link', { name: /Flecainide Sandoz.*ARTG entry with PI/ })).toBeVisible();

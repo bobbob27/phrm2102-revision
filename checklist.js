@@ -263,8 +263,14 @@ for (const [index, area] of areas.entries()) {
       const item = node('li', 'medicine-row');
       const link = node('a', '', medicine.title);
       link.href = medicineHref(medicine, area.id, group.entry.id);
-      link.addEventListener('click', () => {
-        if (location.hash === link.hash) applyRoute(true);
+      link.addEventListener('click', (event) => {
+        if (!isPlainClick(event)) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) {
+          saveRevisionContext(link);
+          history.pushState({ checklistReturn: location.hash || '#checklist' }, '', link.hash);
+        }
+        applyRoute(true);
       });
       item.append(makeCheck(medicine), link);
       group.medicineList.append(item);
@@ -338,6 +344,7 @@ function applyFilters(expand = false) {
   }
   byId('empty').hidden = visibleAreas().length !== 0;
   refreshExpandLabel();
+  if (!byId('class-layout').hidden) updateCaseStudyLink();
 }
 
 byId('toggle-areas').addEventListener('click', () => {
@@ -623,18 +630,42 @@ function chooseMedicine(medicine, remember = true) {
 
 function filterMedicines(preferred, remember = true) {
   const query = byId('medicine-search').value;
+  const exact = searchText(query);
   const category = classEntries.get(byId('medicine-class').value);
   const topic = areas.find(({ id }) => id === byId('medicine-topic').value);
   const topicMedicines = topic && new Set(topic.groups.filter(({ entry }) => !category || entry === category)
     .flatMap(({ drugs }) => drugs));
-  availableMedicines = sortedMedicines.filter((medicine) =>
-    (topicMedicines ? topicMedicines.has(medicine) : !category || medicine.classes.has(category)) &&
-    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')));
+  const searchMatches = exact ? sortedMedicines.filter((medicine) =>
+    matches(query, medicine.title + ' ' + (aliases[medicine.title] || '')))
+    .sort((first, second) => Number(searchText(second.title) === exact) - Number(searchText(first.title) === exact)) : sortedMedicines;
+  availableMedicines = searchMatches.filter((medicine) =>
+    topicMedicines ? topicMedicines.has(medicine) : !category || medicine.classes.has(category));
   const picker = byId('medicine-select');
   picker.replaceChildren(...availableMedicines.map((item) => new Option(item.title, item.id)));
   picker.disabled = !availableMedicines.length;
   chooseMedicine(availableMedicines.includes(preferred) ? preferred : availableMedicines[0], remember);
+  renderMedicineMatches(exact, searchMatches, topic, category);
   refreshStudyProgress();
+  updateCaseStudyLink();
+}
+
+function renderMedicineMatches(query, allMatches, topic, category) {
+  const showing = Boolean(query && availableMedicines.length);
+  const limit = 6;
+  byId('medicine-results').hidden = !showing;
+  byId('medicine-more-matches').hidden = availableMedicines.length <= limit;
+  byId('medicine-matches').replaceChildren(...(showing ? availableMedicines.slice(0, limit) : []).map((medicine) => {
+    const item = node('li');
+    const choice = node('button', 'compare-choice', medicine.title);
+    choice.type = 'button';
+    choice.addEventListener('click', () => moveToMedicine(medicine));
+    item.append(choice);
+    return item;
+  }));
+  const explanation = byId('medicine-filter-explanation');
+  const filters = [topic?.title, category?.title].filter(Boolean);
+  explanation.hidden = !(query && allMatches.length && !availableMedicines.length && filters.length);
+  explanation.textContent = explanation.hidden ? '' : 'Matches for this search are outside ' + filters.join(' · ') + '.';
 }
 
 byId('medicine-select').addEventListener('change', () => chooseMedicine(medicines.get(byId('medicine-select').value)));
@@ -644,13 +675,13 @@ byId('medicine-topic').addEventListener('change', ({ currentTarget }) => {
   updateMedicineClasses(areas.find(({ id }) => id === currentTarget.value));
   filterMedicines(selectedMedicine);
 });
-function clearMedicineFilters() {
-  byId('medicine-search').value = '';
+function clearMedicineFilters(keepSearch = false) {
+  if (!keepSearch) byId('medicine-search').value = '';
   byId('medicine-topic').value = '';
   updateMedicineClasses(undefined, '');
 }
 byId('clear-medicine-filters').addEventListener('click', () => {
-  clearMedicineFilters();
+  clearMedicineFilters(!byId('medicine-filter-explanation').hidden);
   filterMedicines(medicines.get(state.last));
   byId('medicine-search').focus();
 });
@@ -680,7 +711,76 @@ byId('next-unmastered').addEventListener('click', () => {
   moveToMedicine(next);
 });
 
-function applyRoute(focus = false) {
+function isPlainClick(event) {
+  return !event.defaultPrevented && event.button === 0 &&
+    !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+function saveRevisionContext(trigger) {
+  const container = trigger.closest('[id]');
+  const links = container === trigger ? [] : [...container.querySelectorAll('a')];
+  const view = {
+    scroll: scrollY,
+    focus: { id: container.id, link: links.indexOf(trigger) },
+    checklist: {
+      search: byId('search').value,
+      progress: byId('filter').value,
+      areas: areas.filter((area) => area.element.open).map((area) => area.id),
+      groups: areas.flatMap((area) => area.groups.filter((group) => !group.medicineList.hidden)
+        .map((group) => group.medicineList.id)),
+      guide: document.querySelector('.study-guide').open,
+    },
+    processSearch: byId('process-search').value,
+    processOpen: [...byId('process-card').querySelectorAll('details')].map((detail) => detail.open),
+  };
+  if (!byId('medications').hidden) {
+    view.medicine = {
+      id: selectedMedicine?.id,
+      search: byId('medicine-search').value,
+      topic: byId('medicine-topic').value,
+      category: byId('medicine-class').value,
+      compare: compareTarget,
+      picker: byId('compare-picker').open,
+      open: [...byId('revision-main').querySelectorAll('details')].map((detail) => detail.open),
+    };
+  }
+  history.replaceState({ ...history.state, revisionView: view }, '');
+}
+
+function restoreChecklist(view) {
+  const saved = view.checklist;
+  byId('search').value = saved.search;
+  byId('filter').value = saved.progress;
+  document.querySelector('.study-guide').open = saved.guide;
+  applyFilters();
+  for (const area of areas) {
+    area.element.open = saved.areas.includes(area.id);
+    for (const group of area.groups) {
+      openGroup(group, !group.button.disabled && saved.groups.includes(group.medicineList.id));
+    }
+  }
+  refreshExpandLabel();
+  byId('process-search').value = view.processSearch;
+  renderProcessLibrary();
+}
+
+function restoreDisclosures(container, open) {
+  for (const [index, detail] of container.querySelectorAll('details').entries()) {
+    detail.open = Boolean(open[index]);
+  }
+}
+
+function restoreRevisionPosition(view, fallback) {
+  requestAnimationFrame(() => {
+    const container = byId(view.focus.id);
+    const origin = view.focus.link < 0 ? container : container?.querySelectorAll('a')[view.focus.link];
+    if (origin?.getClientRects().length) origin.focus({ preventScroll: true });
+    if (!origin || document.activeElement !== origin) byId(fallback)?.focus({ preventScroll: true });
+    window.scrollTo(0, view.scroll);
+  });
+}
+
+function applyRoute(focus = false, view) {
   const path = location.hash.slice(1);
   const home = !path ? !hasRequestedCourse : path === 'courses';
   byId('course-home').hidden = !home;
@@ -693,31 +793,37 @@ function applyRoute(focus = false) {
   if (home) {
     updateShareLink('', true);
     byId('skip-to-content').hash = 'courses-title';
-    if (focus) focusProcessDestination(byId('courses-title'));
+    if (view) restoreRevisionPosition(view, 'courses-title');
+    else if (focus) focusProcessDestination(byId('courses-title'));
     return;
   }
   const medicationView = path === 'medications' || path.startsWith('medicine/');
   const processView = isProcessRoute(path);
-  const sourceLink = processView ? null : leaveProcessView();
   byId('class-layout').hidden = medicationView || processView;
   byId('medications').hidden = !medicationView;
   byId('processes').hidden = !processView;
+  if (!medicationView) updateCaseStudyLink();
   byId('class-view').setAttribute('aria-current', medicationView || processView ? 'false' : 'page');
   byId('medicine-view').setAttribute('aria-current', medicationView ? 'page' : 'false');
   byId('process-view').setAttribute('aria-current', processView ? 'page' : 'false');
+  if (view) restoreChecklist(view);
   if (processView) {
-    const heading = renderProcessRoute(path, focus);
+    const heading = renderProcessRoute(path, focus, Boolean(view));
     byId('skip-to-content').hash = heading;
     updateShareLink(heading === 'process-title' ? location.hash : '#processes');
+    if (view) {
+      restoreDisclosures(byId('process-card'), view.processOpen);
+      restoreRevisionPosition(view, heading);
+    }
     return;
   }
   updateShareLink(medicationView && selectedMedicine ? currentMedicineHref(selectedMedicine) : location.hash);
   byId('skip-to-content').hash = medicationView ? 'medications-title' : 'checklist-title';
-  if (sourceLink) {
-    focusProcessDestination(sourceLink, 'nearest');
-    return;
-  }
   if (!medicationView) {
+    if (view) {
+      restoreRevisionPosition(view, 'checklist-title');
+      return;
+    }
     const area = areas.find((item) => item.id === path);
     if (area && !area.element.hidden) {
       area.element.open = true;
@@ -729,6 +835,23 @@ function applyRoute(focus = false) {
   const [medicineId, context] = path.slice('medicine/'.length).split('?');
   const linked = medicineLink ? medicines.get(medicineId) : undefined;
   byId('missing-medicine').hidden = !medicineLink || Boolean(linked);
+  const checklistReturn = history.state?.checklistReturn;
+  const backToChecklist = byId('back-to-checklist');
+  backToChecklist.hidden = !checklistReturn;
+  backToChecklist.hash = checklistReturn || '#checklist';
+  if (view?.medicine) {
+    const saved = view.medicine;
+    byId('medicine-search').value = saved.search;
+    byId('medicine-topic').value = saved.topic;
+    updateMedicineClasses(areas.find(({ id }) => id === saved.topic), saved.category);
+    compareTarget = saved.compare;
+    filterMedicines(medicines.get(saved.id), false);
+    updateCompareAnchor();
+    byId('compare-picker').open = saved.picker;
+    restoreDisclosures(byId('revision-main'), saved.open);
+    restoreRevisionPosition(view, selectedMedicine ? 'medicine-title' : 'medications-title');
+    return;
+  }
   if (medicineLink) {
     clearMedicineFilters();
     const filters = new URLSearchParams(context);
@@ -746,6 +869,10 @@ function applyRoute(focus = false) {
   }
   const fallback = medicines.get(state.last) || medicines.get('bisoprolol');
   filterMedicines(linked || selectedMedicine || fallback);
+  if (medicineLink) {
+    restoreDisclosures(byId('study-card'), []);
+    refreshRevealLabel();
+  }
   if (linked && focus) {
     byId('medications').scrollIntoView();
     const heading = byId('comparison-card').hidden ? 'medicine-title' : 'comparison-title';
@@ -753,7 +880,23 @@ function applyRoute(focus = false) {
   } else if (focus) focusProcessDestination(byId('medications-title'));
 }
 
-window.addEventListener('hashchange', () => applyRoute(true));
+window.addEventListener('hashchange', () => applyRoute(true, history.state?.revisionView));
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted && history.state?.revisionView) applyRoute(false, history.state.revisionView);
+});
+byId('back-to-checklist').addEventListener('click', (event) => {
+  if (!isPlainClick(event) || !history.state?.checklistReturn) return;
+  event.preventDefault();
+  history.back();
+});
+byId('change-medicine').addEventListener('click', () => focusRevisionHeading('medications-title'));
+byId('show-compare').addEventListener('click', () => {
+  byId('compare-picker').open = true;
+  focusRevisionHeading('compare-picker-title');
+});
+byId('compare-picker').addEventListener('toggle', (event) => {
+  byId('show-compare').setAttribute('aria-expanded', String(event.currentTarget.open));
+});
 byId('skip-to-content').addEventListener('click', (event) => {
   event.preventDefault();
   focusProcessDestination(byId(event.currentTarget.hash.slice(1)));
@@ -850,21 +993,49 @@ window.addEventListener('storage', (event) => {
 });
 
 bindCompareControls();
-byId('compare-picker').open = !matchMedia('(max-width: 38rem)').matches;
 bindProcessControls();
 byId('course-code').textContent = activeCourse.code;
 byId('page-title').textContent = activeCourse.name;
 byId('course-profile').href = activeCourse.profile;
 const caseStudyLink = byId('course-case-studies');
-if (caseStudyLink) caseStudyLink.href = 'case-studies.html?course=' + encodeURIComponent(activeCourseId);
+function updateCaseStudyLink() {
+  const params = new URLSearchParams({ course: activeCourseId });
+  const visible = byId('class-layout').hidden ? [] : visibleAreas();
+  const routeTopic = location.hash.slice(1);
+  const checklistTopic = areas.some(({ id }) => id === routeTopic) ? routeTopic : visible.length === 1 ? visible[0].id : '';
+  const topic = !byId('medications').hidden ? byId('medicine-topic').value :
+    !byId('processes').hidden ? history.state?.phrmProcess?.topic : checklistTopic;
+  if (areas.some(({ id }) => id === topic)) params.set('topic', topic);
+  caseStudyLink.href = 'case-studies.html?' + params;
+}
+for (const link of [caseStudyLink, document.querySelector('.sim-home-link a')]) {
+  link.addEventListener('click', (event) => {
+    if (!isPlainClick(event)) return;
+    saveRevisionContext(link);
+    const origin = new URL(location.href);
+    origin.search = hasRequestedCourse ? '?course=' + activeCourseId : '';
+    try {
+      const ticket = crypto.randomUUID();
+      sessionStorage.setItem('pharm-case-origin', JSON.stringify({
+        path: origin.pathname + origin.search + origin.hash, ticket,
+      }));
+      const destination = new URL(link.href);
+      destination.searchParams.set('return-ticket', ticket);
+      event.preventDefault();
+      location.assign(destination.href);
+    } catch {
+      // The case page still offers the course link when storage is unavailable.
+    }
+  });
+}
 if (activeCourseId === 'phrm3101') {
   byId('course-description').textContent = 'Revise selected medicines and physical processes from the public 2026 course topics.';
   byId('medicine-search').placeholder = 'e.g. amoxicillin';
   byId('compare-search').placeholder = 'e.g. salbutamol';
   byId('process-search').placeholder = 'Search terms or classes, e.g. bronchoconstriction';
 }
-applyRoute();
 refreshProgress();
+applyRoute(false, history.state?.revisionView);
 updateStorageWarning();
 
 function updateStorageWarning() {
