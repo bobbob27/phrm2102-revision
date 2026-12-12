@@ -419,9 +419,13 @@ function appendMoreNotes(content, rows, title, listClass) {
 function appendAnswerSource(content, [label, href], help) {
   const source = node('p', 'answer-source');
   const link = node('a', '', label);
-  link.href = href;
+  setReferenceLink(link, href);
   source.append(link, help);
   content.append(source);
+}
+
+function isProductInformationReference([label]) {
+  return /\b(?:PI|Product Information)\b/i.test(label);
 }
 
 function interactionNotesFor(medicine, primaryClass) {
@@ -453,7 +457,7 @@ function renderInteractions(content, medicine, primaryClass, fallback) {
   let help = '';
   if (reference[1] === generalReference[1]) {
     help = ' · Look up the product and check section 4.5 where available.';
-  } else if (reference[0].includes('Product Information')) {
+  } else if (isProductInformationReference(reference)) {
     help = ' · See section 4.5 for the product’s interaction details.';
   }
   appendAnswerSource(content, reference, help);
@@ -488,7 +492,7 @@ function renderStructuredAnswer(content, medicine, primaryClass, index, fallback
   let help = general ? ' · Look up the specific product.' : '';
   if (section && general) {
     help = ' · Look up the product and check ' + section + ' where available.';
-  } else if (section && reference[0].includes('Product Information')) {
+  } else if (section && isProductInformationReference(reference)) {
     help = ' · See ' + section + '.';
   }
   appendAnswerSource(content, reference, help);
@@ -511,6 +515,7 @@ function medicineReferencesFor(medicine) {
   return [
     productReference(medicine), structuredSafety.references?.[medicine.title],
     activeCourse.practiceReferences?.[medicine.title] || structuredPractice.references?.[medicine.title],
+    ...(medicineFormulationReferences[medicine.title] || []),
     ...[...medicine.areas].map((id) => activeAreaReferences[id]),
   ].filter(Boolean);
 }
@@ -555,7 +560,7 @@ function renderStudy(medicine) {
   byId('medicine-sources').replaceChildren(...[...references].map(([href, label]) => {
     const item = node('li');
     const link = node('a', '', label);
-    link.href = href;
+    setReferenceLink(link, href);
     item.append(link);
     return item;
   }));

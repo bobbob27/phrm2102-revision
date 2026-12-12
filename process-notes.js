@@ -1,5 +1,14 @@
 // Shared across courses. Context keys match medicine class titles in the course data.
 // String contexts link from Mechanism of action. Use { answer, note } for another study heading.
+const naclTransportReference = ['Nature study of human NCC and thiazide inhibition (open archive)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10030352/'];
+const nkcc2Reference = ['Primary study of bumetanide-sensitive NKCC2 in the thick ascending limb (open archive)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3191059/'];
+const loopTransportReference = ['Furosemide-WGR PI on Medicine Finder · §5.1', 'https://www.safetyandquality.gov.au/medicine-finder/furosemide-wgr'];
+const sglt2TransportReference = ['Jardiance PI on Medicine Finder · §5.1', 'https://www.safetyandquality.gov.au/medicine-finder/jardiance'];
+const cholinesteraseReference = ['Exelon rivastigmine patch · TGA ARTG entry with PI, §5.1', 'https://www.tga.gov.au/resources/artg/133428'];
+const cotrimoxazoleReference = ['Bactrim DS sponsor PI on Medicine Finder · §§4.1 and 5.1', 'https://www.safetyandquality.gov.au/medicine-finder/bactrim-ds-tablets'];
+const bacterialFolateReference = ['Primary study of dihydropteroate synthase and sulfonamide inhibition', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3531234/'];
+const trimethoprimReference = ['Triprim sponsor PI on Medicine Finder · §5.1', 'https://www.safetyandquality.gov.au/medicine-finder/triprim'];
+
 const processNotes = [
   {
     id: 'renin-angiotensin-aldosterone-system',
@@ -254,7 +263,13 @@ const processNotes = [
       'SGLT2 inhibitors': 'Blocking SGLT2 leaves more glucose and sodium in the tubular fluid.',
     },
     related: ['aldosterone', 'glomerular-filtration', 'water-balance'],
-    source: ['Nature study of human NCC and thiazide inhibition', 'https://www.nature.com/articles/s41586-023-05718-0'],
+    stepSources: { 0: sglt2TransportReference, 1: nkcc2Reference, 2: naclTransportReference },
+    contextSources: {
+      'Thiazide and thiazide-like diuretics': naclTransportReference,
+      'Loop diuretics': loopTransportReference,
+      'SGLT2 inhibitors': sglt2TransportReference,
+    },
+    source: naclTransportReference,
   },
   {
     id: 'water-balance',
@@ -471,6 +486,8 @@ const processNotes = [
       'NMDA receptor antagonists': 'Memantine acts at NMDA receptor channels, a separate target from acetylcholinesterase.',
     },
     related: ['neuronal-excitability', 'nicotinic-receptor-signalling'],
+    stepSources: { 0: cholinesteraseReference },
+    contextSources: { 'Cholinesterase inhibitors': cholinesteraseReference },
     source: ['Australian Product Information for memantine', 'https://www.safetyandquality.gov.au/medicine-finder/apo-memantine'],
   },
   {
@@ -604,7 +621,12 @@ const processNotes = [
       'Single-agent folate antagonists': 'Trimethoprim blocks bacterial dihydrofolate reductase.',
       'Antibacterial folate antagonists': 'Co-trimoxazole combines trimethoprim with sulfamethoxazole, which blocks the earlier dihydropteroate synthase step.',
     },
-    source: ['Australian Product Information for Triprim', 'https://www.safetyandquality.gov.au/medicine-finder/triprim'],
+    stepSources: { 0: bacterialFolateReference, 1: trimethoprimReference, 2: cotrimoxazoleReference },
+    contextSources: {
+      'Single-agent folate antagonists': trimethoprimReference,
+      'Antibacterial folate antagonists': cotrimoxazoleReference,
+    },
+    source: cotrimoxazoleReference,
   },
   {
     id: 'fungal-membranes', name: 'Ergosterol and the fungal membrane', area: 'Infection and stewardship',

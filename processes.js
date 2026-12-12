@@ -131,6 +131,12 @@ function processSection(heading, content, className = '') {
   return section;
 }
 
+function appendProcessSource(container, [label, href]) {
+  const link = node('a', '', label);
+  setReferenceLink(link, href);
+  container.append(link);
+}
+
 function renderProcessCard(process, classSlug, canReturn) {
   const card = byId('process-card');
   const actions = node('div', 'process-actions');
@@ -160,11 +166,23 @@ function renderProcessCard(process, classSlug, canReturn) {
   const className = Object.keys(process.contexts).find((name) => slug(name) === classSlug);
   if (className) {
     const context = process.contexts[className];
-    card.append(processSection('With ' + className, node('p', '', context.note ?? context), 'process-context'));
+    const section = processSection('With ' + className, node('p', '', context.note ?? context), 'process-context');
+    const source = process.contextSources?.[className];
+    if (source) appendProcessSource(section, source);
+    card.append(section);
   }
 
   const steps = node('ol', 'process-steps');
-  for (const step of process.steps) steps.append(node('li', '', step));
+  for (const [index, step] of process.steps.entries()) {
+    const item = node('li', '', step);
+    const source = process.stepSources?.[index];
+    if (source) {
+      const citation = node('p', 'answer-source');
+      appendProcessSource(citation, source);
+      item.append(citation);
+    }
+    steps.append(item);
+  }
   card.append(processSection('How it works', steps));
 
   const others = Object.entries(process.contexts).filter(([name]) => name !== className);
@@ -174,7 +192,12 @@ function renderProcessCard(process, classSlug, canReturn) {
     const chevron = node('span', 'chevron');
     chevron.setAttribute('aria-hidden', 'true');
     summary.append(chevron);
-    details.append(summary, noteList(others.map(([name, context]) => [name, context.note ?? context]), 'answer-list'));
+    const notes = noteList(others.map(([name, context]) => [name, context.note ?? context]), 'answer-list');
+    for (const [index, [name]] of others.entries()) {
+      const source = process.contextSources?.[name];
+      if (source) appendProcessSource(notes.children[index], source);
+    }
+    details.append(summary, notes);
     card.append(details);
   }
 
@@ -192,9 +215,7 @@ function renderProcessCard(process, classSlug, canReturn) {
 
   const sources = node('details', 'footer-details study-sources');
   const reference = node('p');
-  const link = node('a', '', process.source[0]);
-  link.href = process.source[1];
-  reference.append(link);
+  appendProcessSource(reference, process.source);
   sources.append(node('summary', '', 'Reference'), reference);
   card.append(sources);
 }
