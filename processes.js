@@ -3,9 +3,6 @@
 const processEntries = new Map(processNotes.map((process) => [process.id, process]));
 const processesByClass = new Map();
 const activeProcessClasses = new Set(activeCourse.areas.flatMap((area) => area.groups.map(([name]) => name)));
-const processOrigins = new Map();
-let nextProcessOrigin = 0;
-let activeProcessOrigin;
 
 for (const process of processNotes) {
   for (const className of Object.keys(process.contexts)) {
@@ -113,7 +110,7 @@ function renderProcessLibrary() {
     const list = node('ul');
     for (const process of entries) {
       const item = node('li');
-      item.append(processLink(process, process.name, classContext));
+      item.append(processLink(process, process.name, classContext, 'Physical processes'));
       list.append(item);
     }
     group.append(node('h3', '', area), list);
@@ -137,13 +134,13 @@ function appendProcessSource(container, [label, href]) {
   container.append(link);
 }
 
-function renderProcessCard(process, classSlug, canReturn) {
+function renderProcessCard(process, classSlug, route) {
   const card = byId('process-card');
   const actions = node('div', 'process-actions');
-  if (canReturn) {
-    const back = node('button', 'button subtle', 'Back to ' + activeProcessOrigin.label);
+  if (route) {
+    const back = node('button', 'button subtle', 'Back to ' + route.label);
     back.type = 'button';
-    back.addEventListener('click', () => history.go(-history.state.phrmProcess.depth));
+    back.addEventListener('click', () => history.go(-route.depth));
     actions.append(back);
   }
   const browse = node('a', 'button process-browse', 'Browse processes');
@@ -232,27 +229,19 @@ function focusProcessDestination(element, block = 'start', scrollTarget = elemen
   });
 }
 
-function renderProcessRoute(path, focus) {
+function renderProcessRoute(path, focus, restoring) {
   const [id, query] = path.slice('processes/'.length).split('?');
   const process = processEntries.get(id);
-  const route = history.state?.phrmProcess;
-  activeProcessOrigin = processOrigins.get(route?.id);
   byId('process-library').hidden = Boolean(process);
   byId('process-card').hidden = !process;
   if (process) {
-    renderProcessCard(process, new URLSearchParams(query).get('class'), Boolean(activeProcessOrigin));
-    focusProcessDestination(byId('process-title'), 'start', byId('process-card'));
+    renderProcessCard(process, new URLSearchParams(query).get('class'), history.state?.phrmProcess);
+    if (!restoring) focusProcessDestination(byId('process-title'), 'start', byId('process-card'));
     return 'process-title';
-  } else if (focus) {
+  } else if (focus && !restoring) {
     focusProcessDestination(byId('process-library-title'));
   }
   return 'process-library-title';
-}
-
-function leaveProcessView() {
-  const origin = activeProcessOrigin;
-  activeProcessOrigin = undefined;
-  return origin?.hash === location.hash && origin.link.isConnected ? origin.link : null;
 }
 
 function bindProcessControls() {
@@ -260,20 +249,16 @@ function bindProcessControls() {
   byId('process-search').addEventListener('input', renderProcessLibrary);
   document.querySelector('main').addEventListener('click', (event) => {
     const link = event.target.closest('a');
-    if (!link?.hash.startsWith('#processes') || event.defaultPrevented ||
-        event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!link?.hash.startsWith('#processes') || !isPlainClick(event) ||
+        link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
 
     event.preventDefault();
     if (link.hash === location.hash) return;
+    saveRevisionContext(link);
     const label = link.dataset.processReturn;
-    let route = history.state?.phrmProcess;
-    if (label) {
-      const id = ++nextProcessOrigin;
-      processOrigins.set(id, { hash: location.hash, link, label });
-      if (processOrigins.size > 100) processOrigins.delete(processOrigins.keys().next().value);
-      route = { id, depth: 0 };
-    }
-    const phrmProcess = route && processOrigins.has(route.id) ? { id: route.id, depth: route.depth + 1 } : null;
+    const route = history.state?.phrmProcess;
+    const topic = new URL(byId('course-case-studies').href).searchParams.get('topic');
+    const phrmProcess = label ? { label, depth: 1, topic } : route && { ...route, depth: route.depth + 1 };
     history.pushState({ phrmProcess }, '', link.hash);
     applyRoute(true);
   });

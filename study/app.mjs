@@ -11,6 +11,7 @@ const picker = byId('study-picker');
 const attempt = byId('study-attempt');
 const content = byId('study-content');
 const start = byId('study-start');
+const revisionLink = byId('study-revision');
 let current;
 let currentSource;
 let sectionIndex;
@@ -36,6 +37,52 @@ function selectOptions(select, entries, prior) {
   select.replaceChildren(...entries.map(([id, name]) => new Option(name, id)));
   if (entries.some(([id]) => id === prior)) select.value = prior;
 }
+
+function safeRevisionOrigin(path) {
+  if (typeof path !== 'string' || !path.startsWith('/')) return null;
+  const root = new URL('./', location.href);
+  try {
+    const url = new URL(path, root);
+    if (url.origin !== root.origin || url.username || url.password ||
+        (url.pathname !== root.pathname && url.pathname !== root.pathname + 'index.html')) return null;
+    const course = url.searchParams.get('course') || 'phrm2102';
+    if (!Object.hasOwn(catalog, course) || [...url.searchParams.keys()].some((key) => key !== 'course')) return null;
+    const route = url.hash.slice(1).split('?')[0];
+    const validRoute = ['', 'courses', 'checklist', 'medications', 'processes'].includes(route) ||
+      catalog[course].topics.some(({ id }) => id === route) ||
+      catalog[course].medicine.some(({ id }) => route === 'medicine/' + id) ||
+      Object.values(catalog).some((entry) => entry.process.some(({ id }) => route === 'processes/' + id));
+    return validRoute ? url.pathname + url.search + url.hash : null;
+  } catch {
+    return null;
+  }
+}
+
+function caseOrigin() {
+  const address = new URL(location.href);
+  const ticket = address.searchParams.get('return-ticket');
+  if (!ticket) return safeRevisionOrigin(history.state?.revisionOrigin);
+  address.searchParams.delete('return-ticket');
+  let path = null;
+  try {
+    const pending = JSON.parse(sessionStorage.getItem('pharm-case-origin'));
+    sessionStorage.removeItem('pharm-case-origin');
+    // Only the exact same-tab launch can use browser Back to restore its entry.
+    if (ticket === pending?.ticket) path = safeRevisionOrigin(pending.path);
+  } catch {
+    // The case page falls back to the selected course.
+  }
+  history.replaceState({ ...history.state, revisionOrigin: path }, '', address);
+  return path;
+}
+
+const revisionOrigin = caseOrigin();
+revisionLink.addEventListener('click', (event) => {
+  if (!revisionOrigin || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || history.length < 2) return;
+  event.preventDefault();
+  history.back();
+});
 
 function matches() {
   return topicCases().filter((item) => item.difficulty === levelSelect.value &&
@@ -67,31 +114,50 @@ function updateAvailability() {
   start.disabled = count === 0;
 }
 
-function updateTopics() {
+function casePreferences() {
+  try {
+    return JSON.parse(sessionStorage.getItem('pharm-case-filters-' + courseSelect.value)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function rememberCasePreferences() {
+  try {
+    sessionStorage.setItem('pharm-case-filters-' + courseSelect.value, JSON.stringify({
+      difficulty: levelSelect.value, format: formatSelect.value,
+    }));
+  } catch {
+    // The picker still keeps both selections during this visit.
+  }
+}
+
+function updateTopics(preferred = topicSelect.value) {
   const courseId = courseSelect.value;
   const stocked = new Set(bank.filter((item) => item.courseId === courseId).map(({ topicId }) => topicId));
   const topics = catalog[courseId].topics.filter(({ id }) => stocked.has(id)).map(({ id, label }) => [id, label]);
-  selectOptions(topicSelect, topics, topicSelect.value);
+  selectOptions(topicSelect, topics, preferred);
   topicSelect.disabled = !topics.length;
-  byId('study-revision').href = './?course=' + encodeURIComponent(courseId);
-  updateLevels();
+  revisionLink.href = revisionOrigin || './?course=' + encodeURIComponent(courseId);
+  const saved = casePreferences();
+  updateLevels(saved.difficulty, saved.format);
 }
 
 function topicCases() {
   return bank.filter(({ courseId, topicId }) => courseId === courseSelect.value && topicId === topicSelect.value);
 }
 
-function updateLevels() {
+function updateLevels(preferred = levelSelect.value || 'introductory', preferredFormat = formatSelect.value) {
   const options = new Set(topicCases().map(({ difficulty }) => difficulty));
-  selectOptions(levelSelect, Object.entries(difficulties).filter(([id]) => options.has(id)), levelSelect.value || 'introductory');
+  selectOptions(levelSelect, Object.entries(difficulties).filter(([id]) => options.has(id)), preferred);
   levelSelect.disabled = !options.size;
-  updateFormats();
+  updateFormats(preferredFormat);
 }
 
-function updateFormats() {
+function updateFormats(preferred = formatSelect.value) {
   const options = new Set(topicCases().filter(({ difficulty }) => difficulty === levelSelect.value).map(({ format }) => format));
   const available = Object.entries(formats).filter(([id]) => options.has(id));
-  selectOptions(formatSelect, [['', 'All formats'], ...available], formatSelect.value);
+  selectOptions(formatSelect, [['', 'All formats'], ...available], preferred);
   formatSelect.disabled = !options.size;
   updateAvailability();
 }
@@ -383,14 +449,20 @@ function exit() {
   byId('picker-title').focus();
 }
 
-const courseParam = new URLSearchParams(location.search).get('course');
-selectOptions(courseSelect, Object.entries(catalog).map(([id, course]) => [id, course.code]), courseParam);
+const params = new URLSearchParams(location.search);
+selectOptions(courseSelect, Object.entries(catalog).map(([id, course]) => [id, course.code]), params.get('course'));
 selectOptions(levelSelect, Object.entries(difficulties), 'introductory');
-updateTopics();
-courseSelect.addEventListener('change', updateTopics);
-topicSelect.addEventListener('change', updateLevels);
-levelSelect.addEventListener('change', updateFormats);
-formatSelect.addEventListener('change', updateAvailability);
+updateTopics(params.get('topic'));
+courseSelect.addEventListener('change', () => updateTopics());
+topicSelect.addEventListener('change', () => updateLevels());
+levelSelect.addEventListener('change', () => {
+  updateFormats();
+  rememberCasePreferences();
+});
+formatSelect.addEventListener('change', () => {
+  updateAvailability();
+  rememberCasePreferences();
+});
 start.addEventListener('click', begin);
 byId('study-exit').addEventListener('click', requestExit);
 byId('study-keep').addEventListener('click', () => byId('study-discard').close());

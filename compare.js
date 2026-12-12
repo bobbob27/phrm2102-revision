@@ -32,6 +32,7 @@ function renderCompareChoices() {
 function updateCompareAnchor() {
   const picker = byId('compare-picker');
   picker.hidden = !selectedMedicine;
+  byId('show-compare').hidden = !selectedMedicine;
   if (selectedMedicine) {
     const primaryClass = [...selectedMedicine.classes][0];
     byId('compare-anchor').textContent = 'With ' + selectedMedicine.title;
