@@ -132,7 +132,7 @@ function showCompareReferences(left, right, keepOpen) {
   byId('compare-reference-list').replaceChildren(...Array.from(references, ([href, label]) => {
     const item = node('li');
     const link = node('a', '', label);
-    link.href = href;
+    setReferenceLink(link, href);
     item.append(link);
     return item;
   }));

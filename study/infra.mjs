@@ -11,7 +11,7 @@ const revisionData = [
 ];
 export const revisionAssets = [
   '.nojekyll', 'CNAME', 'index.html', 'styles.css', 'robots.txt', 'sitemap.xml',
-  ...revisionData, 'processes.js', 'compare.js', 'checklist.js',
+  ...revisionData, 'references.js', 'processes.js', 'compare.js', 'checklist.js',
 ];
 
 export function readRevisionData() {

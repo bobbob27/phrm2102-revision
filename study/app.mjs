@@ -294,7 +294,7 @@ function renderReferences(group, ids) {
     const source = current.evidence.find((item) => item.id === id);
     const row = element('li', source.type === 'course' ? 'Course · ' : 'Australian clinical reference · ');
     const label = element(source.url ? 'a' : 'span', source.title);
-    if (source.url) label.href = source.url;
+    if (source.url) setReferenceLink(label, source.url);
     row.append(label, document.createTextNode(' · ' + source.edition + ' · ' + source.locator));
     references.append(row);
   }
