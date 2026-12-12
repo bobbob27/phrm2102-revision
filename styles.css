@@ -162,10 +162,9 @@ select { padding-right: .7rem; }
 .revision-sidebar { grid-column: 1; grid-row: 1; }
 #back-to-checklist { display: inline-flex; align-items: center; margin-bottom: .55rem; }
 .compact-medicine-actions { display: none; }
-.compact-medicine-panels .medicine-picker { margin-bottom: .75rem; }
-.compact-medicine-panels .compare-picker { display: none; }
-.compact-medicine-panels .compare-picker[open] { display: block; margin-bottom: .75rem; }
-.compact-medicine-panels .compare-picker > summary { display: none; }
+.compact-compare-panel .compare-picker { display: none; }
+.compact-compare-panel .compare-picker[open] { display: block; margin-bottom: .75rem; }
+.compact-compare-panel .compare-picker > summary { display: none; }
 .compare-picker { padding: .85rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
 .compare-picker > summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: 1.1rem; font-weight: 650; list-style: none; }
 .compare-picker > summary::-webkit-details-marker { display: none; }

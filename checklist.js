@@ -113,7 +113,6 @@ let storageWarning = '';
 let selectedMedicine;
 let availableMedicines = sortedMedicines;
 let answerDetails = [];
-let compactMedicineOpen = false;
 
 function parseProgress(text) {
   const data = JSON.parse(text);
@@ -687,7 +686,6 @@ function clearMedicineFilters(keepSearch = false) {
 byId('clear-medicine-filters').addEventListener('click', () => {
   clearMedicineFilters(!byId('medicine-filter-explanation').hidden);
   filterMedicines(medicines.get(state.last));
-  if (compactStudy.matches) setCompactMedicinePicker(true);
   byId('medicine-search').focus();
 });
 byId('master-medicine').addEventListener('click', () => setKnowledge(selectedMedicine, () => masteredMask));
@@ -712,7 +710,6 @@ function selectMedicineForStudy(medicine) {
 
 function moveToMedicine(medicine) {
   if (!medicine) return;
-  setCompactMedicinePicker(false);
   selectMedicineForStudy(medicine);
   focusRevisionHeading('medicine-title');
 }
@@ -755,7 +752,6 @@ function saveRevisionContext(trigger) {
       category: byId('medicine-class').value,
       compare: compareTarget,
       picker: byId('compare-picker').open,
-      medicinePicker: compactMedicineOpen,
       compareAll: byId('compare-all').open,
       compareSearch: byId('compare-search').value,
       studyOpen: [...byId('study-card').querySelectorAll('details')].map((detail) => detail.open),
@@ -870,7 +866,6 @@ function applyRoute(focus = false, view) {
       byId('compare-all').open = saved.compareAll;
       renderCompareChoices();
     }
-    setCompactMedicinePicker(Boolean(saved.medicinePicker));
     byId('compare-picker').open = saved.picker;
     const studyCard = byId('study-card');
     restoreDisclosures(studyCard, saved.studyOpen || saved.open || []);
@@ -916,53 +911,30 @@ byId('back-to-checklist').addEventListener('click', (event) => {
 function currentMedicineHeading() {
   if (!byId('comparison-card').hidden) return 'comparison-title';
   if (!byId('study-card').hidden) return 'medicine-title';
-  return compactStudy.matches ? 'change-medicine' : 'medications-title';
+  return 'medications-title';
 }
 
-function setCompactMedicinePicker(open) {
-  compactMedicineOpen = open;
-  byId('medicine-picker').hidden = compactStudy.matches && !open;
-  const button = byId('change-medicine');
-  button.setAttribute('aria-expanded', String(open));
-  button.textContent = open ? 'Hide medicine picker' : 'Change medicine';
-}
-
-function placeMedicinePickers() {
-  const medicine = byId('medicine-picker');
+function placeComparePicker() {
   const comparison = byId('compare-picker');
-  if (compactStudy.matches) byId('compact-medicine-panels').append(medicine, comparison);
-  else byId('revision-sidebar').append(comparison, medicine);
-  setCompactMedicinePicker(compactMedicineOpen);
+  if (compactStudy.matches) byId('compact-compare-panel').append(comparison);
+  else byId('revision-sidebar').prepend(comparison);
 }
 
-byId('change-medicine').addEventListener('click', () => {
-  setCompactMedicinePicker(!compactMedicineOpen);
-  if (compactMedicineOpen) {
-    byId('compare-picker').open = false;
-    byId('medicine-search').focus();
-  }
-});
 byId('show-compare').addEventListener('click', () => {
   const picker = byId('compare-picker');
-  if (!picker.open) setCompactMedicinePicker(false);
   picker.open = !picker.open;
 });
 byId('compare-picker').addEventListener('toggle', updateCompareToggle);
 byId('revision-main').addEventListener('keydown', (event) => {
   if (!compactStudy.matches || event.key !== 'Escape' || event.defaultPrevented) return;
-  const medicine = byId('medicine-picker');
   const comparison = byId('compare-picker');
-  if (compactMedicineOpen && (medicine.contains(event.target) || event.target === byId('change-medicine'))) {
-    event.preventDefault();
-    setCompactMedicinePicker(false);
-    byId('change-medicine').focus();
-  } else if (comparison.open && (comparison.contains(event.target) || event.target === byId('show-compare'))) {
+  if (comparison.open && (comparison.contains(event.target) || event.target === byId('show-compare'))) {
     event.preventDefault();
     comparison.open = false;
     byId('show-compare').focus();
   }
 });
-compactStudy.addEventListener('change', placeMedicinePickers);
+compactStudy.addEventListener('change', placeComparePicker);
 byId('skip-to-content').addEventListener('click', (event) => {
   event.preventDefault();
   focusProcessDestination(byId(event.currentTarget.hash.slice(1)));
@@ -1058,7 +1030,7 @@ window.addEventListener('storage', (event) => {
   }
 });
 
-placeMedicinePickers();
+placeComparePicker();
 bindCompareControls();
 bindProcessControls();
 byId('course-code').textContent = activeCourse.code;
