@@ -28,6 +28,20 @@ test('process citations sit with the claim and MJA links identify the publisher'
   await expect(mja).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
+test('the PHRM3101 checklist opens a contextual process citation and returns to the same course', async ({ page }) => {
+  await page.goto(release + '/?course=phrm3101');
+  const topic = page.locator('#antibacterials');
+  if (!(await topic.evaluate((element) => element.open))) await topic.locator(':scope > summary').click();
+  const group = topic.getByRole('button', { name: /^Antibacterial folate antagonists/ });
+  if (await group.getAttribute('aria-expanded') !== 'true') await group.click();
+  await topic.getByRole('link', { name: 'Bacterial folate synthesis', exact: true }).first().click();
+  await expect(page).toHaveURL(/course=phrm3101#processes\/bacterial-folate-synthesis\?class=antibacterial-folate-antagonists/);
+  await expect(page.locator('.process-context').getByRole('link', { name: /Bactrim DS sponsor PI/ })).toBeVisible();
+  await page.getByRole('button', { name: /Back to Antibacterial folate antagonists/ }).click();
+  await expect(topic).toBeVisible();
+  await expect(page).toHaveURL(/course=phrm3101/);
+});
+
 test('a published marking guide attributes MJA and keeps its external link separate', async ({ page, request }) => {
   await page.goto(release + '/case-studies.html?course=phrm2102');
   await page.getByLabel('Topic', { exact: true }).selectOption('hypertension-heart-failure');

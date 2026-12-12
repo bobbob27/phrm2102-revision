@@ -2,5 +2,7 @@ node_modules/
 _site/
 .study-preview/
 study/drafts/
+/docs/pharmacist-review-draft.md
+/docs/reference-audit-notes.md
 playwright-report/
 test-results/

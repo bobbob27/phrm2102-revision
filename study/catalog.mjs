@@ -1,6 +1,6 @@
 import { readRevisionData } from './infra.mjs';
 
-const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const sorted = (items) => items.sort((a, b) => a.label.localeCompare(b.label, 'en-AU'));
 
 export function createStudyCatalog(site = readRevisionData()) {
