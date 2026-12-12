@@ -8,7 +8,7 @@
   <meta name="description" content="Pharm After Class is an independent pharmacy revision checklist for UQ PHRM2102 and PHRM3101. Compare medicines and review mechanisms, interactions and physical processes.">
   <meta property="og:site_name" content="Pharm After Class">
   <title>Pharm After Class | PHRM2102 &amp; PHRM3101 Pharmacy Revision</title>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="topics.js?v=6" defer></script>
   <script src="study-notes.js?v=10" defer></script>
   <script src="interaction-notes.js?v=8" defer></script>
@@ -19,8 +19,8 @@
   <script src="courses.js?v=2" defer></script>
   <script src="references.js?v=1" defer></script>
   <script src="processes.js?v=6" defer></script>
-  <script src="compare.js?v=9" defer></script>
-  <script src="checklist.js?v=19" defer></script>
+  <script src="compare.js?v=10" defer></script>
+  <script src="checklist.js?v=20" defer></script>
 </head>
 <body>
   <a href="#courses-title" class="skip" id="skip-to-content">Skip to revision content</a>
@@ -137,9 +137,10 @@
       <div id="revision-main" class="revision-main">
         <a id="back-to-checklist" class="button subtle" href="#checklist" hidden>Back to checklist</a>
         <div class="study-actions compact-medicine-actions">
-          <button id="change-medicine" class="button subtle" type="button">Change medicine</button>
+          <button id="change-medicine" class="button subtle" type="button" aria-controls="medicine-picker" aria-expanded="false">Change medicine</button>
           <button id="show-compare" class="button subtle" type="button" aria-controls="compare-picker" aria-expanded="false" hidden>Compare</button>
         </div>
+        <div id="compact-medicine-panels" class="compact-medicine-panels"></div>
         <div id="no-medicine" class="empty" hidden>
           <p role="status">No medicines match these filters.</p>
           <p id="medicine-filter-explanation" hidden></p>
@@ -176,7 +177,7 @@
         <article id="comparison-card" class="study-card comparison-card" aria-labelledby="comparison-title" hidden>
           <div class="comparison-heading">
             <h3 id="comparison-title" tabindex="-1">Compare medicines</h3>
-            <button id="compare-close" class="button subtle" type="button">Back to revision</button>
+            <button id="compare-close" class="button subtle" type="button">Close comparison</button>
           </div>
           <div id="compare-subjects" class="comparison-subjects"></div>
           <div id="compare-topics"></div>
@@ -186,11 +187,12 @@
           </details>
         </article>
       </div>
-      <div class="revision-sidebar">
-        <div class="medicine-picker">
+      <div id="revision-sidebar" class="revision-sidebar">
+        <div id="medicine-picker" class="medicine-picker">
           <h2 id="medications-title" tabindex="-1">Medication revision</h2>
           <label for="medicine-search">Search medicines</label>
-          <input id="medicine-search" type="search" placeholder="e.g. carbamazepine">
+          <input id="medicine-search" type="search" placeholder="e.g. carbamazepine" aria-describedby="medicine-search-status">
+          <p id="medicine-search-status" class="compare-hint" role="status"></p>
           <div id="medicine-results" class="medicine-results" hidden>
             <ul id="medicine-matches" aria-label="Matching medicines"></ul>
             <p id="medicine-more-matches" class="compare-hint" hidden>Use the medicine picker for all matches.</p>

@@ -81,10 +81,14 @@ test('at 320px the heading and Reveal all precede filters and Compare stays avai
   const heading = page.locator('#medicine-title');
   const reveal = page.getByRole('button', { name: 'Reveal all' });
   const picker = page.locator('#compare-picker');
+  const search = page.getByRole('searchbox', { name: 'Search medicines' });
+  const medicineToggle = page.locator('#change-medicine');
+  const compareToggle = page.locator('#show-compare');
   await expect(heading).toHaveText('Ramipril');
-  await expect(picker).not.toHaveAttribute('open');
+  await expect(heading).toBeInViewport();
+  await expect(picker).toBeHidden();
+  await expect(search).toBeHidden();
   await expect(page.locator('#study-answers .answer[open]')).toHaveCount(0);
-  expect((await heading.boundingBox()).y).toBeLessThan((await page.locator('#medicine-search').boundingBox()).y);
   await heading.focus();
   await page.keyboard.press('Tab');
   await expect(reveal).toBeFocused();
@@ -94,14 +98,67 @@ test('at 320px the heading and Reveal all precede filters and Compare stays avai
   await expect(page.locator('#medicine-progress')).toContainText('1/10');
   await page.getByRole('button', { name: 'Hide all' }).click();
   await expect(page.locator('#study-answers .answer[open]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Change medicine' }).click();
-  await expect(page.locator('#medications-title')).toBeFocused();
-  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await medicineToggle.click();
+  await expect(search).toBeFocused();
+  await expect(search).toBeInViewport();
+  await expect(medicineToggle).toHaveAttribute('aria-expanded', 'true');
+  await search.press('Escape');
+  await expect(search).toBeHidden();
+  await expect(medicineToggle).toBeFocused();
+  await compareToggle.click();
+  await expect(picker).toBeInViewport({ ratio: 0.25 });
+  await expect(compareToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(compareToggle).toBeFocused();
+  await compareToggle.click();
+  await expect(compareToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(picker).toBeHidden();
+  await compareToggle.press('Enter');
   await page.getByRole('button', { name: /Compare with class overview/ }).click();
   await expect(page.locator('#comparison-title')).toHaveText('Compare with class');
-  await page.locator('#compare-picker-title').click();
+  await expect(compareToggle).toHaveText('Compare options');
+  await compareToggle.click();
+  await compareToggle.click();
   await expect(page.locator('#comparison-title')).toBeVisible();
+  await page.getByRole('button', { name: 'Close comparison' }).click();
+  await expect(heading).toBeFocused();
+  await expect(picker).toBeHidden();
+  await expect(page.locator('#medicine-progress')).toContainText('1/10');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('a narrow medicine picker opens ready to type and returns focus to the selected card', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(release + '/?course=phrm3101#medicine/amoxicillin');
+  await page.getByRole('button', { name: 'Change medicine' }).click();
+  const search = page.getByRole('searchbox', { name: 'Search medicines' });
+  await expect(search).toBeFocused();
+  await search.fill('trimethoprim');
+  await expect(page.locator('#medicine-search-status')).toHaveText('2 matching medicines');
+  await page.getByRole('list', { name: 'Matching medicines' }).getByRole('button', { name: 'Trimethoprim', exact: true }).click();
+  await expect(page.locator('#medicine-title')).toHaveText('Trimethoprim');
+  await expect(page.locator('#medicine-title')).toBeFocused();
+  await expect(search).toBeHidden();
+});
+
+test('desktop comparison options and cross-class search return without changing the chosen comparison', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto(release + '/?course=phrm2102#medicine/ramipril');
+  const compare = page.locator('#compare-picker-title');
+  await expect(compare).toBeInViewport();
+  await compare.click();
+  await page.getByText('Browse all medicines', { exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search all medicines' }).fill('warfarin');
+  await page.getByLabel('Compare with', { exact: true }).selectOption('warfarin');
+  await page.getByRole('button', { name: 'View comparison' }).click();
+  await expect(page.locator('#compare-subjects')).toContainText('Warfarin');
+  await page.locator('#course-case-studies').click();
+  await page.getByRole('link', { name: 'Revision checklist', exact: true }).click();
+  await expect(page.locator('#compare-subjects')).toContainText('Warfarin');
+  await expect(page.getByRole('searchbox', { name: 'Search all medicines' })).toHaveValue('warfarin');
+  await compare.click();
+  await expect(page.locator('#compare-subjects')).toContainText('Warfarin');
+  await page.getByRole('button', { name: 'Close comparison' }).click();
+  await expect(page.locator('#medicine-title')).toBeFocused();
 });
 
 test('medicine search offers direct choices and explains an excluded match', async ({ page }) => {
@@ -116,6 +173,7 @@ test('medicine search offers direct choices and explains an excluded match', asy
   await page.goto(release + '/?course=phrm2102#medicine/ramipril?topic=renal-disease&class=class-ace-inhibitors');
   const search = page.getByRole('searchbox', { name: 'Search medicines' });
   await search.fill('warfarin');
+  await expect(page.locator('#medicine-search-status')).toHaveText('0 matching medicines');
   await expect(page.getByText('Matches for this search are outside Renal disease · ACE inhibitors.')).toBeVisible();
   await page.getByRole('button', { name: 'Clear medicine filters' }).click();
   await expect(search).toHaveValue('warfarin');

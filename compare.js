@@ -151,6 +151,8 @@ function renderComparison() {
   for (const button of byId('compare-peers').children) {
     button.setAttribute('aria-pressed', String(active && button.dataset.medicine === compareTarget));
   }
+  updateCompareToggle();
+  if (!byId('medications').hidden) byId('skip-to-content').hash = currentMedicineHeading();
   if (!active) return;
 
   const left = comparisonProfile(selectedMedicine);
@@ -169,10 +171,18 @@ function renderComparison() {
   showCompareReferences(left, right, keepOpen && byId('compare-sources').open);
 }
 
+function updateCompareToggle() {
+  const open = byId('compare-picker').open;
+  const button = byId('show-compare');
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = open ? 'Hide compare options' : byId('comparison-card').hidden ? 'Compare' : 'Compare options';
+}
+
 function focusRevisionHeading(id) {
   const heading = byId(id);
   heading.focus({ preventScroll: true });
-  heading.scrollIntoView({ block: matchMedia('(max-width: 38rem)').matches ? 'start' : 'nearest' });
+  const target = compactStudy.matches && byId('revision-main').contains(heading) ? byId('revision-main') : heading;
+  target.scrollIntoView({ block: compactStudy.matches ? 'start' : 'nearest' });
 }
 
 function chooseCompareTarget(target, fromAll = false) {
@@ -184,7 +194,15 @@ function chooseCompareTarget(target, fromAll = false) {
   }
   renderCompareChoices();
   renderComparison();
+  if (compactStudy.matches) byId('compare-picker').open = false;
   focusRevisionHeading('comparison-title');
+}
+
+function closeComparison() {
+  compareTarget = '';
+  byId('compare-picker').open = false;
+  renderCompareChoices();
+  renderComparison();
 }
 
 function bindCompareControls() {
@@ -199,9 +217,7 @@ function bindCompareControls() {
   });
   byId('compare-submit').addEventListener('click', () => chooseCompareTarget(byId('compare-select').value, true));
   byId('compare-close').addEventListener('click', () => {
-    compareTarget = '';
-    renderCompareChoices();
-    renderComparison();
+    closeComparison();
     focusRevisionHeading('medicine-title');
   });
 }
