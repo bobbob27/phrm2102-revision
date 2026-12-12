@@ -19,7 +19,11 @@ export function readRevisionData() {
   for (const file of revisionData) {
     vm.runInContext(readFileSync(join(root, file), 'utf8'), context, { filename: file });
   }
-  return vm.runInContext('({ courses: courseCatalog, processes: processNotes })', context);
+  return vm.runInContext(`({
+    courses: courseCatalog, processes: processNotes, classNotes, medicineNotes,
+    classInteractions, medicineInteractions, structuredSafety, structuredPractice,
+    generalReference, areaReferences, medicineReferences, medicineFormulationReferences, australianProductPages,
+  })`, context);
 }
 
 export function stageStudyAssets(destination, files, generated) {

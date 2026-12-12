@@ -16,6 +16,8 @@ See the [case generation and release workflow](docs/case-studies.md).
 
 ## Edit and publish
 
+Start with the [reference and release protocol](docs/reference-release-protocol.md). Classify each change before editing and fill in the pull request release record.
+
 - Edit the therapeutic areas, class names and medicines in `topics.js`. Reuse the same names wherever an item appears to keep a single mastery record.
 - Edit the PHRM3101 topic list and course notes in `phrm3101-data.js`. Courses can reuse the shared notes by using the same medicine and class names. Course notes take precedence over shared notes, and the course catalog limits search, Compare and progress to the selected course.
 - Edit class reference notes, medicine-specific additions and source links in `study-notes.js`. The order of the nine class answer fields is documented at the top of the file. The class label supplies the tenth answer.

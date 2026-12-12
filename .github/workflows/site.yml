@@ -3,29 +3,44 @@ name: Validate and publish site
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '15 23 * * 0'
 
 permissions:
   contents: read
 
 concurrency:
-  group: site-${{ github.ref }}
+  group: ${{ github.event_name == 'schedule' && 'site-reference-sweep' || format('site-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
   validate:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      deployments: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - run: npm install --global pnpm@11.25.0
       - run: pnpm install --frozen-lockfile
+      - name: Check pull request release record
+        if: github.event_name == 'pull_request'
+        run: node release/check.mjs pr
+      - name: Verify changed reference destinations
+        run: node release/check.mjs changed
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: pnpm test
       - name: Run browser checks with runner Chrome
         run: pnpm test:browser
@@ -39,7 +54,7 @@ jobs:
           path: _site
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'schedule'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -52,3 +67,19 @@ jobs:
       - name: Publish to GitHub Pages
         id: pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  reference-sweep:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Report reference reachability
+        run: node release/check.mjs sweep

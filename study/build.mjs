@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { fingerprint, parseRecord, revisionAssets, stageStudyAssets } from './infra.mjs';
+import { fingerprint, parseRecord, readRevisionData, revisionAssets, stageStudyAssets } from './infra.mjs';
 import { createStudyCatalog } from './catalog.mjs';
 import { studyRecord, validatedStudy } from './evidence.mjs';
 import { difficulties, formats } from './schema.mjs';
 import { previewCases } from './preview-cases.mjs';
+import { releaseContent } from '../release/content.mjs';
+import { checkProductionRelease, productionAssets } from '../release/gate.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const studyAssets = [
@@ -34,14 +36,23 @@ export function studyBank(manifest, records, catalog) {
   });
 }
 
-export function buildStudy({ preview = false, fixturesOnly = false, destination = join(root, preview ? '.study-preview' : '_site') } = {}) {
-  const catalog = createStudyCatalog();
+export function readPublishedCases(catalog) {
   const read = (path) => readFileSync(new URL(path, import.meta.url));
-  const published = studyBank(parseRecord(read('./validated-manifest.json')), (id) => ({
+  return studyBank(parseRecord(read('./validated-manifest.json')), (id) => ({
     caseBytes: read('./validated/' + id + '/case.json'),
     evidenceBytes: read('./validated/' + id + '/evidence.json'),
     reportBytes: read('./validated/' + id + '/report.json'),
   }), catalog);
+}
+
+export function buildStudy({ preview = false, fixturesOnly = false, destination = join(root, preview ? '.study-preview' : '_site') } = {}) {
+  const revision = readRevisionData();
+  const catalog = createStudyCatalog(revision);
+  const published = readPublishedCases(catalog);
+  if (!preview) {
+    productionAssets([...studyAssets, studyBankAsset]);
+    checkProductionRelease(releaseContent(revision, published, studyAssets));
+  }
   const bank = preview ? [...(fixturesOnly ? [] : published), ...previewCases(catalog)] : published;
   const data = { bank, catalog, difficulties, formats, preview };
   return stageStudyAssets(destination, studyAssets, {
