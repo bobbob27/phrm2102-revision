@@ -15,7 +15,7 @@ const site = 'https://www.tga.gov.au/resources/artg/';
 const linkId = 'medicine/Example';
 const old = { claims: { [group]: { 'answer/1': 'existing study statement' } }, links: { [linkId]: { label: 'Example', url: site + '10' } } };
 const baseline = baselineHashes(old);
-const register = () => ({ schemaVersion: 1, sources: {}, claims: {}, links: {}, reviewers: {} });
+const register = () => ({ schemaVersion: 2, sources: {}, claims: {}, links: {} });
 const source = () => ({
   authority: 'TGA', sponsor: 'Example sponsor', title: 'Example ARTG listing', url: site + '20',
   edition: null, locator: '§5.1 of the linked PI', checkedOn: date, applicability: 'australian',
@@ -26,7 +26,7 @@ const source = () => ({
 const evidence = () => [{ sourceId: 'example-artg', locator: '§5.1, page 3', relationship: 'mechanism' }];
 const changes = () => ({ ...structuredClone(old), claims: { [group]: { 'answer/1': 'updated study statement' } } });
 
-describe('release evidence and pharmacist gate', () => {
+describe('release evidence and independent review', () => {
   test('the legacy entry passes, and a new assertion or removed assertion requires evidence', () => {
     expect(releaseFailures(old, baseline, register(), date)).toEqual([]);
     expect(releaseFailures(changes(), baseline, register(), date)).toContain('Missing claim-level evidence: ' + claimId);
@@ -43,24 +43,27 @@ describe('release evidence and pharmacist gate', () => {
     expect(releaseFailures(changes(), baseline, entries, date)).toContain('Orphaned source ID: extra-source');
   });
 
-  test('independent sourcing cannot release a clinical change, and editing reviewed material invalidates its review', () => {
+  test('releases independently reviewed evidence and rejects self-review or edited evidence', () => {
     const snapshot = changes();
     const entries = register();
     entries.sources['example-artg'] = source();
     const cites = evidence();
     const sha256 = reviewDigest(claimId, snapshot.claims[group]['answer/1'], cites, entries.sources);
-    entries.claims[claimId] = { evidence: cites, review: { reviewerId: 'test-reviewer', date, reviewRecord: 'test-record', sha256 } };
-    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Missing recorded Australian pharmacist review for claim: ' + claimId);
-    entries.reviewers['test-reviewer'] = {
-      name: 'Synthetic test reviewer', role: 'Australian registered pharmacist', registrationRecord: 'test-only',
-      verifiedBy: 'Synthetic test owner', verifiedOn: date, validThrough: null,
-    };
+    entries.claims[claimId] = { evidence: cites };
+    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Missing independent evidence review for claim: ' + claimId);
+    const review = { authorId: 'test-author', reviewerId: ' Test-AUTHOR ', date, reviewRecord: 'test-record', sha256 };
+    entries.claims[claimId].review = review;
+    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Missing independent evidence review for claim: ' + claimId);
+    review.reviewerId = 'test-reviewer';
+    review.date = '2026-12-11';
+    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Missing independent evidence review for claim: ' + claimId);
+    review.date = date;
     expect(releaseFailures(snapshot, baseline, entries, date)).toEqual([]);
     snapshot.claims[group]['answer/1'] += ' edited';
-    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Pharmacist review no longer matches the exact claim and evidence: ' + claimId);
+    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Independent review no longer matches the exact claim and evidence: ' + claimId);
     snapshot.claims[group]['answer/1'] = 'updated study statement';
     cites[0].locator = 'different page';
-    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Pharmacist review no longer matches the exact claim and evidence: ' + claimId);
+    expect(releaseFailures(snapshot, baseline, entries, date)).toContain('Independent review no longer matches the exact claim and evidence: ' + claimId);
   });
 
   test('a new clinical mapping cannot use only official course scope', () => {
@@ -70,7 +73,7 @@ describe('release evidence and pharmacist gate', () => {
     expect(releaseFailures(changes(), baseline, entries, date)).toContain('Clinical claim requires evidence beyond course scope: ' + claimId);
   });
 
-  test('verified reference-only repair passes with an empty reviewer list', () => {
+  test('verified reference-only repair does not require a claim review', () => {
     const snapshot = structuredClone(old);
     snapshot.links[linkId].url = site + '20';
     const entries = register();

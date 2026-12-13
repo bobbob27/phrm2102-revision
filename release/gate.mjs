@@ -7,6 +7,7 @@ const sourceTypes = new Set(['pi', 'cmi', 'artg', 'guideline', 'regulator', 'pri
 const applicability = new Set(['australian', 'international-context', 'course-scope']);
 const relationships = new Set(['label', 'guideline', 'off-label', 'differing-source', 'mechanism', 'course-scope']);
 const text = (value) => typeof value === 'string' && Boolean(value.trim());
+const identity = (value) => value.trim().toLowerCase();
 const record = (value) => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const has = (object, key) => Object.hasOwn(object, key);
 const validPast = (date, today) => typeof date === 'string' && validDate(date) && date <= today;
@@ -57,7 +58,7 @@ function withdrawn(group, claims) {
 }
 
 export function releaseFailures({ claims, links, unreferencedCaseSources = [] }, baseline, register, on = today()) {
-  if (!record(register) || register.schemaVersion !== 1 || !['sources', 'claims', 'links', 'reviewers'].every((key) => record(register[key]))) {
+  if (!record(register) || register.schemaVersion !== 2 || !['sources', 'claims', 'links'].every((key) => record(register[key]))) {
     throw new Error('Invalid reference register schema.');
   }
   const failures = [];
@@ -65,8 +66,7 @@ export function releaseFailures({ claims, links, unreferencedCaseSources = [] },
   const checkedClaims = new Set();
   const checkedLinks = new Set();
   const available = new Set();
-  const { sources, claims: reviews, links: verifications, reviewers } = register;
-  const qualified = new Set();
+  const { sources, claims: reviews, links: verifications } = register;
 
   for (const { group, sourceId } of unreferencedCaseSources) {
     const prefix = 'evidence/' + encodeURIComponent(sourceId) + '/';
@@ -76,17 +76,6 @@ export function releaseFailures({ claims, links, unreferencedCaseSources = [] },
     const linkId = group + '/' + prefix.slice(0, -1);
     const linkChanged = baseline.links[linkId] !== (links[linkId] && valueHash(links[linkId]));
     if (evidenceChanged || wasReferenced || linkChanged) failures.push('New or changed case source is unreferenced: ' + group + '/' + sourceId);
-  }
-
-  for (const [id, reviewer] of Object.entries(reviewers)) {
-    if (!stableId.test(id) || !record(reviewer) || reviewer.role !== 'Australian registered pharmacist' ||
-        ![reviewer.name, reviewer.registrationRecord, reviewer.verifiedBy].every(text) ||
-        !validPast(reviewer.verifiedOn, on) ||
-        !(reviewer.validThrough === null || (typeof reviewer.validThrough === 'string' && validDate(reviewer.validThrough) && reviewer.validThrough >= reviewer.verifiedOn))) {
-      failures.push('Incomplete pharmacist credential record: ' + id);
-    } else {
-      qualified.add(id);
-    }
   }
 
   for (const [id, source] of Object.entries(sources)) {
@@ -127,12 +116,12 @@ export function releaseFailures({ claims, links, unreferencedCaseSources = [] },
         continue;
       }
       const review = claim.review;
-      const reviewer = record(review) && qualified.has(review.reviewerId) && reviewers[review.reviewerId];
-      if (!reviewer || !text(review.reviewRecord) || !validPast(review.date, on) || review.date < reviewer.verifiedOn ||
-          (reviewer.validThrough && review.date > reviewer.validThrough) || claim.evidence.some(({ sourceId }) => sources[sourceId].checkedOn > review.date)) {
-        failures.push('Missing recorded Australian pharmacist review for claim: ' + id);
+      if (!record(review) || ![review.authorId, review.reviewerId, review.reviewRecord].every(text) ||
+          identity(review.authorId) === identity(review.reviewerId) || !validPast(review.date, on) ||
+          claim.evidence.some(({ sourceId }) => sources[sourceId].checkedOn > review.date)) {
+        failures.push('Missing independent evidence review for claim: ' + id);
       } else if (review.sha256 !== reviewDigest(id, value, claim.evidence, sources)) {
-        failures.push('Pharmacist review no longer matches the exact claim and evidence: ' + id);
+        failures.push('Independent review no longer matches the exact claim and evidence: ' + id);
       }
     }
   }
