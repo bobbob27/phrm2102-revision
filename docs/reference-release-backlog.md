@@ -1,6 +1,6 @@
 # Legacy reference backlog
 
-Baseline checked 12 December 2026 in Brisbane against release `73d0ac380e676a2e0c42e9dfa5143d8375aeeda7`. The inventory covers 844 content groups and 615 link placements, including repeated case evidence. A report-only run checked 262 distinct URLs. It found 221 reachable pages, 30 PDFs requiring manual identity checks and 11 responses with HTTP 403. The run returned no confirmed broken links. Native case packets had 65 pre-existing source IDs unused by any question. The register has no pharmacist approvals for legacy content.
+Baseline checked 12 December 2026 in Brisbane against release `73d0ac380e676a2e0c42e9dfa5143d8375aeeda7`. The inventory covers 844 content groups and 615 link placements, including repeated case evidence. A report-only run checked 262 distinct URLs. It found 221 reachable pages, 30 PDFs requiring manual identity checks and 11 responses with HTTP 403. The run returned no confirmed broken links. Native case packets had 65 pre-existing source IDs unused by any question. The frozen baseline predates the independent citation register.
 
 | Priority | Item | Owner | Next action |
 | --- | --- | --- | --- |

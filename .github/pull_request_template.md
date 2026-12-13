@@ -15,7 +15,7 @@
 
 ## Clinical review decision
 
-<!-- State the pharmacist, review date and exact reviewed revision, or state that the change is reference-only, nonclinical or excluded from release. -->
+<!-- State the independent verifier, review run and exact reviewed revision, or state that the change is reference-only, nonclinical or excluded from release. -->
 
 ## Rights decision
 
