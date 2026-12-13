@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "a4d8e425f11060be4753786dd86afffc63711b46e36d62ae730de98679f13c53",
+  "evidenceSha256": "a9db7e0c3fb08323af41f6d6d38968770eaf9df1332178a05d071d7d2d0ef37a",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-citation-only-recheck-2026-12-13-hypertension-heart-failure-medication-1-advanced",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "a4d8e425f11060be4753786dd86afffc63711b46e36d62ae730de98679f13c53",
+    "evidenceSha256": "a9db7e0c3fb08323af41f6d6d38968770eaf9df1332178a05d071d7d2d0ef37a",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-citation-only-recheck-2026-12-13-hypertension-heart-failure-medication-1-advanced",
+    "answers": [
+      {
+        "questionId": "assess-benefit-and-tolerability",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Home BP and change in swelling directly evaluate efficacy and the original tolerability problem."
+      },
+      {
+        "questionId": "apply-baseline-results",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Compare pre- and post-switch potassium and creatinine to assess ARB safety."
+      },
+      {
+        "questionId": "address-potassium-exposure",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Avoid extra potassium from the salt substitute and report it at the same-day review."
+      },
+      {
+        "questionId": "summarise-benefit-and-risk",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Report the lower BP alongside the potassium elevation requiring prompt review."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The case distinguishes dose-associated swelling, possible cardiac congestion, and elevated potassium despite stable creatinine."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Telmisartan is a hypertension replacement, and reduced BP alone cannot settle its tolerability."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Telmisartan and added potassium chloride can jointly increase the risk of hyperkalaemia. The case appropriately avoids inferring a sole cause."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Persistent swelling plus nocturnal breathlessness warrants prompt clinical reassessment; the confirmed potassium 5.6 with exposure warrants the available same-day GP review."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Compare baseline and follow-up renal and electrolyte values separately from home BP and oedema. Avoid anchoring on the initial suspected adverse effect."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both four-mark forms have unique choice keys and aligned guides. The replay moves between uncertainty and comparative lab interpretation or balancing benefit against an emerging risk."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The exercise fits advanced evaluation of RAAS effects, comparative monitoring and adverse-effect escalation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Norvasc and Micardis PIs, Queensland hypertension protocol Table 4 (ARB renal and electrolyte monitoring) and Appendix 1 (role of home BP in treatment review), and Heart Foundation symptoms guidance support the claims and review priorities."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "document-suspected-adverse-effect",
+    "assess-benefit-and-tolerability",
+    "consider-cardiac-cause",
+    "apply-baseline-results",
+    "address-potassium-exposure",
+    "interpret-stable-creatinine",
+    "summarise-benefit-and-risk",
+    "link-potassium-intake-to-treatment"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-citation-only-clinical-reattest-2026-12-13",
+      "reasoning": "Evidence locator update only. Confirmed Queensland ARB monitoring and home blood pressure guidance, Heart Foundation congestion signs, and Micardis potassium risk with a potassium-containing salt substitute."
+    },
+    "questions": {
+      "score": 9.1,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-hypertension-heart-failure-medication-advanced-a4d8e425-a9db7e0c",
+      "reasoning": "The revised history and plausible competing measures require weighing causality and functional outcomes. The follow-up tests a medicine-related electrolyte risk separately from the antihypertensive benefit. The broadened locator covers both clinical blood pressure assessment and comparison of kidney function and electrolytes around a medicine change."
+    }
+  }
+}

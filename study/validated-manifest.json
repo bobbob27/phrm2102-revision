@@ -586,5 +586,152 @@
     "caseSha256": "1757867f4b0294ab2e293a47d34a2bf354675ed63148959b7c1c5bb9b8c18f0a",
     "evidenceSha256": "57e1a7717cf025147997a57f2a3f7b0e67626caa0eeb4f9e36f33cbcbe460ffa",
     "reportSha256": "b93a4e1edfd3bdfe11d26589efcd04b3088e12020718eef1bfb9e26620de0ff3"
+  },
+  {
+    "id": "phrm2102-hypertension-heart-failure-medication-1-advanced",
+    "revision": 1,
+    "caseSha256": "a4d8e425f11060be4753786dd86afffc63711b46e36d62ae730de98679f13c53",
+    "evidenceSha256": "a9db7e0c3fb08323af41f6d6d38968770eaf9df1332178a05d071d7d2d0ef37a",
+    "reportSha256": "0c2269703886724842ba47ea2d2d27ddd51005ad0d57a48e627292b92ed23e2f"
+  },
+  {
+    "id": "phrm2102-hypertension-heart-failure-medication-1-intermediate",
+    "revision": 1,
+    "caseSha256": "a76e9b066a57ad8b6a29d190ea25734caf2d486ec7f0d418275c6ac9a0375bd5",
+    "evidenceSha256": "f1a15726e16377fa907f88a8660a624695eed1905964ff76de96b2bceb7551b9",
+    "reportSha256": "ad47857ea7d1a8eca531f130e0f3cc580e6270f9a3d061994b641eaf57ce5607"
+  },
+  {
+    "id": "phrm2102-hypertension-heart-failure-medication-1-introductory",
+    "revision": 1,
+    "caseSha256": "e19aa5a9f433a4b9ed4d9940ef5ba01fd714eb4dc9bbda2675e7d4e09eb6b4cf",
+    "evidenceSha256": "ee6bb2fb8ff186f496186dee20c2d6425d5bab32cafea5dac6ef920077e6927e",
+    "reportSha256": "f5c212eedb5d85785556ef9a4b78d3e3cbd362e736f471ad4aa709f24905fcda"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-medication-1-advanced",
+    "revision": 1,
+    "caseSha256": "cdef16dd8f2628a7eb4c5f87252b760358d6a86021b7312e842cfea7d3e5e0f2",
+    "evidenceSha256": "651809603fba6b83170e2b8500b63e5469321222557fa354644220bb6b21f02e",
+    "reportSha256": "7a040d19c03f517ac8ffa322bff7fab217ec414608f861246e7d950c6894db39"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-medication-1-intermediate",
+    "revision": 1,
+    "caseSha256": "5f153d3509dc94b31e0f71dd8e397c1d3e07ad3c082e0dadccdea288eeb0cd5d",
+    "evidenceSha256": "ce811446e2dbfb644c76e8c6dbea8122f2719eb7845dade1d5f7c5e3f32b7992",
+    "reportSha256": "d71f96c965f42637da4c6d9f95a34dbdaae822b866f0e80e9ce542bf330db399"
+  },
+  {
+    "id": "phrm2102-ischaemic-heart-disease-medication-1-introductory",
+    "revision": 1,
+    "caseSha256": "bb358af932b77f3f652c2612b7d12279635ac19fcea97b496975fa14cd17d357",
+    "evidenceSha256": "5b410a35d5212e80d36a09c4aa0f658a2c99b1cd70a371cc4254fa5b32251d4e",
+    "reportSha256": "c16ab696fa37a2c253aa678295e20afc6025f43b167366f5128c58ce891c2292"
+  },
+  {
+    "id": "phrm2102-antithrombotics-medication-1-introductory",
+    "revision": 1,
+    "caseSha256": "d74bf49836bd61c43ad42d87757dc7cc43a06e55fbe4454b08ae2648d08d683e",
+    "evidenceSha256": "921db4da646d8f946fca8e09ee9faeea524a18093539aa5b452840e31db9f9a4",
+    "reportSha256": "3f2ba0e1cb7a3cc55b8382827e7199e1943907dbae53ded034523618c2a4c2b4"
+  },
+  {
+    "id": "phrm2102-antithrombotics-medication-1-intermediate",
+    "revision": 1,
+    "caseSha256": "c520b9c8ebab98d6e76b1acabde1ad8dfebe0472c4686c827b37eb1ec37511e3",
+    "evidenceSha256": "2e2a63628dbf87032357ee28ba03eb9099f3b7db27e89f4c774a48f6d9e1e510",
+    "reportSha256": "375f5fcaef323443d1934f31125878e5d9d724e853af8bbccd1ab2cd7b3d4cac"
+  },
+  {
+    "id": "phrm2102-antithrombotics-medication-1-advanced",
+    "revision": 1,
+    "caseSha256": "027703f79424fea3efa83a3bc14611b0a95adcb3377d78c3cbed8578afeed443",
+    "evidenceSha256": "043e4b1fc7178d061c3bf73ee4c2e4a55d2a46b770ff997980221342c6ec1f95",
+    "reportSha256": "86cf022247917317e09a145fa9dd8f810fd2ecff02e57932b40de1fd73943b8c"
+  },
+  {
+    "id": "phrm2102-arrhythmias-medication-1-introductory",
+    "revision": 1,
+    "caseSha256": "15890d71d7da1467be158e8fcd2c9526a31175b2c2a5000032f6fad201e0a42d",
+    "evidenceSha256": "99896c438f6de731da59ea85ac40a67fa830fe0ef261af99d3cfb997abf2d416",
+    "reportSha256": "737108b2acca0c5c4e6b4b4f2090e056aa935a2f89dc2605b485256e6e622ec3"
+  },
+  {
+    "id": "phrm2102-arrhythmias-medication-1-intermediate",
+    "revision": 1,
+    "caseSha256": "e925c4011ce9141619d75d8cb98c187bb3d891172dcc2bc731d14ada8be69155",
+    "evidenceSha256": "f7f7b78740f4526e3cbc1e9fdb43d1ffc688e7e51d234443026394dd2ac346c5",
+    "reportSha256": "5d3b500527aaaa7e07eccaabcf83d28a7a9b7333d3f7f66c7983f96626180545"
+  },
+  {
+    "id": "phrm2102-arrhythmias-medication-1-advanced",
+    "revision": 1,
+    "caseSha256": "8cfe486d45c2f26144d2124e9a5230874bfaa491abe85a462cd3f5c7f8f91545",
+    "evidenceSha256": "1865503548c1b2d62fc7ad888cfcb24297bbf56bdb317a6fc9781ce7e95ce343",
+    "reportSha256": "031dac745303cdac552ad55083adfa14b6b3b6b9491ea3e452b847a09f449d93"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-1-introductory",
+    "revision": 1,
+    "caseSha256": "40cdf31cce182876798f08d079232e6e154fcdd312abfe7b4b08f4f1c5f1909b",
+    "evidenceSha256": "9f6480fe6b677b37ae5ae498a09e3644f31960384e96bdb8bc9c1efee7253719",
+    "reportSha256": "5fd57521e3eb531bd706443494baad37438ee1e8f797893eb34f2ae45e51235c"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-1-intermediate",
+    "revision": 1,
+    "caseSha256": "f8eb99934488f6be60e2376ab6adbbbcd565f670f782bafbf02fb8dd4da5d9eb",
+    "evidenceSha256": "9f6480fe6b677b37ae5ae498a09e3644f31960384e96bdb8bc9c1efee7253719",
+    "reportSha256": "aaa6eee81d14e34938ef41269f27ce73b481f7a2137877a3368718b5a7822dec"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-1-advanced",
+    "revision": 1,
+    "caseSha256": "5569077dfe1ef8d2df69a9d3b57ce1cefc01b6c1f9519345f8d05892b5f3f011",
+    "evidenceSha256": "919a9be5e76fd914aa2965a8384ab3e31401a27cd033cf7e42cedbab984da38d",
+    "reportSha256": "7e08d9b7b1b3ad3c6226fcbd17093dd1f35d6f13ea8c8d9444c4183dba06d984"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-2-introductory",
+    "revision": 1,
+    "caseSha256": "1c4711dff25e84d1392f014dea805408816d859600bfe5249dd7caae8191cd28",
+    "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+    "reportSha256": "a366116f22baee3507a68490180ac31d4bf8a2e6a62f01d8005b403e5bd1d7c8"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-2-intermediate",
+    "revision": 1,
+    "caseSha256": "b6cd0cfa890764e091e2483d244495e64a446aca8fd671eabe5e5412f21672c1",
+    "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+    "reportSha256": "265893d6799b9d871432e4baa435129b0f2d3815539187e39c413c7d17e6c921"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-2-advanced",
+    "revision": 1,
+    "caseSha256": "76e37ac71eb311b9596c42e485132efc8779920ca18805cfbc71b6823a125639",
+    "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+    "reportSha256": "07d4fae42ffcd76105dc2b554da4576da5249c02df9734ca243881b3ecfcc1ad"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-3-introductory",
+    "revision": 1,
+    "caseSha256": "fdc35db7ab097ba0ea306accbe8b99154ba477a81e4d4078e7f3997bc2b53340",
+    "evidenceSha256": "614507d7b9213406b34a5c93e12c86274e4f1bedf7dab4ff58c83d56ed71c5b0",
+    "reportSha256": "a598d2078bfd2d362f38d4e857a0201002c54aa780570875a360b4860f75bbd2"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-3-intermediate",
+    "revision": 1,
+    "caseSha256": "a65c9bdc57e2582c29aff5ac7f109666d631efd2be135bd6e7bf5e98573b7f97",
+    "evidenceSha256": "614507d7b9213406b34a5c93e12c86274e4f1bedf7dab4ff58c83d56ed71c5b0",
+    "reportSha256": "65e15aff98ba3126f6eec75db737ce9583fe6faa0555889019bcdf1aa3087a70"
+  },
+  {
+    "id": "phrm2102-epilepsy-case-3-advanced",
+    "revision": 1,
+    "caseSha256": "0576bbc4536a65aa2a17d1f17b24d4681923c60321ad4976b6c263a33733f833",
+    "evidenceSha256": "72f55259fb60931f4d11f386a1dcc1855a2f298d1f6934d202d7c35f543f1131",
+    "reportSha256": "515e5ad4ff390fb91a234352c0f59fcc148221550259a609c10e63405dcfd156"
   }
 ]

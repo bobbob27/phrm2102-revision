@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "5569077dfe1ef8d2df69a9d3b57ce1cefc01b6c1f9519345f8d05892b5f3f011",
+  "evidenceSha256": "919a9be5e76fd914aa2965a8384ab3e31401a27cd033cf7e42cedbab984da38d",
+  "verifierId": "codex-final-blind",
+  "runId": "alex-epilepsy-blind-advanced-09330483-a9f9-43d2-9195-74bd8629c8f2",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-11",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "5569077dfe1ef8d2df69a9d3b57ce1cefc01b6c1f9519345f8d05892b5f3f011",
+    "evidenceSha256": "919a9be5e76fd914aa2965a8384ab3e31401a27cd033cf7e42cedbab984da38d",
+    "verifierId": "codex-final-blind",
+    "runId": "alex-epilepsy-blind-advanced-09330483-a9f9-43d2-9195-74bd8629c8f2",
+    "answers": [
+      {
+        "questionId": "interpret-no-suitable-alternative",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The specialist letter supplies relevant evidence about one prior medicines trial. It cannot establish that there are no suitable alternatives under the pregnancy restriction."
+      },
+      {
+        "questionId": "interpret-reconciliation-origin",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Compare Alex’s account of actual doses and timing with corroborating administration evidence where available, and retain the previous specialist record of the intended plan and trial."
+      },
+      {
+        "questionId": "reconcile-dated-control-plan",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Confirm the intended start and what to take on Monday evening in light of the actual Monday morning dose and conflicting pack directions. The issue or supply date does not settle the instruction."
+      },
+      {
+        "questionId": "choose-relevant-clinical-priority",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Using the new pack before the confirmed transition could produce an unintended overlap or missed exposure after the morning doses. Resolve the conflict before the next dose."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The failure of one previous medicine is relevant to the specialist’s assessment of alternatives. A dispensing record for the second agent and uncertain recollection do not establish an adequate trial."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case concerns treatment for epilepsy in pregnancy. The specialist evaluates clinical alternatives and plans a verified transition."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The Australian Epilim Product Information restricts use for epilepsy in pregnancy to situations with no suitable alternatives. The available treatment history is incomplete."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address medicine history and treatment decisions without asserting a concurrent medicine interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Suspected pregnancy prompts immediate specialist review. The pharmacist contacts the specialist for the exact evening dose instruction before giving directions under conflicting schedules."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The scenario separates a confirmed trial outcome from an uncertain second exposure, and the latest intention from actual doses already taken. Recording the previous instructions and their status preserves a safety-relevant chronology."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blinded selections match. The written guides accept concrete facts about the previous trial, relevant consequences of abrupt interruption, historical dosing traceability and a practical next-dose teach-back question."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers central nervous system medicines, clinical communication and medicines reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Epilim Product Information supports the exception and precautions. The ACSQHC Medication Safety Standard and Communicating for Safety Standard support the documented reconciliation and teach-back actions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-no-suitable-alternative",
+    "clarify-unverified-second-alternative",
+    "interpret-reconciliation-origin",
+    "explain-why-care-plan-matters",
+    "reconcile-dated-control-plan",
+    "explain-why-keep-both-records",
+    "choose-relevant-clinical-priority",
+    "use-teach-back-for-next-dose-plan"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "alex-epilepsy-pregnancy-final-clinical-review-2026-12-11",
+      "score": 9.6,
+      "reasoning": "The Epilim Product Information supports immediate specialist review and individual assessment of suitable alternatives. The medication safety and communication standards support verifying actual use, effective dates and a concrete next-dose action."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-11-alex-epilepsy-advanced-5569077d",
+      "score": 9.2,
+      "reasoning": "The forms distinguish supplied medicine from a verified trial and test what can be inferred from one documented failure. Specific effective dates and an actual morning dose make the later verification, safety and teach-back decisions grounded and distinct."
+    }
+  }
+}

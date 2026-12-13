@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "0576bbc4536a65aa2a17d1f17b24d4681923c60321ad4976b6c263a33733f833",
+  "evidenceSha256": "72f55259fb60931f4d11f386a1dcc1855a2f298d1f6934d202d7c35f543f1131",
+  "verifierId": "codex-erin-epilepsy-blind",
+  "runId": "case-quality-erin-epilepsy-recheck-blind-2026-12-13-advanced",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "0576bbc4536a65aa2a17d1f17b24d4681923c60321ad4976b6c263a33733f833",
+    "evidenceSha256": "72f55259fb60931f4d11f386a1dcc1855a2f298d1f6934d202d7c35f543f1131",
+    "verifierId": "codex-erin-epilepsy-blind",
+    "runId": "case-quality-erin-epilepsy-recheck-blind-2026-12-13-advanced",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "erin-epilepsy-lamotrigine-clearance-prompt-reattest-2026-12-13",
+      "score": 9.7,
+      "reasoning": "Lamictal PI §§4.2, 4.4, 4.5 verify valproate inhibits lamotrigine clearance through reduced glucuronidation, so prior monotherapy restart schedule warrants specialist reassessment with the confirmed combination."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-erin-epilepsy-advanced-0576bbc4",
+      "score": 9.4,
+      "reasoning": "The revised prompt explicitly asks how valproate affects clearance and why that changes the interpretation of an earlier restart schedule. The single mark covers that causal link. The dated interruption assessment and alternate replay still require distinct clinical reasoning."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Sodium valproate reduces lamotrigine glucuronidation and clearance. The same elapsed interval represents fewer half-lives with longer elimination, all else equal. The two histories separately imply 72 and 48 hours. Confirmed lamotrigine-associated Stevens–Johnson syndrome prohibits restarting lamotrigine."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The existing epilepsy indication is understood and the prompts address safety, history and continuation of specialist seizure care without selecting a new medicine."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The guide records the permanent restriction against re-exposure after confirmed lamotrigine-associated Stevens–Johnson syndrome. It does not generalise that restriction to all antiseizure treatment."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The specifically verified valproate-lamotrigine interaction warrants specialist reconsideration of the earlier monotherapy restart directions and the interpretation of the interruption. No unverified co-medication or dosing direction is inferred."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The spreading rash with mouth sores and fever is already undergoing emergency assessment, which is supported by the cited Victorian criteria. The guide maintains specialist collaboration for a safe alternative seizure plan and communicates the confirmed reaction."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Separates documented from patient-reported administration, verifies current prescribing instructions for the combination, and distinguishes an ordinary interruption from a confirmed severe adverse reaction with a drug-specific restriction."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight blind responses fit the guides. The corrected prompt explicitly asks about decreased clearance and its effect on the old restart schedule, matching the one-point causal link. The second calculation credits both timings and their sources. Mouth sores suggesting mucosal involvement or fever suggesting systemic involvement each satisfies the severity prompt. Forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers neurology, pharmacology and medicines management. This independent practice case applies that scope to epilepsy."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the Australian Lamictal product information, ACSQHC Medication Safety Standard, UQ course profile and Victorian referral criteria. They support inhibition of clearance, restart reassessment, emergency concern for mucosal or systemic findings, and recording and preventing re-exposure after severe reactions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "integrate-valproate-with-restart",
+    "reject-planned-dose-as-history",
+    "recognise-why-elapsed-days-not-universal",
+    "preserve-verification-before-restart",
+    "explain-why-confirmed-reaction-changes-restart",
+    "document-specific-reaction-for-future-care",
+    "distinguish-severe-features-from-ordinary-rash",
+    "avoid-generalising-to-all-epilepsy-treatment"
+  ]
+}

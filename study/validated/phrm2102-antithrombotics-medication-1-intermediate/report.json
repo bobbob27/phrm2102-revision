@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "c520b9c8ebab98d6e76b1acabde1ad8dfebe0472c4686c827b37eb1ec37511e3",
+  "evidenceSha256": "2e2a63628dbf87032357ee28ba03eb9099f3b7db27e89f4c774a48f6d9e1e510",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-exact-recheck-2026-12-13-antithrombotics-medication-1-intermediate",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "c520b9c8ebab98d6e76b1acabde1ad8dfebe0472c4686c827b37eb1ec37511e3",
+    "evidenceSha256": "2e2a63628dbf87032357ee28ba03eb9099f3b7db27e89f4c774a48f6d9e1e510",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-exact-recheck-2026-12-13-antithrombotics-medication-1-intermediate",
+    "answers": [
+      {
+        "questionId": "prioritise-confirmed-change",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Pantoprazole preserves gastroprotection with less CYP2C19 inhibition; agree with prescriber."
+      },
+      {
+        "questionId": "distinguish-lab-effect-from-outcome",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Confirmed co-use makes reduced activation plausible but cannot establish a clinical event."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The questions distinguish the effect of co-use from unverified exposure and from an established ischaemic event."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Prior bleeding on an indicated post-stent antiplatelet plan supports ongoing gastroprotection through the agreed PPI."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The mask and feedback correctly identify persistent interaction despite spacing and highlight pantoprazole as lower CYP2C19 inhibition."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Stable presentation supports collaborative PPI review. The pharmacy clarifies the confirmed replacement and does not independently alter aspirin or clopidogrel."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The papers separately test reconciling actual overlap, explaining an interaction, choosing a lower-interaction alternative, and confirming understanding."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both equal-mark papers have unique choice keys. Timing and duplicate-use marks align with the revised prompts, and teach-back may be expressed in the learner's own words."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "Applying mechanism, medicine reconciliation and counselling to prescribed therapy fits intermediate cardiovascular pharmacy."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened Australian Plavix PI, Heart Foundation ACS prevention and ACSQHC reconciliation/teach-back sources support the relevant claims."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "assess-separating-doses",
+    "prioritise-confirmed-change",
+    "interpret-dose-history",
+    "distinguish-lab-effect-from-outcome",
+    "resolve-duplicate-ppi-use",
+    "check-understanding-of-replacement"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-final-2026-12-13",
+      "reasoning": "Preserves indicated gastroprotection and dual antiplatelet therapy, supports a prescriber-reviewed PPI switch, and distinguishes confirmed co-use from its uncertain individual outcome. ACSQHC directly supports the teach-back task."
+    },
+    "questions": {
+      "score": 9.2,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-antithrombotics-medication-intermediate-c520b9c8-2e2a6362",
+      "reasoning": "The forms test whether spacing or a prescriber-reviewed replacement addresses the interaction and how to establish actual exposure. The revised question conditions its interpretation on confirmed co-use, and the follow-up distinguishes the current plan from use of the old product."
+    }
+  }
+}

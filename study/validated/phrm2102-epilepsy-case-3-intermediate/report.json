@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "a65c9bdc57e2582c29aff5ac7f109666d631efd2be135bd6e7bf5e98573b7f97",
+  "evidenceSha256": "614507d7b9213406b34a5c93e12c86274e4f1bedf7dab4ff58c83d56ed71c5b0",
+  "verifierId": "codex-erin-epilepsy-blind",
+  "runId": "case-quality-erin-epilepsy-blind-2026-12-13-intermediate",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "a65c9bdc57e2582c29aff5ac7f109666d631efd2be135bd6e7bf5e98573b7f97",
+    "evidenceSha256": "614507d7b9213406b34a5c93e12c86274e4f1bedf7dab4ff58c83d56ed71c5b0",
+    "verifierId": "codex-erin-epilepsy-blind",
+    "runId": "case-quality-erin-epilepsy-blind-2026-12-13-intermediate",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "erin-epilepsy-lamotrigine-revised-clinical-review-2026-12-13",
+      "score": 9.7,
+      "reasoning": "The case accurately assesses actual restart exposure and urgent lamotrigine withdrawal for an unexplained rash unless clearly unrelated. It avoids unsupervised dosing recommendations."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-erin-epilepsy-intermediate-a65c9bdc",
+      "score": 9.2,
+      "reasoning": "The forms use the reported Wednesday dose to distinguish actual history from the formal record or to ask what needs verification. The follow-up now explicitly asks for both components of the clinic’s response to an unexplained rash, while the alternate form tests the limits of visual reassurance."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The Wednesday dose comes from Erin’s history and remains distinct from the Monday chart entry. Other antiseizure medicines can change clearance or the approved restart schedule. A new unexplained rash after lamotrigine restart merits prompt clinical evaluation and immediate withdrawal per the Australian product information unless clearly unrelated."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address an established antiseizure medicine and do not choose a new therapeutic indication."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The marking guide explicitly follows the product information for an unexplained new rash. It avoids telling Erin to follow the prior plan or wait for a routine appointment."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The identity and actual recent use of newly added antiseizure therapy matter because different agents can alter lamotrigine clearance or the safe escalation schedule. No specific unrecorded co-medication is assumed."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The existing clinic is asked to arrange prompt assessment rather than defer based on appearance or a routine appointment. The guide pairs this with the PI instruction for an unexplained rash and preserves management with the treating clinician."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The two forms distinguish actual use from formal records, identify what needs to be verified, and test appropriate safety action after the restart or why mild-sounding spots do not exclude a serious reaction."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six blind responses fit their marking points. The Wednesday detail can be the tablet identity, strength, quantity or timing. The revised follow-up expressly asks for prompt assessment and the action specified by the Australian product information. Forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers neurology, pharmacology and medicines management. These independent exercises apply those learning objectives to epilepsy and medicine safety."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ PHRM2102 profile, Australian Lamictal product information and ACSQHC Medication Safety Standard. The product information supports considering escalation after an interruption and prompt assessment and withdrawal for unexplained new rash. The medication standard supports confirming and recording actual use and current instructions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "calculate-from-reported-actual-exposure",
+    "connect-restarting-to-rash-risk",
+    "ask-about-medicine-addition",
+    "check-previous-exposure-detail",
+    "prioritise-new-rash-review",
+    "explain-limits-of-visual-reassurance"
+  ]
+}

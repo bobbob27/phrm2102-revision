@@ -8,7 +8,7 @@ const australianHosts = [
   'tg.org.au', 'amh.net.au', 'psa.org.au', 'racgp.org.au', 'health.qld.gov.au',
   'heartfoundation.org.au', 'mja.com.au', 'cvdcheck.org.au', 'kidney.org.au', 'lifeblood.com.au',
   'asthmahandbook.org.au', 'copdx.org.au', 'hepcguidelines.org.au', 'rch.org.au', 'health.nsw.gov.au', 'qld.gov.au', 'medsinfo.com.au',
-  'parkinsons.org.au', 'allergy.org.au', 'ctsurg.com.au',
+  'parkinsons.org.au', 'allergy.org.au', 'ctsurg.com.au', 'ranzcog.edu.au', 'health.vic.gov.au', 'digitalhealth.gov.au',
 ];
 const version = { const: 1 };
 const hash = { type: 'string', pattern: '^[a-f0-9]{64}$' };

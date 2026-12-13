@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "d74bf49836bd61c43ad42d87757dc7cc43a06e55fbe4454b08ae2648d08d683e",
+  "evidenceSha256": "921db4da646d8f946fca8e09ee9faeea524a18093539aa5b452840e31db9f9a4",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-independent-blind-2026-12-13-antithrombotics-medication-1-introductory",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "d74bf49836bd61c43ad42d87757dc7cc43a06e55fbe4454b08ae2648d08d683e",
+    "evidenceSha256": "921db4da646d8f946fca8e09ee9faeea524a18093539aa5b452840e31db9f9a4",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-independent-blind-2026-12-13-antithrombotics-medication-1-introductory",
+    "answers": [
+      {
+        "questionId": "select-ppi-for-clopidogrel",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Pantoprazole has lower CYP2C19 inhibition than omeprazole and is a listed PI alternative if a PPI is needed."
+      },
+      {
+        "questionId": "preserve-indicated-protection",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Prior ulcer bleeding and dual antiplatelet therapy support gastroprotection."
+      },
+      {
+        "questionId": "interpret-omeprazole-effect",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Omeprazole inhibits CYP2C19-dependent formation of clopidogrel’s active metabolite."
+      },
+      {
+        "questionId": "propose-review-target",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Review the PPI while preserving specialist-directed antiplatelets and gastroprotection."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Feedback accurately distinguishes clopidogrel activation from the indications for antiplatelet therapy and gastric protection."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Recent stenting and documented dual antiplatelets explain the cardiology aim; prior ulcer bleeding explains ongoing PPI protection."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Omeprazole can reduce exposure to clopidogrel's active metabolite. Pantoprazole is a lower-CYP2C19-inhibition example, and separation of administration is unreliable."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The well patient with no bleeding symptoms needs coordinated prescriber review of the PPI rather than emergency escalation or independent antiplatelet changes."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The learner must preserve two concurrent therapeutic goals while identifying the medication interaction suitable for review."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both equal-mark papers have unique keys. The replay moves from selecting/protecting the PPI plan to explaining mechanism and identifying the review target."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The exercise applies cardiovascular pharmacology and therapeutic management at introductory level."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The current Australian Plavix PI and Heart Foundation ACS secondary-prevention guideline support the claims, with the course profile for scope."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "select-ppi-for-clopidogrel",
+    "preserve-indicated-protection",
+    "interpret-omeprazole-effect",
+    "propose-review-target"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-review-2026-12-13",
+      "reasoning": "Identifies the CYP2C19 interaction and lower-inhibition PPI option, retains documented cardiac and gastrointestinal protection, and ties gastroprotection to prior ulcer bleeding while on dual antiplatelet therapy."
+    },
+    "questions": {
+      "score": 9,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-antithrombotics-medication-introductory-d74bf498",
+      "reasoning": "The forms test choosing a suitable acid-suppression agent, recognizing the indication for gastroprotection, and interpreting the interaction and the goal of a medication review."
+    }
+  }
+}

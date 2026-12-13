@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "bb358af932b77f3f652c2612b7d12279635ac19fcea97b496975fa14cd17d357",
+  "evidenceSha256": "5b410a35d5212e80d36a09c4aa0f658a2c99b1cd70a371cc4254fa5b32251d4e",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-citation-only-recheck-2026-12-13-ischaemic-heart-disease-medication-1-introductory",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "bb358af932b77f3f652c2612b7d12279635ac19fcea97b496975fa14cd17d357",
+    "evidenceSha256": "5b410a35d5212e80d36a09c4aa0f658a2c99b1cd70a371cc4254fa5b32251d4e",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-citation-only-recheck-2026-12-13-ischaemic-heart-disease-medication-1-introductory",
+    "answers": [
+      {
+        "questionId": "choose-antianginal-with-low-pulse",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Amlodipine is an add-on preventive medicine without additive AV nodal slowing expected with alternatives."
+      },
+      {
+        "questionId": "explain-why-avoid-metoprolol-increase",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Additional beta blockade could reduce the already-low pulse further."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Amlodipine has little direct rate slowing compared with non-dihydropyridines and additional beta blockade. Abrupt beta-blocker withdrawal can worsen ischaemia."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The symptoms are described as established exertional angina with a GP plan for preventive treatment."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The low pulse is a context-specific reason to avoid further rate slowing; the feedback does not redefine it as an absolute contraindication for the current dose."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Rate-slowing medicines could add to metoprolol's effect. The verified GP goal explains why amlodipine fits the selection."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The stable presentation remains under GP review. A proposal to stop the current beta blocker requires prescriber discussion."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Drug choice and symptom evaluation both depend on the case's actual pulse, exertion and continued regimen."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both two-mark forms have unique keys. The revised efficacy guide accepts onset, frequency, severity, duration, threshold or rescue use under comparable exertion."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "This is introductory application of coronary medicine selection, safety, and effect monitoring."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Norvasc PI §5.1 supports comparable exercise time to angina, attack frequency and rescue nitroglycerin use; the Betaloc PI and Australian Prescriber chronic stable angina guidance support rate and withdrawal claims."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "choose-antianginal-with-low-pulse",
+    "measure-exertional-benefit",
+    "explain-why-avoid-metoprolol-increase",
+    "counsel-about-beta-blocker-change"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-citation-only-clinical-reattest-2026-12-13",
+      "reasoning": "Citation-only update. Norvasc PI §5.1 supports comparable exertional benefit measures, limited rate slowing and chronic angina benefit; the case retains clinician-reviewed stable pulse and a clear add-on aim."
+    },
+    "questions": {
+      "score": 9.2,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-ischaemic-heart-disease-medication-introductory-bb358af9-5b410a35",
+      "reasoning": "The clarified goal to maintain the established dose and add treatment makes the low-pulse comparison clinically specific. The forms distinguish antianginal selection and review of exertional symptoms from risks of increasing or abruptly withdrawing a beta blocker. Norvasc Product Information section 5.1 supports comparable exertional outcomes including time to symptom onset, attack frequency and reliever use."
+    }
+  }
+}

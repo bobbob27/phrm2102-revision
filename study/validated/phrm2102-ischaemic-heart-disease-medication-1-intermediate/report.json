@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "5f153d3509dc94b31e0f71dd8e397c1d3e07ad3c082e0dadccdea288eeb0cd5d",
+  "evidenceSha256": "ce811446e2dbfb644c76e8c6dbea8122f2719eb7845dade1d5f7c5e3f32b7992",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-exact-recheck-2026-12-13-ischaemic-heart-disease-medication-1-intermediate",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "5f153d3509dc94b31e0f71dd8e397c1d3e07ad3c082e0dadccdea288eeb0cd5d",
+    "evidenceSha256": "ce811446e2dbfb644c76e8c6dbea8122f2719eb7845dade1d5f7c5e3f32b7992",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-exact-recheck-2026-12-13-ischaemic-heart-disease-medication-1-intermediate",
+    "answers": [
+      {
+        "questionId": "verify-two-proposed-medicines",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Clarify the prescriber’s intended switch/order before supply and reconcile the discrepancy."
+      },
+      {
+        "questionId": "anticipate-combined-rate-effects",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Diltiazem plus metoprolol can add their negative chronotropic and AV nodal effects."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Amlodipine has less direct nodal activity than diltiazem; the timing and profile support possible amlodipine-associated peripheral oedema."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The stable angina and prescriber's intended add-on guide the decision. No indication for starting both CCBs is implied."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "Existing low resting pulse and beta blockade justify checking the non-dihydropyridine order; the case does not treat a particular numeric pulse as a universal absolute rule."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Diltiazem plus metoprolol can have additive effects on heart rate and AV conduction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Resolve both orders and actual exposure with the prescriber before supply. Mild swelling without breathlessness or acute chest symptoms is a GP tolerability review."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The learner first verifies the intended and actual regimen, then weighs exertional benefit against the suspected adverse effect."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both three-mark forms have unique selection keys and appropriately broad written criteria covering medicine use and benefit versus harm."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "This exercise applies intermediate coronary pharmacology and multi-source reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Betaloc and Norvasc PIs, Australian Prescriber chronic angina guidance and the ACSQHC medication safety standard support the claims."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "explain-amlodipine-fit",
+    "verify-two-proposed-medicines",
+    "anticipate-combined-rate-effects",
+    "clarify-actual-prescription-use",
+    "identify-new-medicine-effect",
+    "communicate-benefit-and-harm"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-recheck-2026-12-13",
+      "reasoning": "Maintains a clinician-reviewed stable metoprolol regimen, prioritises verification of possible diltiazem exposure and associated rate effects, and distinguishes likely exertional benefit from possible oedema after amlodipine."
+    },
+    "questions": {
+      "score": 9.1,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-ischaemic-heart-disease-medication-intermediate-5f153d35-ce811446",
+      "reasoning": "The forms compare rate effects, resolve genuinely unverified exposure and use the follow-up to separate improvement at comparable exertion from a plausible tolerability concern."
+    }
+  }
+}
