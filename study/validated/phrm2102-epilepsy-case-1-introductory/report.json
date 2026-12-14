@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "40cdf31cce182876798f08d079232e6e154fcdd312abfe7b4b08f4f1c5f1909b",
+  "evidenceSha256": "9f6480fe6b677b37ae5ae498a09e3644f31960384e96bdb8bc9c1efee7253719",
+  "verifierId": "codex-final-blind",
+  "runId": "alex-epilepsy-introductory-reattested-ad3d1cb1-b47d-411b-8600-f64e8cadf5d3",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "40cdf31cce182876798f08d079232e6e154fcdd312abfe7b4b08f4f1c5f1909b",
+    "evidenceSha256": "9f6480fe6b677b37ae5ae498a09e3644f31960384e96bdb8bc9c1efee7253719",
+    "verifierId": "codex-final-blind",
+    "runId": "alex-epilepsy-introductory-reattested-ad3d1cb1-b47d-411b-8600-f64e8cadf5d3",
+    "answers": [
+      {
+        "questionId": "find-epilim-active-ingredient",
+        "choices": [
+          [
+            "sodium-valproate"
+          ]
+        ],
+        "reasoning": "Australian Epilim Product Information identifies sodium valproate as the active ingredient. The catalogue has a matching sodium-valproate entry."
+      },
+      {
+        "questionId": "select-priority-for-preconception-visit",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The pregnancy plan warrants prompt specialist review before trying to conceive. Continue the current prescribed plan until the specialist can review treatment. Epilim Product Information sections 4.4 and 4.6."
+      }
+    ]
+  },
+  "checks": {
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The Australian Epilim Product Information restricts valproate use for epilepsy during pregnancy to situations where there is no suitable alternative."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address the treatment history and planned specialist review."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers central nervous system medicines, clinical communication and medication reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Epilim Product Information sections 1, 4.3, 4.4 and 4.6 support product identity, pregnancy precautions and clinical review. The ACSQHC Medication Safety Standard supports confirming actual medicine use and the intended plan."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Epilim contains sodium valproate. The preconception review weighs the risks of fetal exposure and the need to maintain seizure control."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Alex takes Epilim for epilepsy. The specialist can review whether a suitable alternative provides seizure control."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "A prompt specialist review is arranged before trying to conceive. The existing treatment is followed until the specialist provides individual instructions."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The current and past antiseizure history helps the specialist assess pregnancy risk and seizure control when planning treatment."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both selection keys match the independent choices. The revised handover prompt is restricted to one antiseizure medicine history item, which aligns with the criterion and accepts a current regimen detail or a relevant prior treatment detail."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "find-epilim-active-ingredient",
+    "explain-purpose-of-preconception-review",
+    "select-priority-for-preconception-visit",
+    "give-relevant-handover-information"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "alex-epilepsy-pregnancy-prompt-refinement-review-2026-12-13",
+      "score": 9.6,
+      "reasoning": "Prompt changes align the requested response with the relevant clinical history, keys unchanged."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-alex-epilepsy-introductory-40cdf31c",
+      "score": 9.2,
+      "reasoning": "The revised handover prompt asks for one antiseizure medicine detail and the rubric credits equivalent relevant details about current or previous treatment. The two equal-mark forms test distinct preparation and counselling decisions."
+    }
+  }
+}

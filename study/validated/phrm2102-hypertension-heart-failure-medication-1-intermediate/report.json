@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "a76e9b066a57ad8b6a29d190ea25734caf2d486ec7f0d418275c6ac9a0375bd5",
+  "evidenceSha256": "f1a15726e16377fa907f88a8660a624695eed1905964ff76de96b2bceb7551b9",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-citation-only-recheck-2026-12-13-hypertension-heart-failure-medication-1-intermediate",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "a76e9b066a57ad8b6a29d190ea25734caf2d486ec7f0d418275c6ac9a0375bd5",
+    "evidenceSha256": "f1a15726e16377fa907f88a8660a624695eed1905964ff76de96b2bceb7551b9",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-citation-only-recheck-2026-12-13-hypertension-heart-failure-medication-1-intermediate",
+    "answers": [
+      {
+        "questionId": "monitor-after-switch",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Creatinine and potassium capture renal and electrolyte effects of telmisartan."
+      },
+      {
+        "questionId": "check-missing-baseline",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Serum potassium is missing before initiation."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Renal function and potassium are appropriate ARB checks, and Monday's extra amlodipine can confound the Tuesday comparison."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Telmisartan replaces amlodipine for hypertension under an agreed GP plan; the old drug is not a rescue response to a high reading."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No concurrent exposure creating a distinct drug interaction is assessed within this medicine switch."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The old medication and pack should be reconciled before use. Repeated high readings return to the agreed response plan or GP, with no emergency signs in the stem."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The timelines test initiation monitoring, safe pack instructions, actual exposure and interpretation of home BP."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both three-mark forms have unique keys. The pack timings, monitoring and confound assessment give the second attempt distinct reasoning."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "ARB safety, efficacy and pharmacist-led reconciliation suit intermediate cardiovascular practice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Norvasc and Micardis PIs, Queensland hypertension protocol Table 4 and Appendix 1 (home BP can inform treatment review; the pilot specifies atypical cases), and the ACSQHC medication standard support the drug, measurement and reconciliation points."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "monitor-after-switch",
+    "plan-pack-change",
+    "check-missing-baseline",
+    "measure-treatment-response",
+    "reconstruct-extra-exposure",
+    "clarify-home-plan"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-citation-only-clinical-reattest-2026-12-13",
+      "reasoning": "Citation-only update. Queensland Health supports before-and-after ARB monitoring and home blood pressure as a treatment measure; the amlodipine timing and half-life still prevent attributing the next-day result to telmisartan alone."
+    },
+    "questions": {
+      "score": 9.1,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-hypertension-heart-failure-medication-intermediate-a76e9b06-f1a15726",
+      "reasoning": "The forms distinguish baseline and follow-up monitoring and apply the documented extra dose to interpretation of the next blood pressure reading or the agreed plan for high readings. Appendix 1 supports incorporating agreed home blood pressure readings into review, and Table 4 supports the laboratory monitoring decisions."
+    }
+  }
+}

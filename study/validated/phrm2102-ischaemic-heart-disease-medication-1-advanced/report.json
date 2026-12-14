@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "cdef16dd8f2628a7eb4c5f87252b760358d6a86021b7312e842cfea7d3e5e0f2",
+  "evidenceSha256": "651809603fba6b83170e2b8500b63e5469321222557fa354644220bb6b21f02e",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-exact-recheck-2026-12-13-ischaemic-heart-disease-medication-1-advanced",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "cdef16dd8f2628a7eb4c5f87252b760358d6a86021b7312e842cfea7d3e5e0f2",
+    "evidenceSha256": "651809603fba6b83170e2b8500b63e5469321222557fa354644220bb6b21f02e",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-exact-recheck-2026-12-13-ischaemic-heart-disease-medication-1-advanced",
+    "answers": [
+      {
+        "questionId": "prioritise-combination-risk",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Verapamil and metoprolol can add effects on heart rate and AV conduction."
+      },
+      {
+        "questionId": "monitor-effect-and-tolerance",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Use comparable exertion to assess angina benefit and BP plus concurrent dizziness to assess tolerance."
+      },
+      {
+        "questionId": "select-action-new-rest-pain",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Persistent new pain at rest with sweating requires immediate ambulance assessment for suspected ACS."
+      },
+      {
+        "questionId": "identify-useful-emergency-medicine-history",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Confirmed actual dose history separates administered medicines from the obsolete item."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Additive nodal effects, postural BP assessment and possible ACS despite partial GTN response are accurate."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Amlodipine is regular preventive therapy for stable symptoms, while persistent new chest pressure at rest requires acute assessment."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The old verapamil order requires resolution before use with metoprolol because of additive bradycardia/conduction risk. The case does not infer actual co-exposure."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Betaloc plus verapamil can add AV conduction effects. Amlodipine-associated BP changes can be assessed against pulse and symptoms."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Persistent new rest pain and sweating call for immediate ambulance assessment. The partial GTN response changes neither urgency nor diagnostic uncertainty."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The distinct tasks assess verifying actual vs obsolete exposure, interpreting new symptoms with measurements, and responding to an acute change despite apparent partial relief."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both equal-mark forms have unique choice keys. Written criteria cover postural measurements and acute diagnostic limitations without requiring undocumented facts."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The papers apply advanced chronic and acute coronary therapeutic reasoning, reconciliation and handover."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Betaloc/Norvasc PIs, Australian Prescriber, ACS assessment, ACSQHC reconciliation and Healthdirect lying/standing measurement guidance were reopened."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "prioritise-combination-risk",
+    "correct-lists-after-confirmation",
+    "evaluate-new-postural-symptoms",
+    "monitor-effect-and-tolerance",
+    "select-action-new-rest-pain",
+    "describe-acute-change-in-handover",
+    "why-daily-drug-is-insufficient",
+    "identify-useful-emergency-medicine-history"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.7,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-recheck-2026-12-13",
+      "reasoning": "Correctly compares postural blood pressure and pulse during review and accounts for actual medication exposure. New sustained rest pain with diaphoresis still warrants ambulance assessment despite partial glyceryl trinitrate relief."
+    },
+    "questions": {
+      "score": 9.1,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-ischaemic-heart-disease-medication-advanced-cdef16dd-65180960",
+      "reasoning": "The revised stable review differentiates postural blood pressure and rate effects. The acute follow-up distinguishes response to a reliever from evidence of diagnosis and addresses the actual medicine history."
+    }
+  }
+}

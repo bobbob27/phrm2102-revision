@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "1c4711dff25e84d1392f014dea805408816d859600bfe5249dd7caae8191cd28",
+  "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+  "verifierId": "codex-final-blind",
+  "runId": "robin-epilepsy-blind-introductory-462114a5-5a9f-4002-96b3-2fb785988de6",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "1c4711dff25e84d1392f014dea805408816d859600bfe5249dd7caae8191cd28",
+    "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+    "verifierId": "codex-final-blind",
+    "runId": "robin-epilepsy-blind-introductory-462114a5-5a9f-4002-96b3-2fb785988de6",
+    "answers": [
+      {
+        "questionId": "find-tegretol-active-ingredient",
+        "choices": [
+          [
+            "carbamazepine"
+          ]
+        ],
+        "reasoning": "Tegretol Australian Product Information identifies carbamazepine as the active ingredient, which matches the medicines catalogue."
+      },
+      {
+        "questionId": "identify-medication-review-trigger",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Carbamazepine induces metabolism of contraceptive hormones and can reduce the reliability of the combined pill despite regular pill-taking."
+      },
+      {
+        "questionId": "choose-clinically-useful-history",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Verify the ingredients in the actually used pack and when Robin started it. That identifies current formulation and exposure timing."
+      },
+      {
+        "questionId": "choose-review-with-seizure-control",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Continue established seizure treatment pending specialist review, coordinate prompt contraceptive advice and discuss interim barrier protection."
+      }
+    ]
+  },
+  "checks": {
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 covers neurological pharmacotherapy, clinical communication and medicines reconciliation."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case addresses method-specific effectiveness and coordinated review rather than diagnosing a new contraindication."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Tegretol contains carbamazepine. Enzyme induction can reduce combined oral contraceptive effectiveness even during regular pill-taking."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Carbamazepine is used for focal epilepsy. The combined pill addresses Robin’s contraceptive goal, and that method warrants review because of ongoing induction."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Carbamazepine may lower contraceptive hormone exposure. Confirming the current product and when Robin started it establishes the potential overlap."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The appropriate response preserves established seizure treatment and arranges prompt contraceptive review, with interim barrier protection discussed."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The old record, current pack and actual use provide different evidence. The question tests how to address contraceptive risk while maintaining seizure treatment."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four blinded selections match. The options distinguish the active product and exposure timing, the direction of interaction, and the coordinated response."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Tegretol Product Information and RANZCOG contraceptive guidance support the interaction. The ACSQHC Medication Safety Standard supports checking actual use and reconciling records."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "find-tegretol-active-ingredient",
+    "identify-medication-review-trigger",
+    "choose-clinically-useful-history",
+    "choose-review-with-seizure-control"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "robin-epilepsy-contraception-revised-clinical-review-2026-12-13",
+      "score": 9.5,
+      "reasoning": "The case identifies the enzyme-inducing medicine, avoids interruption of established seizure treatment, and includes interim protection during prompt method-specific review."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "score": 9.2,
+      "runId": "codex-question-critic-2026-12-13-robin-epilepsy-introductory-1c4711df",
+      "reasoning": "The forms distinguish the direction and practical significance of the interaction, or reconcile conflicting product records and address Robin’s question about maintaining seizure treatment. The revised options use credible alternative records and actions."
+    }
+  }
+}

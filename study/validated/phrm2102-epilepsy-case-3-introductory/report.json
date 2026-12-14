@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "fdc35db7ab097ba0ea306accbe8b99154ba477a81e4d4078e7f3997bc2b53340",
+  "evidenceSha256": "614507d7b9213406b34a5c93e12c86274e4f1bedf7dab4ff58c83d56ed71c5b0",
+  "verifierId": "codex-erin-epilepsy-blind",
+  "runId": "case-quality-erin-epilepsy-blind-2026-12-13-introductory",
+  "model": "OpenAI Codex (GPT-6)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "fdc35db7ab097ba0ea306accbe8b99154ba477a81e4d4078e7f3997bc2b53340",
+    "evidenceSha256": "614507d7b9213406b34a5c93e12c86274e4f1bedf7dab4ff58c83d56ed71c5b0",
+    "verifierId": "codex-erin-epilepsy-blind",
+    "runId": "case-quality-erin-epilepsy-blind-2026-12-13-introductory",
+    "answers": []
+  },
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "erin-epilepsy-lamotrigine-revised-clinical-review-2026-12-13",
+      "score": 9.6,
+      "reasoning": "The case accurately assesses actual restart exposure and urgent lamotrigine withdrawal for an unexplained rash unless clearly unrelated. It avoids unsupervised dosing recommendations."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-erin-epilepsy-introductory-fdc35db7",
+      "score": 9.2,
+      "reasoning": "The forms assess restart safety and actual last use or a current verification source and counselling. The revised rubric credits either the need for re-escalation or serious rash risk, and the counselling prompt explicitly asks about a skin change and its significance."
+    }
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The old maintenance instructions do not establish the appropriate restart plan after a multi-day interruption. The Australian product information links high starting doses or overly rapid escalation to serious rash risk."
+    },
+    "indications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case is about an existing epilepsy medicine and the information needed to reconcile a restart. It does not ask learners to select treatment."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The vignette reports no new symptom or specific contraindication. It asks the pharmacist to obtain a current plan."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No concurrent medicine interaction is part of the introductory task."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Erin is asymptomatic. The guide directs clarification with the current prescriber or epilepsy team before applying older directions, and prompt clinical assessment if a new rash appears. No acute presentation in the stem requires a separate emergency referral."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Distinguishes the last dose actually taken from the old pack instructions, actual exposure from dispensing, and the current authorised plan from historical documentation."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All four independent responses meet the guides. The restart question credits either the need for re-escalation or the serious rash risk at a high first dose. Verification permits a current confirmed clinical source, and the counselling item asks both for the skin change and why it matters. Forms carry equal marks."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The public UQ PHRM2102 profile covers neurology, pharmacology and medicines management. These independent exercises apply those learning objectives to epilepsy and medicine safety."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Reopened the UQ PHRM2102 profile, Australian Lamictal product information and ACSQHC Medication Safety Standard. The product information supports considering escalation after an interruption and prompt assessment and withdrawal for unexplained new rash. The medication standard supports confirming and recording actual use and current instructions."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "describe-why-restart-review-is-needed",
+    "record-last-actual-dose",
+    "choose-a-verification-source",
+    "identify-why-early-counselling-matters"
+  ]
+}

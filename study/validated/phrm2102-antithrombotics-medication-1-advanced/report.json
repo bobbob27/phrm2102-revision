@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "027703f79424fea3efa83a3bc14611b0a95adcb3377d78c3cbed8578afeed443",
+  "evidenceSha256": "043e4b1fc7178d061c3bf73ee4c2e4a55d2a46b770ff997980221342c6ec1f95",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-exact-recheck-2026-12-13-antithrombotics-medication-1-advanced",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "027703f79424fea3efa83a3bc14611b0a95adcb3377d78c3cbed8578afeed443",
+    "evidenceSha256": "043e4b1fc7178d061c3bf73ee4c2e4a55d2a46b770ff997980221342c6ec1f95",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-exact-recheck-2026-12-13-antithrombotics-medication-1-advanced",
+    "answers": [
+      {
+        "questionId": "select-defensible-handover",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Co-use suggests reduced activation could occur, without establishing response."
+      },
+      {
+        "questionId": "balance-antiplatelet-and-ppi-aims",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Preserve the documented dual-antiplatelet and gastroprotection goals by following the verified PPI replacement."
+      },
+      {
+        "questionId": "escalate-new-possible-bleeding",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Melena and presyncope warrant emergency assessment."
+      },
+      {
+        "questionId": "identify-factors-for-hospital-plan",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The emergency team must balance active bleeding and early stent thrombosis risk."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The distinction between actual and uncertain days is supported by the history, and new melena with faintness changes priorities to possible significant bleeding."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Continued PPI protection for prior ulcer bleeding and the recent stent indication for DAPT are both carried into review."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The emergency team must assess bleeding and the potential harm of interruption before changing antiplatelet therapy. The case does not present continued DAPT as universally required through bleeding."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Pantoprazole may have a smaller interaction without guaranteeing its absence. The rubric accepts enzyme or supported effect-based explanation."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "New melena and orthostatic faintness prompt emergency assessment and handover of recent aspirin/clopidogrel exposure and the indication."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The learner weighs risks across dates and then adapts management to the acute change, retaining uncertainty without delay."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both four-mark papers have unique choice keys and assess different aspects of the same timeline. The adjusted guides credit clinically equivalent mechanism or exposure wording."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The exercise applies advanced cardiovascular therapeutics, risk balancing and handover without demanding independent prescribing."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The Australian Plavix PI, ACS prevention guidance, Healthdirect GI bleeding guidance and ACSQHC medication standard were reopened."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "assess-extent-of-overlap",
+    "select-defensible-handover",
+    "balance-antiplatelet-and-ppi-aims",
+    "qualify-pantoprazole-advantage",
+    "escalate-new-possible-bleeding",
+    "communicate-recent-antiplatelet-exposure",
+    "explain-prioritisation-with-acute-red-flags",
+    "identify-factors-for-hospital-plan"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.7,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-recheck-2026-12-13",
+      "reasoning": "Correctly distinguishes confirmed dated medicine overlap from uncertain use, preserves both documented protections while clinically stable and prioritises emergency assessment for melaena with faintness. The receiving team weighs current bleeding against the recent stent indication."
+    },
+    "questions": {
+      "score": 9.2,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-antithrombotics-medication-advanced-027703f7-043e4b1f",
+      "reasoning": "Dated medicine use supports distinguishing confirmed from uncertain exposure and separating an interaction concern from an individual outcome. The escalation and handover prompts specify what the rubric assesses."
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "8cfe486d45c2f26144d2124e9a5230874bfaa491abe85a462cd3f5c7f8f91545",
+  "evidenceSha256": "1865503548c1b2d62fc7ad888cfcb24297bbf56bdb317a6fc9781ce7e95ce343",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-citation-only-recheck-2026-12-13-arrhythmias-medication-1-advanced",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "8cfe486d45c2f26144d2124e9a5230874bfaa491abe85a462cd3f5c7f8f91545",
+    "evidenceSha256": "1865503548c1b2d62fc7ad888cfcb24297bbf56bdb317a6fc9781ce7e95ce343",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-citation-only-recheck-2026-12-13-arrhythmias-medication-1-advanced",
+    "answers": [
+      {
+        "questionId": "select-clinical-safety-measures",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "ECG/pulse and symptoms assess clinical risk, with renal function and electrolytes to contextualise exposure and susceptibility."
+      },
+      {
+        "questionId": "evaluate-old-level-limitations",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The old result predates amiodarone and declining renal function."
+      },
+      {
+        "questionId": "prioritise-symptomatic-bradycardia",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Ongoing near-syncope with marked bradycardia is an emergency."
+      },
+      {
+        "questionId": "identify-useful-exposure-handover",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Actual digoxin timing and blood draw timing support interpretation, and actual amiodarone initiation contextualises interaction onset."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Both declining renal elimination and amiodarone can increase digoxin exposure. An early high result is not the post-distribution result."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The chronic rate-control regimen is stated, and decisions concern continued safe use after interacting therapy."
+    },
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "Symptomatic bradycardia calls for immediate evaluation rather than an outpatient regimen decision. No absolute contraindication is inferred from a single early result."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The reduction in digoxin clearance and clinical cardiac effects with amiodarone are accounted for, alongside kidney function and electrolytes."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Ongoing light-headedness, near-fainting and pulse 39 require emergency assessment before waiting for a second level."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "An older level predates exposure changes. The learner must distinguish monitoring scope, immediate safety and what timing evidence to report."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both four-mark forms have unique keys. Notes and criteria cover varied risk assessment, monitoring, sampling and emergency reasoning."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The exercise is an advanced application of cardiovascular pharmacokinetics, safety, and team communication."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Lanoxin and Cordarone PIs support dose-to-sample timing and exposure. Australian Prescriber supports severe toxicity recognition. Metro North Health Cardiology, Emergency / Other, explicitly lists symptomatic bradycardia as an emergency."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "combine-two-exposure-factors",
+    "select-clinical-safety-measures",
+    "evaluate-old-level-limitations",
+    "propose-prescriber-review-scope",
+    "prioritise-symptomatic-bradycardia",
+    "qualify-high-early-result",
+    "explain-urgency-without-repeat-level",
+    "identify-useful-exposure-handover"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.7,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-replacement-citations-reattest-2026-12-13",
+      "reasoning": "Metro North Health cardiology emergency referral criteria directly list symptomatic bradycardia. The unchanged case appropriately prioritises emergency assessment for near-fainting and a pulse of 39 beats per minute without waiting for a repeat level."
+    },
+    "questions": {
+      "score": 9.1,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-arrhythmias-medication-1-advanced-8cfe486d-18655035",
+      "reasoning": "The forms distinguish multiple contributors to elevated exposure, safety assessments and evidence useful for handover. The revised distractors include credible partial assessments or histories. Metro North Health identifies symptomatic bradycardia as an emergency referral criterion. The updated destination independently supports the same disposition."
+    }
+  }
+}

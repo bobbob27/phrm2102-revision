@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "b6cd0cfa890764e091e2483d244495e64a446aca8fd671eabe5e5412f21672c1",
+  "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+  "verifierId": "codex-final-blind",
+  "runId": "robin-epilepsy-blind-intermediate-117394d5-e82d-490b-96d1-8cf3d94b36b4",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "b6cd0cfa890764e091e2483d244495e64a446aca8fd671eabe5e5412f21672c1",
+    "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+    "verifierId": "codex-final-blind",
+    "runId": "robin-epilepsy-blind-intermediate-117394d5-e82d-490b-96d1-8cf3d94b36b4",
+    "answers": [
+      {
+        "questionId": "link-induction-to-hormone-exposure",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Carbamazepine induces hepatic enzymes, increasing the clearance of contraceptive hormones and reducing hormone exposure."
+      },
+      {
+        "questionId": "interpret-a-symptom-without-using-it-as-a-test",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Breakthrough bleeding may be relevant clinically, but it cannot establish contraceptive effectiveness, contraceptive failure or pregnancy status by itself."
+      },
+      {
+        "questionId": "interpret-adherence-evidence",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Verified use supports adherence. Enzyme induction may still reduce circulating hormones, so adherence does not verify that exposure was unaffected."
+      },
+      {
+        "questionId": "recognise-time-sensitive-assessment",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "A potential pregnancy risk two days earlier warrants same-day assessment of emergency contraception and pregnancy risk. Include the enzyme inducer because it affects available emergency contraception options."
+      },
+      {
+        "questionId": "choose-a-possible-method-for-review",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "A copper intrauterine device satisfies the long-acting reversible and enzyme-induction requirements if otherwise suitable. The pill and implant options are susceptible to enzyme induction."
+      },
+      {
+        "questionId": "explain-why-intrauterine-discussion-is-separate",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Copper and levonorgestrel intrauterine devices maintain their contraceptive effectiveness during use of enzyme-inducing drugs."
+      }
+    ]
+  },
+  "checks": {
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 covers neurological pharmacotherapy, clinical communication and medicines reconciliation."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case addresses method-specific effectiveness and coordinated review rather than diagnosing a new contraindication."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Carbamazepine induces hepatic metabolism and can lower contraceptive hormone exposure. A bleeding symptom alone cannot establish efficacy or pregnancy status. Copper and levonorgestrel intrauterine methods are unaffected by enzyme induction."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case explores a long-acting reversible option in the presence of an enzyme inducer. A copper intrauterine device meets the requested criteria if otherwise suitable."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Verified adherence does not remove the effects of enzyme induction. The medicine exposure also matters to selection of any emergency contraception option."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "A possible pregnancy risk two days earlier warrants same-day assessment. The handover identifies the enzyme inducer so options can be reviewed appropriately."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case separates regular use from hormone exposure and bleeding from an objective measure of effectiveness. It also distinguishes time-sensitive assessment from later choice of an ongoing method."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All six blinded selections match. The listed long-acting options have different interaction profiles, and the two-day timing supports one immediate follow-up choice."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Tegretol Product Information and the RANZCOG Contraception Clinical Guideline support the direction of interaction, intrauterine options and assessment of time-sensitive pregnancy risk."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "link-induction-to-hormone-exposure",
+    "interpret-a-symptom-without-using-it-as-a-test",
+    "interpret-adherence-evidence",
+    "recognise-time-sensitive-assessment",
+    "choose-a-possible-method-for-review",
+    "explain-why-intrauterine-discussion-is-separate"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "robin-epilepsy-contraception-revised-clinical-review-2026-12-13",
+      "score": 9.6,
+      "reasoning": "The guidance supports same-day assessment of the newly reported pregnancy concern during exposure to an enzyme inducer. The case separates efficacy from symptoms and identifies unaffected methods."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "score": 9.2,
+      "runId": "codex-question-critic-2026-12-13-robin-epilepsy-intermediate-b6cd0cfa",
+      "reasoning": "The forms separate mechanism and the limits of symptoms from verification of use and time-sensitive assessment. The follow-up applies the interaction to distinct long-acting method decisions."
+    }
+  }
+}

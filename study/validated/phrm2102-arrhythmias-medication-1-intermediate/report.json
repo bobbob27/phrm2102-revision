@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "e925c4011ce9141619d75d8cb98c187bb3d891172dcc2bc731d14ada8be69155",
+  "evidenceSha256": "f7f7b78740f4526e3cbc1e9fdb43d1ffc688e7e51d234443026394dd2ac346c5",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-exact-recheck-2026-12-13-arrhythmias-medication-1-intermediate",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "e925c4011ce9141619d75d8cb98c187bb3d891172dcc2bc731d14ada8be69155",
+    "evidenceSha256": "f7f7b78740f4526e3cbc1e9fdb43d1ffc688e7e51d234443026394dd2ac346c5",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-exact-recheck-2026-12-13-arrhythmias-medication-1-intermediate",
+    "answers": [
+      {
+        "questionId": "choose-therapeutic-monitoring-context",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Use actual dose-to-sampling interval and renal function."
+      },
+      {
+        "questionId": "select-correct-direction-of-interaction",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Amiodarone decreases digoxin clearance."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The two-hour sample is in the distribution phase; the written guide accepts appropriately timed sampling at least six hours after the known dose."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "Digoxin is used for AF rate control and the case addresses reassessment when amiodarone is added."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "Amiodarone can reduce digoxin clearance and increase steady exposure; renal function is relevant to interpreting the result."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Harper is well. The appropriate route is prescriber-coordinated medication reconciliation and repeat sampling instead of dose change from the early result."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Using actual dose, dose-to-sampling time, and kidney function supports a defensible interpretation once medication exposure is confirmed."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Equal points and unique choice keys. The replays distinguish timing/context from the interaction mechanism and current dose reconciliation."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "This level appropriately applies cardiovascular pharmacokinetics and therapeutic drug monitoring to patient history."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Lanoxin PI, Cordarone PI and Australian Prescriber digoxin toxicity guidance support the claims. The ACSQHC medication standard supports reconciliation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "choose-therapeutic-monitoring-context",
+    "identify-why-digoxin-regimen-needs-review",
+    "select-correct-direction-of-interaction",
+    "reconcile-dose-sources",
+    "interpret-early-draw",
+    "propose-revised-sample-time"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-recheck-2026-12-13",
+      "reasoning": "Correctly investigates actual use, renal function and increased digoxin exposure, and applies the six-hour minimum to a confirmed 07:00 once-daily dose without intervening administration."
+    },
+    "questions": {
+      "score": 9.2,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-arrhythmias-medication-intermediate-e925c401-f7f7b787",
+      "reasoning": "The options now compare clinically relevant records and distinguish actual dose time from planned dosing. The shared timeline supports either explaining the early measurement or proposing an appropriately timed same-day sample."
+    }
+  }
+}

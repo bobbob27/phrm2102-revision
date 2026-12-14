@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "15890d71d7da1467be158e8fcd2c9526a31175b2c2a5000032f6fad201e0a42d",
+  "evidenceSha256": "99896c438f6de731da59ea85ac40a67fa830fe0ef261af99d3cfb997abf2d416",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-independent-blind-2026-12-13-arrhythmias-medication-1-introductory",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "15890d71d7da1467be158e8fcd2c9526a31175b2c2a5000032f6fad201e0a42d",
+    "evidenceSha256": "99896c438f6de731da59ea85ac40a67fa830fe0ef261af99d3cfb997abf2d416",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-independent-blind-2026-12-13-arrhythmias-medication-1-introductory",
+    "answers": [
+      {
+        "questionId": "predict-digoxin-exposure",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Adding amiodarone may raise digoxin exposure despite the unchanged prescribed dose."
+      },
+      {
+        "questionId": "identify-review-target",
+        "choices": [
+          [
+            "digoxin"
+          ]
+        ],
+        "reasoning": "Lanoxin contains digoxin, the documented rate-control agent."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Adding amiodarone can increase digoxin exposure, with attention to excessive slowing or conduction disturbance."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The established rate-control and planned rhythm-control goals are distinguished."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The Cordarone PI supports decreased digoxin clearance and potentially increased concentrations and bradycardia."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "Review the digoxin dose or monitoring with cardiology before the combination. Harper is well in both forms."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Linking the interaction to the prescriber review and pulse observation applies the facts in the stem."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both two-mark forms work; fixed exposure prediction and generic lookup offer different entry points. The written guides accept relevant review or monitoring phrasing."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The exercise fits introductory cardiovascular medicine identification, interactions and monitoring."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Lanoxin and Cordarone PI pages support brand identity, pharmacokinetics and the clinical monitoring risk."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "predict-digoxin-exposure",
+    "flag-existing-treatment-for-review",
+    "identify-review-target",
+    "explain-why-pulse-matters"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-clinical-review-2026-12-13",
+      "reasoning": "Correctly identifies digoxin, its potential exposure increase and additive conduction effects, with prescriber-led review and monitoring of the proposed combination."
+    },
+    "questions": {
+      "score": 9,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-arrhythmias-medication-introductory-15890d71",
+      "reasoning": "The forms test the expected direction of a relevant interaction and cover distinct identification, review and monitoring decisions. The short-answer rubrics credit appropriate equivalent actions or explanations."
+    }
+  }
+}

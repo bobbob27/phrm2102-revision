@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "76e37ac71eb311b9596c42e485132efc8779920ca18805cfbc71b6823a125639",
+  "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+  "verifierId": "codex-final-blind",
+  "runId": "robin-epilepsy-blind-advanced-ec757093-4627-452b-ba42-107e9b6f60b8",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "76e37ac71eb311b9596c42e485132efc8779920ca18805cfbc71b6823a125639",
+    "evidenceSha256": "8b0d591df9b3499f5dcf43c2b215bfc75020ee55a28b8b654d3cb53989c7f648",
+    "verifierId": "codex-final-blind",
+    "runId": "robin-epilepsy-blind-advanced-ec757093-4627-452b-ba42-107e9b6f60b8",
+    "answers": [
+      {
+        "questionId": "distinguish-proposed-from-current-exposure",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The potential interaction remains relevant during actual carbamazepine use. A proposed switch does not change exposure, and any eventual plan should be coordinated across both services."
+      },
+      {
+        "questionId": "distinguish-risk-from-observation",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Record the absence of bleeding as a symptom observation. It cannot establish contraceptive effectiveness or adequate hormone concentrations."
+      },
+      {
+        "questionId": "identify-reference-point-for-switch-review",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Clarify the intended overlap and actual last carbamazepine dose when known. An expected start, issue date or first dispensing cannot establish the end of inducer exposure."
+      },
+      {
+        "questionId": "preserve-preference-in-individual-choice",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Use Robin's preference in a coordinated discussion and agree interim and longer-term directions based on actual antiseizure and contraceptive exposure."
+      },
+      {
+        "questionId": "apply-guidance-to-dated-delay",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "From 5 March to 31 March, 26 days have elapsed, which remains inside the explicitly adopted RANZCOG 28-day post-inducer interval."
+      },
+      {
+        "questionId": "choose-clear-effective-instructions",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "Provide a single current dated plan, mark the previous advice as superseded, and check understanding of which directions apply."
+      },
+      {
+        "questionId": "interpret-direction-after-discontinuation",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "Enzyme induction can persist beyond the last carbamazepine dose, increasing contraceptive hormone clearance for a period after the inducer stops."
+      },
+      {
+        "questionId": "verify-information-before-recording-resolution",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "The actual transition history and the contraception service’s confirmed dated instructions establish how the recorded risk has been addressed."
+      }
+    ]
+  },
+  "checks": {
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "PHRM2102 covers neurological pharmacotherapy, clinical communication and medicines reconciliation."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "The case addresses method-specific effectiveness and coordinated review rather than diagnosing a new contraindication."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The 31 March review is 26 days after the reported last dose on 5 March. It remains within the scenario’s adopted RANZCOG 28-day combined hormonal contraception interval."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The case preserves seizure control and uses patient preference to guide method discussion during the verified antiseizure treatment transition."
+    },
+    "interactions": {
+      "verdict": "pass",
+      "reasoning": "The ongoing interaction follows actual carbamazepine use and persistent induction. The proposed switch, pharmacy supply date and absence of unexpected bleeding do not establish the end of the interaction."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The neurology and contraception teams coordinate the actual timeline and agree dated directions. The pharmacist confirms Robin’s understanding and supersedes earlier instructions."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The case separates a proposed switch, actual final inducer dose and contraceptive follow-up. The final dated directions belong with the verified transition history in the shared record."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "All eight blinded selections match. The scenario explicitly sets the reference guidance for the date calculation and each later action uses the confirmed transition."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "The RANZCOG combined hormonal contraception section supports the 28-day instruction. Tegretol Product Information supports the interaction and its direction. The ACSQHC Medication Safety Standard supports reconciling and communicating dated plans."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "distinguish-proposed-from-current-exposure",
+    "distinguish-risk-from-observation",
+    "identify-reference-point-for-switch-review",
+    "preserve-preference-in-individual-choice",
+    "apply-guidance-to-dated-delay",
+    "choose-clear-effective-instructions",
+    "interpret-direction-after-discontinuation",
+    "verify-information-before-recording-resolution"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "robin-epilepsy-contraception-revised-clinical-review-2026-12-13",
+      "score": 9.7,
+      "reasoning": "The combined hormonal contraception scope and RANZCOG rule are explicit. The 26 elapsed days following the actual last dose remain within the 28-day interval."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "score": 9.3,
+      "runId": "codex-question-critic-2026-12-13-robin-epilepsy-advanced-76e37ac7",
+      "reasoning": "The dated scenario requires applying the stated guidance to the reported last dose. Another form assesses why induction can persist and what documents the confirmed decision. The new chronology differentiates advanced calculations and interpretation from the earlier recognition questions."
+    }
+  }
+}

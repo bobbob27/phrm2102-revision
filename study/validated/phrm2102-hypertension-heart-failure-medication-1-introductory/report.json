@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "e19aa5a9f433a4b9ed4d9940ef5ba01fd714eb4dc9bbda2675e7d4e09eb6b4cf",
+  "evidenceSha256": "ee6bb2fb8ff186f496186dee20c2d6425d5bab32cafea5dac6ef920077e6927e",
+  "verifierId": "case-ux-critic",
+  "runId": "medication-practice-citation-only-recheck-2026-12-13-hypertension-heart-failure-medication-1-introductory",
+  "model": "Independent Codex review agents",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "e19aa5a9f433a4b9ed4d9940ef5ba01fd714eb4dc9bbda2675e7d4e09eb6b4cf",
+    "evidenceSha256": "ee6bb2fb8ff186f496186dee20c2d6425d5bab32cafea5dac6ef920077e6927e",
+    "verifierId": "case-ux-critic",
+    "runId": "medication-practice-citation-only-recheck-2026-12-13-hypertension-heart-failure-medication-1-introductory",
+    "answers": [
+      {
+        "questionId": "choose-bp-replacement",
+        "choices": [
+          [
+            "option-2"
+          ]
+        ],
+        "reasoning": "The intended replacement can use the documented previously tolerated telmisartan."
+      },
+      {
+        "questionId": "reconcile-prior-brand",
+        "choices": [
+          [
+            "telmisartan"
+          ]
+        ],
+        "reasoning": "Micardis contains telmisartan."
+      }
+    ]
+  },
+  "checks": {
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "The association with an amlodipine dose increase and improvement on withdrawal are reasonable clues to a medicine contribution."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The stable hypertensive patient has above-target BP and prior telmisartan tolerance. Replacement remains a GP plan."
+    },
+    "contraindications": {
+      "verdict": "not-applicable",
+      "reasoning": "This presentation assesses a tolerability, monitoring or interaction decision; no specific absolute contraindication is tested or assumed."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "No concurrent exposure creating a distinct drug interaction is assessed within this medicine switch."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The GP has already assessed the oedema and plans the switch. With no new breathlessness, the questions remain within non-emergency review."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "Previous tolerance and the adverse-effect timeline make telmisartan a justified case-specific possibility rather than a class generalisation."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both two-mark forms have unique responses. Lookup assesses the generic ingredient of Micardis, and the free-answer criteria follow the timeline."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The exercise fits introductory antihypertensive selection, medicine history and adverse-effect follow-up."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Norvasc and Micardis PIs establish dose-related peripheral oedema and brand identity. Australian Digital Health Agency Adverse Reaction Detailed Clinical Model §2.17 p. 22 (PDF p. 32), WHO-UMC certainty values, supports plausibility from improvement after withdrawal without proving causation. ACSQHC supports reconciliation."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "choose-bp-replacement",
+    "weigh-dose-timeline",
+    "reconcile-prior-brand",
+    "recognise-withdrawal-response"
+  ],
+  "quality": {
+    "clinical": {
+      "score": 9.6,
+      "reviewerId": "clinical-critic",
+      "runId": "phrm2102-medication-practice-replacement-citations-reattest-2026-12-13",
+      "reasoning": "Australian Digital Health Agency §2.17 supports a clinically reasonable response on withdrawal as one component of causality assessment. The answer uses it to support suspicion of amlodipine-related oedema without asserting definitive causality."
+    },
+    "questions": {
+      "score": 9,
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-hypertension-heart-failure-medication-1-introductory-e19aa5a9-ee6bb2fb",
+      "reasoning": "The forms use prior tolerability to evaluate a replacement, identify the earlier medicine and use the adverse-effect chronology to guide assessment. The drug lookup and selection are on separate replays. The Australian Digital Health Agency specification, section 2.17, supports using a clinically reasonable response to withdrawal as evidence about the likelihood of a suspected medicine effect."
+    }
+  }
+}

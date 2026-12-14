@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "caseSha256": "f8eb99934488f6be60e2376ab6adbbbcd565f670f782bafbf02fb8dd4da5d9eb",
+  "evidenceSha256": "9f6480fe6b677b37ae5ae498a09e3644f31960384e96bdb8bc9c1efee7253719",
+  "verifierId": "codex-final-blind",
+  "runId": "alex-epilepsy-intermediate-reattested-096f15b1-2641-4776-bc04-ca44d9e839ec",
+  "model": "GPT-6 (Codex)",
+  "reviewedOn": "2026-12-13",
+  "blind": {
+    "schemaVersion": 1,
+    "caseSha256": "f8eb99934488f6be60e2376ab6adbbbcd565f670f782bafbf02fb8dd4da5d9eb",
+    "evidenceSha256": "9f6480fe6b677b37ae5ae498a09e3644f31960384e96bdb8bc9c1efee7253719",
+    "verifierId": "codex-final-blind",
+    "runId": "alex-epilepsy-intermediate-reattested-096f15b1-2641-4776-bc04-ca44d9e839ec",
+    "answers": [
+      {
+        "questionId": "interpret-folate-scope",
+        "choices": [
+          [
+            "option-3"
+          ]
+        ],
+        "reasoning": "Folate has a role before pregnancy, but it cannot be assumed to prevent valproate-specific fetal risks or replace specialist review. Epilim Product Information section 4.6."
+      },
+      {
+        "questionId": "infer-limits-of-discontinuation-date",
+        "choices": [
+          [
+            "option-1"
+          ]
+        ],
+        "reasoning": "The dated note establishes the documented discontinuation in the plan. Actual use, effectiveness, tolerability and the reason it was stopped remain separate questions."
+      }
+    ]
+  },
+  "checks": {
+    "contraindications": {
+      "verdict": "pass",
+      "reasoning": "The Australian Epilim Product Information restricts valproate use for epilepsy during pregnancy to situations where there is no suitable alternative."
+    },
+    "interactions": {
+      "verdict": "not-applicable",
+      "reasoning": "The questions address the treatment history and planned specialist review."
+    },
+    "courseScope": {
+      "verdict": "pass",
+      "reasoning": "The PHRM2102 profile covers central nervous system medicines, clinical communication and medication reconciliation."
+    },
+    "references": {
+      "verdict": "pass",
+      "reasoning": "Australian Epilim Product Information sections 1, 4.3, 4.4 and 4.6 support product identity, pregnancy precautions and clinical review. The ACSQHC Medication Safety Standard supports confirming actual medicine use and the intended plan."
+    },
+    "clinicalAccuracy": {
+      "verdict": "pass",
+      "reasoning": "Folate has a role in preconception care and valproate-related pregnancy risks still require review. The earlier stop date records an intended discontinuation and the reason remains unverified."
+    },
+    "indications": {
+      "verdict": "pass",
+      "reasoning": "The specialist reviews treatment for epilepsy in the context of suspected pregnancy and the verified history of prior treatment."
+    },
+    "referral": {
+      "verdict": "pass",
+      "reasoning": "The positive home test prompts immediate specialist review. Alex continues the current instructions until the clinician provides individual advice."
+    },
+    "therapeuticReasoning": {
+      "verdict": "pass",
+      "reasoning": "The reason for stopping earlier therapy informs whether it is a suitable alternative. Independent prescriber records can verify the present plan. Actual current valproate use and the proposed missed dose are useful in the urgent handover."
+    },
+    "alternatives": {
+      "verdict": "pass",
+      "reasoning": "Both selection keys match the independent choices. The revised prompt specifically asks why the previous therapy stopped. The point credits a reason or concrete information about effectiveness or tolerance."
+    }
+  },
+  "findings": [],
+  "reviewedQuestions": [
+    "interpret-folate-scope",
+    "elicit-details-of-earlier-treatment",
+    "infer-limits-of-discontinuation-date",
+    "identify-current-plan-confirmation",
+    "respond-to-confirmed-possible-pregnancy",
+    "communicate-new-information-without-assuming-treatment"
+  ],
+  "quality": {
+    "clinical": {
+      "reviewerId": "clinical-critic",
+      "runId": "alex-epilepsy-pregnancy-prompt-refinement-review-2026-12-13",
+      "score": 9.6,
+      "reasoning": "Prompt changes align the requested response with the relevant clinical history, keys unchanged."
+    },
+    "questions": {
+      "reviewerId": "codex-question-critic",
+      "runId": "codex-question-critic-2026-12-13-alex-epilepsy-intermediate-f8eb9993",
+      "score": 9.3,
+      "reasoning": "The revised prompt asks specifically why the earlier therapy was stopped and the rubric accepts relevant evidence about its effectiveness or tolerability. The alternate form distinguishes a planned discontinuation from verified use, and the follow-up separates immediate review from handover."
+    }
+  }
+}
